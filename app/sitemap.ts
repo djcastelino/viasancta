@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
 import miracles from "@/src/eucharistic-miracles.json";
+import { isSectionVisible } from "@/app/lib/sectionVisibility";
 
 const BASE = "https://www.divinepilgrim.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes: Array<{ path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
+
+  const staticRoutes: Array<{
+    path: string;
+    priority: number;
+    freq: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }> = [
     { path: "", priority: 1.0, freq: "daily" },
     { path: "/ask-the-doctors", priority: 0.95, freq: "weekly" },
     { path: "/sacred-trails", priority: 0.95, freq: "weekly" },
@@ -29,14 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", priority: 0.3, freq: "yearly" },
   ];
 
-  const entries: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
-    url: `${BASE}${r.path}`,
-    lastModified: now,
-    changeFrequency: r.freq,
-    priority: r.priority,
-  }));
+  // Only include routes that are currently visible (not 307-redirected to /)
+  const entries: MetadataRoute.Sitemap = staticRoutes
+    .filter((r) => r.path === "" || isSectionVisible(r.path))
+    .map((r) => ({
+      url: `${BASE}${r.path}`,
+      lastModified: now,
+      changeFrequency: r.freq,
+      priority: r.priority,
+    }));
 
-  if (Array.isArray(miracles)) {
+  if (isSectionVisible("/tours/eucharistic-miracles") && Array.isArray(miracles)) {
     for (const m of miracles as Array<{ id?: string }>) {
       if (m && typeof m.id === "string" && m.id.trim()) {
         entries.push({
