@@ -3,9 +3,12 @@ import discoveryPhotos from '@/public/discovery-photos.json';
 import { showPrayerSection } from '../lib/sectionVisibility';
 
 export const metadata = {
-  title: 'About Divine Pilgrim',
+  title: 'About',
   description: 'Discover Divine Pilgrim: sacred architecture, biblical mountains, 3D sacred trails of the saints, and the daily six-clue Scripture challenge.',
-}
+  alternates: {
+    canonical: '/about',
+  },
+};
 
 export default function AboutPage() {
   return (

@@ -26,12 +26,8 @@ export const metadata: Metadata = {
   },
   description:
     "Explore Eucharistic miracles, sacred architecture, saint mystery trails, Doctors of the Church, and daily Scripture study on Divine Pilgrim.",
-  alternates: {
-    canonical: "https://www.divinepilgrim.com",
-  },
   openGraph: {
     type: "website",
-    url: "https://www.divinepilgrim.com",
     siteName: "Divine Pilgrim",
     title: "Divine Pilgrim — Catholic Sacred Pilgrimages, Saints & Doctors",
     description:

@@ -1,9 +1,12 @@
 import PrayWithoutCeasingClient from "./PrayWithoutCeasingClient";
 
 export const metadata = {
-  title: "Pray Without Ceasing — 1-Minute Thanksgiving Chain | Divine Pilgrim",
+  title: "Pray Without Ceasing — 1-Minute Thanksgiving Chain",
   description:
     "Created to declare His praise (Isaiah 43:21 · 1 Thess 5:17). Join the 60-second spoken thanksgiving chain to our Lord and God Jesus Christ and pass the flame.",
+  alternates: {
+    canonical: "/pray-without-ceasing",
+  },
 };
 
 export default function PrayWithoutCeasingPage() {

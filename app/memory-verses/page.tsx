@@ -5,9 +5,12 @@ import {
   ScriptureFooter,
 } from "@/app/components/ScriptureShell";
 export const metadata = {
-  title: "Scripture Memory Coach — Divine Pilgrim",
+  title: "Scripture Memory Coach",
   description:
     "Read, practise and recall Sacred Scripture with a gentle daily memory companion.",
+  alternates: {
+    canonical: "/memory-verses",
+  },
 };
 export default function MemoryVersesPage() {
   return (

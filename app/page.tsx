@@ -16,9 +16,17 @@ import HomeDailyHero from "./components/HomeDailyHero";
 import churches from "@/public/sacred-architecture.json";
 
 export const metadata = {
-  title: "Divine Pilgrim — Sacred journeys. A deeper faith.",
+  title: {
+    absolute: "Divine Pilgrim — Sacred journeys. A deeper faith.",
+  },
   description:
     "Discover sacred places, reflect on Scripture, and explore the Doctors of the Church. Catholic virtual pilgrimages and daily spiritual companions.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "https://www.divinepilgrim.com",
+  },
 };
 const pilgrimages = [
   {

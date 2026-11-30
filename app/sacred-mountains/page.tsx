@@ -2,8 +2,11 @@ import JourneyFrame from '@/app/components/JourneyFrame';
 import SacredMountainsClient from './SacredMountainsClient';
 
 export const metadata = {
-  title: 'Sacred Mountains of the Bible - Divine Pilgrim',
+  title: 'Sacred Mountains of the Bible',
   description: 'Journey through the sacred mountains where God met humanity. From Mount Sinai to the Mount of Olives, experience the mountains of Scripture with immersive audio tours, stunning photography, and rich theological insight.',
+  alternates: {
+    canonical: '/sacred-mountains',
+  },
 };
 
 export default function SacredMountainsPage() {

@@ -4,9 +4,12 @@ import relics from '@/public/sacred-relics.json';
 import SacredRelicsClient from './SacredRelicsClient';
 
 export const metadata = {
-  title: 'Sacred Relics - Divine Pilgrim',
+  title: 'Sacred Relics',
   description: 'Explore the most venerated relics in Christianity with detailed history, scientific studies, and audio tours.',
-}
+  alternates: {
+    canonical: '/sacred-relics',
+  },
+};
 
 export default async function SacredRelicsPage() {
   // Count unique countries and types

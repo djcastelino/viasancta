@@ -3,9 +3,12 @@ import churches from '@/public/sacred-architecture.json';
 import SacredArchitectureClient from './SacredArchitectureClient';
 
 export const metadata = {
-  title: 'Sacred Architecture - Divine Pilgrim',
+  title: 'Sacred Architecture',
   description: 'Discover one magnificent church daily with audio tours of history, architecture, and fascinating facts.',
-}
+  alternates: {
+    canonical: '/sacred-architecture',
+  },
+};
 
 export default async function SacredArchitecturePage() {
   // Count unique countries and architecture styles

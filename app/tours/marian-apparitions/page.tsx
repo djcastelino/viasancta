@@ -3,9 +3,12 @@ import apparitions from '@/public/marian-apparitions.json';
 import MarianApparitionsClient from './MarianApparitionsClient';
 
 export const metadata = {
-  title: 'Marian Apparitions Tour - Divine Pilgrim',
+  title: 'Marian Apparitions Tour',
   description: 'Explore Marian pilgrimage sites, reported apparitions, and their individual Church status with guided narrations.',
-}
+  alternates: {
+    canonical: '/tours/marian-apparitions',
+  },
+};
 
 export default async function MarianApparitionsPage() {
   // Count unique countries

@@ -1,3 +1,27 @@
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ tourId: string }>;
+}): Promise<Metadata> {
+  const { tourId } = await params;
+  if (tourId === 'eucharistic-miracles') {
+    return {
+      title: 'Eucharistic Miracles Tour — 163 Approved Accounts',
+      description:
+        'Explore 163 documented Eucharistic miracles from around the world by country, century, and scientific study with guided audio narrations.',
+      alternates: {
+        canonical: '/tours/eucharistic-miracles',
+      },
+    };
+  }
+  return {
+    title: 'Sacred Tour Coming Soon',
+    robots: { index: false, follow: false },
+  };
+}
+
 import JourneyFrame from '@/app/components/JourneyFrame';
 import Link from 'next/link';
 import miracles from '@/src/eucharistic-miracles.json';

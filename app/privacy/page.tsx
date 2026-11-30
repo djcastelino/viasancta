@@ -1,3 +1,13 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Privacy policy for Divine Pilgrim web and Android pilgrimage companions.',
+  alternates: {
+    canonical: '/privacy',
+  },
+};
+
 export default function PrivacyPolicy() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
