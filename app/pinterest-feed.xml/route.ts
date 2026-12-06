@@ -223,7 +223,7 @@ ${items
     const mime = imgMime(item.image);
     return `    <item>
       <title>${escXml(item.title)}</title>
-      <link>${escXml(item.link)}</link>
+      <link>${escXml(item.link + (item.link.includes("?") ? "&" : "?") + "utm_source=pinterest&utm_medium=rss&utm_campaign=main")}</link>
       <guid isPermaLink="false">${escXml(item.guid)}</guid>
       <description>${escXml(item.description)}</description>
       <pubDate>${new Date(now - idx * 3600 * 1000).toUTCString()}</pubDate>

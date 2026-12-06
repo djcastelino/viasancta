@@ -65,7 +65,7 @@ ${picked
     const stops = entry.stopCount ? `${entry.stopCount} historic pilgrimage stops` : "historic pilgrimage stops";
     const title = `${entry.saintName}${feast} — Sacred Pilgrimage Trail`;
     const desc = `Walk the ${stops} of ${entry.saintName}.${era} Explore this interactive Catholic virtual pilgrimage with sacred oil-painting artwork and audio narration on DivinePilgrim.com.`;
-    const link = `${SITE}/sacred-trails`;
+    const link = `${SITE}/sacred-trails?utm_source=pinterest&utm_medium=rss&utm_campaign=saints`;
     const guid = `${SITE}/sacred-trails#${encodeURIComponent(String(entry.id))}`;
     return `    <item>
       <title>${escXml(title)}</title>
