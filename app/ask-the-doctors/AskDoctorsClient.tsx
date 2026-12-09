@@ -130,6 +130,12 @@ export default function AskDoctorsClient() {
   const requestIdRef = useRef<number>(0);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam && qParam.trim()) {
+        setQuestion(qParam.trim());
+      }
+    }
     fetch('/api/doctors/catalog')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {

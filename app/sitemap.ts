@@ -1,18 +1,25 @@
 import type { MetadataRoute } from "next";
 import miracles from "@/src/eucharistic-miracles.json";
 import { isSectionVisible } from "@/app/lib/sectionVisibility";
+import {
+  getAllChurches,
+  getAllDoctorQuestions,
+  getAllSaints,
+} from "@/app/lib/catalog";
 
 const BASE = "https://www.divinepilgrim.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-
   const staticRoutes: Array<{
     path: string;
     priority: number;
     freq: MetadataRoute.Sitemap[number]["changeFrequency"];
   }> = [
     { path: "", priority: 1.0, freq: "daily" },
+    { path: "/saints", priority: 0.95, freq: "weekly" },
+    { path: "/churches", priority: 0.9, freq: "weekly" },
+    { path: "/questions", priority: 0.95, freq: "weekly" },
     { path: "/ask-the-doctors", priority: 0.95, freq: "weekly" },
     { path: "/sacred-trails", priority: 0.95, freq: "weekly" },
     { path: "/sacred-architecture", priority: 0.9, freq: "weekly" },
@@ -44,6 +51,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: r.freq,
       priority: r.priority,
     }));
+
+  for (const saint of getAllSaints()) {
+    entries.push({
+      url: `${BASE}/saints/${encodeURIComponent(saint.id)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const church of getAllChurches()) {
+    entries.push({
+      url: `${BASE}/churches/${encodeURIComponent(church.slug)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    });
+  }
+
+  for (const q of getAllDoctorQuestions()) {
+    entries.push({
+      url: `${BASE}/questions/${encodeURIComponent(q.slug)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    });
+  }
 
   if (isSectionVisible("/tours/eucharistic-miracles") && Array.isArray(miracles)) {
     for (const m of miracles as Array<{ id?: string }>) {

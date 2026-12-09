@@ -333,11 +333,14 @@ export default function Home() {
             to reflect, and to draw closer to God.
           </p>
           <div>
+            <Link href="/saints">365 Saints Archive</Link>
+            <Link href="/churches">Sacred Churches</Link>
+            <Link href="/questions">Catholic Q&amp;A</Link>
+            <Link href="/challenge">Daily Scripture Challenge</Link>
             <Link href="/about">
               Our story <ArrowUpRight size={14} />
             </Link>
             <Link href="/privacy">Privacy</Link>
-            <Link href="/challenge">Daily Scripture Challenge</Link>
           </div>
         </div>
         <div className="pilgrim-footer-bottom">
