@@ -8,7 +8,6 @@ import { useSearchParams } from 'next/navigation';
 import ChurchCard from '@/app/components/ChurchCard';
 import JourneyFrame from '@/app/components/JourneyFrame';
 import { useDailyArchitecture, architectureHeroImage } from '@/app/lib/useDailyArchitecture';
-import * as sdk from 'microsoft-cognitiveservices-speech-sdk';
 
 interface SacredArchitectureClientProps {
   churches: any[];
@@ -31,6 +30,8 @@ export default function SacredArchitectureClient({ churches, countries, styles }
   const [loadingMessage, setLoadingMessage] = useState('');
   const [error, setError] = useState('');
   const [currentSection, setCurrentSection] = useState<'history' | 'architecture' | 'funFacts' | null>(null);
+  const [podcastDialogue, setPodcastDialogue] = useState<Array<{ speaker: 'Claire' | 'Andrew'; text: string }>>([]);
+  const [podcastSummary, setPodcastSummary] = useState<string>('');
   const [expandedFunFact, setExpandedFunFact] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const backgroundMusicRef = useRef<HTMLAudioElement | null>(null);
@@ -58,23 +59,26 @@ export default function SacredArchitectureClient({ churches, countries, styles }
     setIsPlaying(false);
     setCurrentSection(null);
     setExpandedFunFact(null);
+    setPodcastDialogue([]);
+    setPodcastSummary('');
     setError('');
     setSelectedChurch(null);
   };
 
-  const handleListen = async (section: 'history' | 'architecture' | 'funFacts') => {
-    trackUmami('architecture_audio_played', { section, church: selectedChurch?.name || '' });
-    if (!selectedChurch) return;
-
+  const handleListen = async (
+    section: 'history' | 'architecture' | 'funFacts',
+    overrideChurch?: any
+  ) => {
+    const church = overrideChurch || selectedChurch;
+    trackUmami('architecture_audio_played', { section, church: church?.name || '' });
+    if (!church) return;
     setError('');
 
-    // If already playing, stop
-    if (isPlaying) {
+    if (isPlaying && currentSection === section) {
       handleStop();
       return;
     }
 
-    // Force cleanup
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -84,89 +88,70 @@ export default function SacredArchitectureClient({ churches, countries, styles }
     try {
       setIsGenerating(true);
       setCurrentSection(section);
-      setLoadingMessage('Generating audio...');
 
-      // Get the text content based on section
-      let textContent = '';
-      let sectionTitle = '';
-
-      if (section === 'history') {
-        textContent = selectedChurch.history;
-        sectionTitle = 'History';
-      } else if (section === 'architecture') {
-        textContent = selectedChurch.architecture;
-        sectionTitle = 'Architecture';
-      } else if (section === 'funFacts') {
-        textContent = "Did you know? " + selectedChurch.quickFacts.join('. ');
-        sectionTitle = 'Fun Facts';
-      }
-
-      // Azure TTS
-      const speechKey = process.env.NEXT_PUBLIC_AZURE_SPEECH_KEY;
-      const speechRegion = process.env.NEXT_PUBLIC_AZURE_SPEECH_REGION;
-
-      if (!speechKey || !speechRegion) {
-        throw new Error('Azure Speech credentials not configured');
-      }
-
-      const speechConfig = sdk.SpeechConfig.fromSubscription(speechKey, speechRegion);
-      speechConfig.speechSynthesisVoiceName = 'en-US-AndrewNeural'; // Professional male voice for architecture
-      speechConfig.speechSynthesisOutputFormat = sdk.SpeechSynthesisOutputFormat.Audio16Khz32KBitRateMonoMp3;
-
-      const synthesizer = new sdk.SpeechSynthesizer(speechConfig, null);
-
-      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">
-        <voice name="en-US-AndrewNeural">
-          <prosody rate="0.92">
-            ${textContent}
-          </prosody>
-        </voice>
-      </speak>`;
-
-      synthesizer.speakSsmlAsync(
-        ssml,
-        result => {
-          if (result.reason === sdk.ResultReason.SynthesizingAudioCompleted) {
-            const audioBlob = new Blob([result.audioData], { type: 'audio/mp3' });
-            const audioUrl = URL.createObjectURL(audioBlob);
-
-            const audioElement = new Audio(audioUrl);
-            audioRef.current = audioElement;
-
-            startBackgroundMusic();
-
-            audioElement.play();
-            setIsPlaying(true);
-            setIsGenerating(false);
-            setLoadingMessage('');
-
-            audioElement.onended = () => {
-              setIsPlaying(false);
-              setCurrentSection(null);
-              fadeOutMusic();
-            };
-          } else {
-            throw new Error('Speech synthesis failed');
-          }
-
-          synthesizer.close();
-        },
-        error => {
-          console.error('Speech synthesis error:', error);
-          setError('Failed to generate audio');
-          setIsGenerating(false);
-          setLoadingMessage('');
-          setCurrentSection(null);
-          synthesizer.close();
+      let audioBody: Record<string, unknown>;
+      if (section === 'funFacts') {
+        setLoadingMessage('Preparing Claire & Andrew podcast discussion…');
+        const podRes = await fetch('/api/podcast-discussion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topicType: 'architecture',
+            title: church.name,
+            subtitle: church.location ? `${church.location.city}, ${church.location.country}` : '',
+            facts: Array.isArray(church.quickFacts) ? church.quickFacts : [],
+            story: church.history || '',
+            extra: church.architecture || '',
+          }),
+        });
+        if (!podRes.ok) {
+          throw new Error('Could not prepare podcast discussion');
         }
-      );
+        const podData = await podRes.json();
+        const turns = Array.isArray(podData.dialogue) ? podData.dialogue : [];
+        setPodcastDialogue(turns);
+        setPodcastSummary(podData.summary || '');
+        setLoadingMessage('Synthesizing Claire & Andrew voices…');
+        audioBody = { dialogue: turns, rate: 1.0 };
+      } else {
+        setLoadingMessage('Generating audio narration…');
+        const textContent = section === 'history' ? church.history : church.architecture;
+        audioBody = {
+          text: String(textContent || ''),
+          voice: 'en-US-AndrewNeural',
+          rate: 0.94,
+        };
+      }
 
-    } catch (error) {
+      const ttsRes = await fetch('/api/generate-audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(audioBody),
+      });
+      if (!ttsRes.ok) {
+        throw new Error('Speech synthesis unavailable right now');
+      }
+      const audioBlob = await ttsRes.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audioElement = new Audio(audioUrl);
+      audioRef.current = audioElement;
+      startBackgroundMusic();
+      await audioElement.play();
+      setIsPlaying(true);
+      setIsGenerating(false);
+      setLoadingMessage('');
+      audioElement.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        setIsPlaying(false);
+        setCurrentSection(null);
+        fadeOutMusic();
+      };
+    } catch (err) {
       setIsGenerating(false);
       setLoadingMessage('');
       setCurrentSection(null);
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      setError(`Failed to generate audio: ${errorMessage}`);
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      setError(`Failed to play audio: ${errorMessage}`);
     }
   };
 
@@ -299,6 +284,54 @@ export default function SacredArchitectureClient({ churches, countries, styles }
             church={todaysFeaturedChurch}
             onClick={() => handleCardClick(todaysFeaturedChurch)}
           />
+
+          {/* Quick Two-Voice Podcast Discussion Bar right on Today's Church */}
+          <div className="mt-5 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#FCFBF8] to-[#F7F1E3] p-5 shadow-md">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A65B3A]">
+                  Claire &amp; Andrew Podcast · Today’s Sacred Space
+                </div>
+                <p className="text-sm text-[#4E463D] mt-0.5">
+                  Hear a lively 60-second two-host conversation on {todaysFeaturedChurch.name} &amp; its “Did You Know?” gems.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleListen('funFacts', todaysFeaturedChurch)}
+                disabled={isGenerating}
+                className={`px-4 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
+                  currentSection === 'funFacts' && isPlaying
+                    ? 'bg-red-500 hover:bg-red-600 text-white'
+                    : 'bg-[#4F6348] hover:bg-[#3F5139] text-white'
+                } disabled:opacity-50`}
+              >
+                {isGenerating && currentSection === 'funFacts'
+                  ? '⏳ Preparing Podcast…'
+                  : currentSection === 'funFacts' && isPlaying
+                  ? '⏹️ Stop Podcast'
+                  : '🎙️ Listen: 60s Podcast'}
+              </button>
+            </div>
+            {error && !selectedChurch && (
+              <p className="mt-2 text-xs text-red-600">{error}</p>
+            )}
+            {podcastDialogue.length > 0 && !selectedChurch && (
+              <div className="mt-4 space-y-2 border-t border-[#E6DDD0] pt-3">
+                {podcastSummary && (
+                  <p className="text-xs text-[#655C50] italic">{podcastSummary}</p>
+                )}
+                {podcastDialogue.map((t, idx) => (
+                  <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#FBF6EE] border border-[#E6D4BE]' : 'bg-[#EFF4EC] border border-[#C8D4C2]'}`}>
+                    <span className={`font-bold uppercase tracking-wider mr-1.5 ${t.speaker === 'Claire' ? 'text-[#A65B3A]' : 'text-[#35462F]'}`}>
+                      {t.speaker}:
+                    </span>
+                    <span className="text-[#2A241E]">{t.text}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Come Back Tomorrow Message */}
@@ -404,12 +437,27 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                         : 'bg-[#D4AF37] hover:bg-[#c49d2f] text-white'
                     } disabled:opacity-50`}
                   >
-                    {currentSection === 'funFacts' && isPlaying ? '⏹️ Stop All' : '🎧 Listen to All'}
+                    {currentSection === 'funFacts' && isPlaying ? '⏹️ Stop Podcast' : '🎙️ Podcast Discussion'}
                   </button>
                 </div>
                 <p className="text-gray-600 text-sm mb-4">
-                  🎧 Click "Listen to All" for audio tour, or click each card to reveal the text
+                  🎙️ Hear Claire & Andrew discuss the “Did You Know?” highlights aloud, or click each card below to read.
                 </p>
+                {podcastDialogue.length > 0 && (
+                  <div className="mb-4 space-y-2 rounded-xl border border-[#D4AF37]/30 bg-white/90 p-3.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#A65B3A]">
+                      Claire &amp; Andrew Discussion Transcript
+                    </div>
+                    {podcastDialogue.map((t, idx) => (
+                      <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#FBF6EE]' : 'bg-[#EFF4EC]'}`}>
+                        <span className={`font-bold mr-1.5 ${t.speaker === 'Claire' ? 'text-[#A65B3A]' : 'text-[#35462F]'}`}>
+                          {t.speaker}:
+                        </span>
+                        <span className="text-gray-800">{t.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="space-y-3">
                   {selectedChurch.quickFacts.map((fact: string, i: number) => (
                     <div key={i} className="bg-white border-2 border-[#D4AF37]/30 rounded-lg overflow-hidden">

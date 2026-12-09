@@ -818,6 +818,67 @@ class SoundEngine {
     audio.play().catch(handleError);
   }
 
+  public speakDialogue(
+    dialogue: Array<{ speaker: 'Claire' | 'Andrew'; text: string }>,
+    onEnd?: () => void
+  ) {
+    this.stopSpeaking();
+    if (typeof window === 'undefined' || !Array.isArray(dialogue) || dialogue.length === 0) {
+      if (onEnd) onEnd();
+      return;
+    }
+
+    const token = ++this.narrationToken;
+    if (this.htmlAudioElement) {
+      this.htmlAudioElement.volume = Math.min(1.0, this.volume * 0.22);
+    }
+
+    fetch('/api/generate-audio', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dialogue, rate: 0.98 }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Dialogue audio failed');
+        return res.blob();
+      })
+      .then((blob) => {
+        if (this.narrationToken !== token) return;
+        if (this.activeNarrationBlobUrl) {
+          URL.revokeObjectURL(this.activeNarrationBlobUrl);
+        }
+        const blobUrl = URL.createObjectURL(blob);
+        this.activeNarrationBlobUrl = blobUrl;
+
+        const audio = this.sharedNarrationPlayer || new Audio();
+        this.sharedNarrationPlayer = audio;
+        audio.muted = false;
+        audio.volume = 0.95;
+        audio.src = blobUrl;
+        this.narrationAudioElement = audio;
+
+        const finish = () => {
+          if (this.narrationToken !== token) return;
+          if (this.activeNarrationBlobUrl === blobUrl) {
+            URL.revokeObjectURL(blobUrl);
+            this.activeNarrationBlobUrl = null;
+          }
+          if (this.narrationAudioElement === audio) this.narrationAudioElement = null;
+          if (this.htmlAudioElement) this.htmlAudioElement.volume = Math.min(1.0, this.volume);
+          if (onEnd) onEnd();
+        };
+
+        audio.onended = finish;
+        audio.onerror = finish;
+        audio.play().catch(finish);
+      })
+      .catch(() => {
+        if (this.narrationToken !== token) return;
+        const fallbackText = dialogue.map((t) => t.text).join(' ');
+        this.speakNarration(fallbackText, onEnd);
+      });
+  }
+
   public speakNarration(text: string, onEnd?: () => void) {
     this.stopSpeaking();
     if (typeof window === 'undefined' || !text.trim()) {

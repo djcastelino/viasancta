@@ -129,6 +129,8 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
   const [mapStyle, setMapStyle] = useState<GlobeMapStyle>('satellite_hd');
   const [isNarrating, setIsNarrating] = useState<boolean>(false);
   const [isAutoTouring, setIsAutoTouring] = useState<boolean>(false);
+  const [podcastDialogue, setPodcastDialogue] = useState<Array<{ speaker: 'Claire' | 'Andrew'; text: string }>>([]);
+  const [isLoadingPodcast, setIsLoadingPodcast] = useState<boolean>(false);
 
   const autoTourRef = useRef<boolean>(false);
   const autoTourTimerRef = useRef<number | null>(null);
@@ -147,6 +149,7 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
     clearAutoTourTimer();
     soundEngine.stopSpeaking();
     setIsNarrating(false);
+    setIsLoadingPodcast(false);
   }, [clearAutoTourTimer]);
 
   useEffect(() => {
@@ -1209,10 +1212,15 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
         stopNarrationAndTour();
         return;
       }
+
       setIsNarrating(true);
-      const script = buildAndrewStopScript(saintTrail.saintName, stop, trailStops.length);
-      soundEngine.speakNarration(script, () => {
+      setIsLoadingPodcast(true);
+      const paragraphs = getStopNarrativeParagraphs(stop);
+      const fallbackScript = buildAndrewStopScript(saintTrail.saintName, stop, trailStops.length);
+
+      const finishTurn = () => {
         setIsNarrating(false);
+        setIsLoadingPodcast(false);
         if (continueTour && autoTourRef.current) {
           if (idx < trailStops.length - 1) {
             const nextIdx = idx + 1;
@@ -1230,7 +1238,37 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
             resetRegionalOverview();
           }
         }
-      });
+      };
+
+      fetch('/api/podcast-discussion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topicType: 'saint',
+          title: `${saintTrail.saintName} — ${stop.title}`,
+          subtitle: `${stop.modernPlaceName}, ${stop.modernCountry}`,
+          facts: [stop.didYouKnowHighlight, stop.whatYouCanSeeToday].filter(Boolean),
+          story: paragraphs.join(' '),
+          quote: stop.saintQuote || '',
+        }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          setIsLoadingPodcast(false);
+          const turns = Array.isArray(data?.dialogue) ? data.dialogue : [];
+          if (turns.length > 0) {
+            setPodcastDialogue(turns);
+            soundEngine.speakDialogue(turns, finishTurn);
+          } else {
+            setPodcastDialogue([]);
+            soundEngine.speakNarration(fallbackScript, finishTurn);
+          }
+        })
+        .catch(() => {
+          setIsLoadingPodcast(false);
+          setPodcastDialogue([]);
+          soundEngine.speakNarration(fallbackScript, finishTurn);
+        });
     },
     [trailStops, saintTrail.saintName, stopNarrationAndTour, zoomToStopOnGlobe, clearAutoTourTimer, resetRegionalOverview]
   );
@@ -1582,12 +1620,12 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
                 {isNarrating ? (
                   <>
                     <Square className="h-3.5 w-3.5 fill-current" />
-                    <span>Stop Andrew</span>
+                    <span>Stop Podcast</span>
                   </>
                 ) : (
                   <>
                     <Volume2 className="h-4 w-4" />
-                    <span>Listen with Andrew</span>
+                    <span>{isLoadingPodcast ? 'Preparing Podcast…' : 'Podcast Discussion (2 Voices)'}</span>
                   </>
                 )}
               </button>
@@ -1650,15 +1688,53 @@ export const Version2GlobeDetective: React.FC<Version2GlobeDetectiveProps> = ({
               )}
 
               {currentStop.didYouKnowHighlight && (
-                <details className="rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] px-4 py-3">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A65B3A]">
-                    <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                    <span>Historical Note · Did You Know?</span>
+                <details className="rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] px-4 py-3" open>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#A65B3A]">
+                    <span className="inline-flex items-center gap-2">
+                      <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                      <span>Historical Note · Did You Know?</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleListenAndrew();
+                      }}
+                      className="rounded-lg border border-[#D4AF37]/50 bg-[#FCFBF8] px-2.5 py-1 text-[10px] font-bold text-[#4F6348] hover:bg-[#EAEFE7] cursor-pointer"
+                    >
+                      {isNarrating ? '⏹ Stop Podcast' : '🎙️ Hear Podcast'}
+                    </button>
                   </summary>
                   <p className="mt-2 text-sm leading-relaxed text-[#4E463D]">
                     {currentStop.didYouKnowHighlight}
                   </p>
                 </details>
+              )}
+              {podcastDialogue.length > 0 && (
+                <div className="rounded-xl border border-[#DCD2C0] bg-[#FCFBF8] p-3.5 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#4F6348]">
+                    Claire &amp; Andrew Podcast Discussion
+                  </div>
+                  {podcastDialogue.map((t, idx) => (
+                    <div
+                      key={idx}
+                      className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${
+                        t.speaker === 'Claire'
+                          ? 'bg-[#FBF6EE] border border-[#E6D4BE]'
+                          : 'bg-[#EFF4EC] border border-[#C8D4C2]'
+                      }`}
+                    >
+                      <span
+                        className={`font-bold uppercase tracking-wider mr-1.5 ${
+                          t.speaker === 'Claire' ? 'text-[#A65B3A]' : 'text-[#35462F]'
+                        }`}
+                      >
+                        {t.speaker}:
+                      </span>
+                      <span className="text-[#2A241E]">{t.text}</span>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
 

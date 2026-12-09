@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -23,6 +23,67 @@ interface Church {
 export default function TodaysFeaturedChurch() {
   const [featuredChurch, setFeaturedChurch] = useState<Church | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [podLoading, setPodLoading] = useState(false);
+  const [podPlaying, setPodPlaying] = useState(false);
+  const podAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (podAudioRef.current) {
+        podAudioRef.current.pause();
+        podAudioRef.current = null;
+      }
+    };
+  }, []);
+
+  const handlePlayFeaturedPodcast = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!featuredChurch) return;
+    if (podPlaying && podAudioRef.current) {
+      podAudioRef.current.pause();
+      podAudioRef.current.currentTime = 0;
+      setPodPlaying(false);
+      return;
+    }
+    try {
+      setPodLoading(true);
+      const podRes = await fetch('/api/podcast-discussion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topicType: 'architecture',
+          title: featuredChurch.name,
+          subtitle: `${featuredChurch.location.city}, ${featuredChurch.location.country}`,
+          facts: featuredChurch.quickFacts || [],
+          extra: `${featuredChurch.architectureStyle}. Built ${featuredChurch.built}.`,
+        }),
+      });
+      if (!podRes.ok) throw new Error('Podcast script unavailable');
+      const podData = await podRes.json();
+      const ttsRes = await fetch('/api/generate-audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dialogue: podData.dialogue, rate: 1.0 }),
+      });
+      if (!ttsRes.ok) throw new Error('Podcast audio unavailable');
+      const blob = await ttsRes.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = podAudioRef.current || new Audio();
+      podAudioRef.current = audio;
+      audio.src = url;
+      audio.onended = () => {
+        URL.revokeObjectURL(url);
+        setPodPlaying(false);
+      };
+      await audio.play();
+      setPodPlaying(true);
+    } catch {
+      setPodPlaying(false);
+    } finally {
+      setPodLoading(false);
+    }
+  };
   const pathname = usePathname();
   const isOnArchitecturePage = pathname === '/sacred-architecture';
 
@@ -114,10 +175,20 @@ export default function TodaysFeaturedChurch() {
 
             {/* Did You Know? */}
             <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 mb-6">
-              <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
-                <span>💡</span>
-                <span>Did You Know?</span>
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 className="font-bold text-lg flex items-center gap-2">
+                  <span>💡</span>
+                  <span>Did You Know?</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={handlePlayFeaturedPodcast}
+                  disabled={podLoading}
+                  className="rounded-full bg-white text-amber-800 hover:bg-amber-50 px-3 py-1 text-xs font-bold shadow transition cursor-pointer disabled:opacity-60"
+                >
+                  {podLoading ? 'Preparing Podcast…' : podPlaying ? '⏹ Stop Podcast' : '🎙️ Listen: Claire & Andrew'}
+                </button>
+              </div>
               <p className="text-white/95 text-sm leading-relaxed">
                 {featuredChurch.quickFacts[0]}
               </p>

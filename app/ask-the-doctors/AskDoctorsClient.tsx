@@ -65,10 +65,19 @@ interface RetrievedSource {
   excerpt: string;
 }
 
+interface DialogueTurn {
+  speaker: 'Claire' | 'Andrew';
+  text: string;
+}
+
 interface AskResponse {
   question: string;
   doctor: string;
+  mode?: 'dialogue' | 'essay';
+  summary?: string;
   answer: string;
+  dialogue?: DialogueTurn[];
+  followUps?: string[];
   spokenText: string;
   scriptureRefs: string[];
   sources: RetrievedSource[];
@@ -99,6 +108,9 @@ export default function AskDoctorsClient() {
 
   const [selectedDoctor, setSelectedDoctor] = useState<string>('all');
   const [question, setQuestion] = useState<string>('');
+  const [askMode, setAskMode] = useState<'dialogue' | 'essay'>('dialogue');
+  const [followUpInput, setFollowUpInput] = useState<string>('');
+  const [historyLog, setHistoryLog] = useState<Array<{ question: string; summary?: string }>>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [stage, setStage] = useState<ResearchStage>('idle');
   const [livePassages, setLivePassages] = useState<RetrievedSource[]>([]);
@@ -167,10 +179,17 @@ export default function AskDoctorsClient() {
     }
   }
 
-  async function playAndrewVoice(spokenText: string, reqId?: number, isAuto = false) {
-    if (!spokenText) return;
+  async function playPodcastAudio(
+    spokenText: string,
+    dialogue?: DialogueTurn[],
+    reqId?: number,
+    isAuto = false
+  ) {
+    const hasDialogue = Array.isArray(dialogue) && dialogue.length > 0;
+    if (!spokenText && !hasDialogue) return;
     setAudioLoading(true);
     setAutoplayBlocked(false);
+
     const audio = audioRef.current || new Audio();
     audioRef.current = audio;
     audio.preload = 'auto';
@@ -180,15 +199,20 @@ export default function AskDoctorsClient() {
       const res = await fetch('/api/doctors/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: spokenText }),
+        body: JSON.stringify(
+          hasDialogue
+            ? { dialogue, text: spokenText }
+            : { text: spokenText }
+        ),
       });
       if (reqId !== undefined && reqId !== requestIdRef.current) return;
       if (!res.ok) {
         if (!isAuto) {
-          setErrorMsg('Andrew voice narration is momentarily busy. Please try again.');
+          setErrorMsg('Podcast narration is momentarily busy. Please try again.');
         }
         return;
       }
+
       const blob = await res.blob();
       if (reqId !== undefined && reqId !== requestIdRef.current) return;
       if (audioUrlRef.current) {
@@ -196,7 +220,6 @@ export default function AskDoctorsClient() {
       }
       const url = URL.createObjectURL(blob);
       audioUrlRef.current = url;
-
       audio.src = url;
       audio.onended = () => setIsPlaying(false);
       audio.onerror = () => setIsPlaying(false);
@@ -206,7 +229,7 @@ export default function AskDoctorsClient() {
       if (isAuto) {
         setAutoplayBlocked(true);
       } else {
-        setErrorMsg('Could not play Andrew audio on this device.');
+        setErrorMsg('Could not play podcast audio on this device.');
       }
     } finally {
       if (reqId === undefined || reqId === requestIdRef.current) {
@@ -215,27 +238,30 @@ export default function AskDoctorsClient() {
     }
   }
 
-  async function handleAsk(customQuestion?: string) {
+  async function handleAsk(customQuestion?: string, isFollowUp = false) {
     const q = (customQuestion ?? question).trim();
     if (!q || loading) return;
-    if (customQuestion) setQuestion(customQuestion);
+    if (customQuestion && !isFollowUp) setQuestion(customQuestion);
+    if (isFollowUp) setFollowUpInput('');
 
     const myReqId = ++requestIdRef.current;
     stopAudio();
     if (autoSpeak) {
       unlockSafariAudio();
     }
-
     setLoading(true);
     setStage('searching');
     setLivePassages([]);
+    const prevHistory = isFollowUp ? historyLog.slice(-3) : [];
+    if (!isFollowUp) {
+      setHistoryLog([]);
+    }
     setResult(null);
     setErrorMsg('');
     setAutoplayBlocked(false);
     setHighlightedSourceIdx(null);
 
     try {
-      // Stage 1: Real fast PDF archive lookup so the pilgrim sees the exact PDFs & pages Andrew opens
       try {
         const retRes = await fetch(
           `/api/doctors/retrieve?q=${encodeURIComponent(q)}&doctor=${encodeURIComponent(selectedDoctor)}`
@@ -248,28 +274,31 @@ export default function AskDoctorsClient() {
           }
         }
       } catch {
-        // Non-fatal: /api/doctors/ask performs authoritative retrieval as well
+        // Authoritative retrieval happens in /api/doctors/ask
       }
 
       if (myReqId !== requestIdRef.current) return;
       setStage('analyzing');
 
-      // Stage 2: Andrew reads, compares, and analyzes those verified public-domain PDF passages
       const res = await fetch('/api/doctors/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, doctor: selectedDoctor }),
+        body: JSON.stringify({
+          question: q,
+          doctor: selectedDoctor,
+          mode: askMode,
+          history: prevHistory,
+        }),
       });
-      const data = await res.json();
+      const data: AskResponse & { error?: string } = await res.json();
       if (myReqId !== requestIdRef.current) return;
-
       if (!res.ok) {
-        setErrorMsg(data.error || 'Unable to reach Andrew right now. Please try again.');
+        setErrorMsg(data.error || 'Unable to reach the study hosts right now. Please try again.');
         return;
       }
 
       setResult(data);
-      // Open the first 2 source excerpts by default for immediate verification
+      setHistoryLog([...prevHistory, { question: q, summary: data.summary || '' }].slice(-3));
       const initExp: Record<number, boolean> = {};
       if (Array.isArray(data.sources)) {
         data.sources.slice(0, 2).forEach((s: RetrievedSource) => {
@@ -280,13 +309,12 @@ export default function AskDoctorsClient() {
       setLoading(false);
       setStage('idle');
 
-      // Stage 3: Automatically speak Andrew's analysis aloud when Voice is enabled
-      if (autoSpeak && data.spokenText) {
-        void playAndrewVoice(data.spokenText, myReqId, true);
+      if (autoSpeak && (data.spokenText || (data.dialogue && data.dialogue.length > 0))) {
+        void playPodcastAudio(data.spokenText, data.dialogue, myReqId, true);
       }
     } catch {
       if (myReqId === requestIdRef.current) {
-        setErrorMsg('Connection interrupted. Please try asking Andrew again.');
+        setErrorMsg('Connection interrupted. Please try asking again.');
       }
     } finally {
       if (myReqId === requestIdRef.current) {
@@ -296,15 +324,15 @@ export default function AskDoctorsClient() {
     }
   }
 
-  async function handleListenAndrew() {
-    if (!result?.spokenText) return;
+  async function handleListenPodcast() {
+    if (!result?.spokenText && !result?.dialogue?.length) return;
     if (isPlaying) {
       stopAudio();
       return;
     }
     setErrorMsg('');
     unlockSafariAudio();
-    await playAndrewVoice(result.spokenText, requestIdRef.current, false);
+    await playPodcastAudio(result.spokenText, result.dialogue, requestIdRef.current, false);
   }
 
   function jumpToSource(numIndex: number) {
@@ -389,7 +417,7 @@ export default function AskDoctorsClient() {
           Ask the Doctors of the Church
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#5C5347]">
-          Guided by <span className="text-[#4F6348] font-semibold">Andrew</span> — who opens, analyzes, and speaks
+          Hosted as a warm two-voice podcast by <span className="text-[#4F6348] font-semibold">Claire &amp; Andrew</span> — who open, discuss, and cite
           directly from {stats.totalPdfPages.toLocaleString()} pages of pre-1929 public-domain writings by St. Augustine,
           St. Thomas Aquinas, St. Jerome, St. John Chrysostom, St. Francis de Sales, St. Teresa of Ávila,
           St. Thérèse of Lisieux, St. Ignatius of Antioch, St. Irenaeus, and more.
@@ -403,6 +431,30 @@ export default function AskDoctorsClient() {
             Choose Your Inquiry Scope
           </span>
           <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-xl border border-[#DCD2C0] bg-[#F5F0E6] p-0.5">
+              <button
+                type="button"
+                onClick={() => setAskMode('dialogue')}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
+                  askMode === 'dialogue'
+                    ? 'bg-[#4F6348] text-white shadow-sm'
+                    : 'text-[#5C5347] hover:text-[#221E1A]'
+                }`}
+              >
+                Podcast (2 Voices)
+              </button>
+              <button
+                type="button"
+                onClick={() => setAskMode('essay')}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
+                  askMode === 'essay'
+                    ? 'bg-[#4F6348] text-white shadow-sm'
+                    : 'text-[#5C5347] hover:text-[#221E1A]'
+                }`}
+              >
+                Solo Essay
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -420,12 +472,12 @@ export default function AskDoctorsClient() {
               {autoSpeak ? (
                 <>
                   <Volume2 className="h-3.5 w-3.5 text-[#4F6348]" />
-                  <span>Andrew Voice: On</span>
+                  <span>Podcast Voice: On</span>
                 </>
               ) : (
                 <>
                   <VolumeX className="h-3.5 w-3.5" />
-                  <span>Andrew Voice: Off</span>
+                  <span>Podcast Voice: Off</span>
                 </>
               )}
             </button>
@@ -615,7 +667,7 @@ export default function AskDoctorsClient() {
                 <div className="h-4 w-4 shrink-0 rounded-full border border-[#DCD2C0]" />
               )}
               <span>
-                Reading these passages side by side, analyzing the Saints’ teachings, and preparing Andrew’s spoken reflection…
+                Reading these passages side by side and preparing Claire & Andrew’s grounded podcast discussion…
               </span>
             </div>
           </div>
@@ -637,7 +689,7 @@ export default function AskDoctorsClient() {
                 <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#4F6348]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>
-                    Andrew’s Reflection ·{' '}
+                    Claire &amp; Andrew Podcast ·{' '}
                     {result.abstained
                       ? 'No Direct PDF Match'
                       : `Analyzed ${result.sources.length} Public-Domain PDF Passages`}
@@ -651,7 +703,7 @@ export default function AskDoctorsClient() {
               {result.spokenText && (
                 <button
                   type="button"
-                  onClick={handleListenAndrew}
+                  onClick={handleListenPodcast}
                   disabled={audioLoading}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-sm disabled:opacity-60 transition-colors cursor-pointer ${
                     isPlaying
@@ -662,17 +714,17 @@ export default function AskDoctorsClient() {
                   {audioLoading ? (
                     <>
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      <span>Andrew is preparing to speak…</span>
+                      <span>Preparing podcast voices…</span>
                     </>
                   ) : isPlaying ? (
                     <>
                       <Square className="h-3.5 w-3.5 fill-current" />
-                      <span>Andrew is Speaking · Stop</span>
+                      <span>Playing Podcast · Stop</span>
                     </>
                   ) : (
                     <>
                       <Volume2 className="h-3.5 w-3.5" />
-                      <span>{autoplayBlocked ? 'Tap to Hear Andrew Speak' : 'Listen with Andrew'}</span>
+                      <span>{autoplayBlocked ? 'Tap to Play Podcast' : (result.dialogue?.length ? 'Listen: Claire & Andrew' : 'Listen with Andrew')}</span>
                     </>
                   )}
                 </button>
@@ -702,7 +754,108 @@ export default function AskDoctorsClient() {
               </div>
             )}
 
-            <div>{renderProseWithCitations(result.answer)}</div>
+            {result.dialogue && result.dialogue.length > 0 ? (
+              <div className="space-y-3">
+                {result.summary && (
+                  <div className="rounded-xl border-l-4 border-[#A65B3A] bg-[#F6F2EA] px-4 py-3 text-sm leading-relaxed text-[#2D261F]">
+                    <span className="font-bold text-[#A65B3A] mr-1.5">Key Takeaway:</span>
+                    {result.summary}
+                  </div>
+                )}
+                <div className="space-y-2.5">
+                  {result.dialogue.map((turn, tIdx) => {
+                    const isClaire = turn.speaker === 'Claire';
+                    const tokens = turn.text.split(/(\[\d+\])/g);
+                    return (
+                      <div
+                        key={tIdx}
+                        className={`rounded-xl border px-4 py-3 ${
+                          isClaire
+                            ? 'border-[#E6D4BE] bg-[#FBF6EE]'
+                            : 'border-[#C8D4C2] bg-[#EFF4EC]'
+                        }`}
+                      >
+                        <div
+                          className={`text-[11px] font-bold uppercase tracking-[0.14em] mb-1 ${
+                            isClaire ? 'text-[#A65B3A]' : 'text-[#35462F]'
+                          }`}
+                        >
+                          {turn.speaker}
+                        </div>
+                        <p className="font-serif text-[16px] leading-[1.7] text-[#2A241E]">
+                          {tokens.map((tok, k) => {
+                            const m = tok.match(/^\[(\d+)\]$/);
+                            if (m) {
+                              const num = Number(m[1]);
+                              return (
+                                <button
+                                  key={k}
+                                  type="button"
+                                  onClick={() => jumpToSource(num)}
+                                  title={`Verify verbatim PDF excerpt [${num}]`}
+                                  className="mx-0.5 inline-flex items-center justify-center rounded border border-[#C8D4C2] bg-[#FCFBF8] px-1.5 py-0.5 align-baseline font-sans text-[11px] font-bold text-[#35462F] hover:bg-[#4F6348] hover:text-white transition-colors cursor-pointer"
+                                >
+                                  {num}
+                                </button>
+                              );
+                            }
+                            return <React.Fragment key={k}>{tok}</React.Fragment>;
+                          })}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div>{renderProseWithCitations(result.answer)}</div>
+            )}
+
+            {!result.abstained && (
+              <div className="mt-5 rounded-xl border border-dashed border-[#D8CCBA] bg-[#FAF7F2] p-4">
+                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A65B3A] mb-2">
+                  Continue the Podcast Discussion
+                </div>
+                {result.followUps && result.followUps.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {result.followUps.map((fu) => (
+                      <button
+                        key={fu}
+                        type="button"
+                        onClick={() => handleAsk(fu, true)}
+                        disabled={loading}
+                        className="rounded-lg border border-[#DCD2C0] bg-[#FCFBF8] px-2.5 py-1.5 text-left text-xs text-[#4E463D] hover:border-[#4F6348] hover:bg-[#EAEFE7] transition-colors cursor-pointer"
+                      >
+                        {fu}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={followUpInput}
+                    onChange={(e) => setFollowUpInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && followUpInput.trim()) {
+                        e.preventDefault();
+                        void handleAsk(followUpInput, true);
+                      }
+                    }}
+                    placeholder="Ask Claire & Andrew a follow-up question…"
+                    className="flex-1 rounded-xl border border-[#DCD2C0] bg-white px-3 py-2 text-xs sm:text-sm text-[#221E1A] placeholder:text-[#8E8374] focus:border-[#4F6348] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => followUpInput.trim() && handleAsk(followUpInput, true)}
+                    disabled={loading || !followUpInput.trim()}
+                    className="rounded-xl bg-[#4F6348] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3F5139] disabled:opacity-50 cursor-pointer"
+                  >
+                    Ask Follow-Up
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* BIBLICAL CHAPTER:VERSE REFERENCES ONLY */}
             {result.scriptureRefs && result.scriptureRefs.length > 0 && (
