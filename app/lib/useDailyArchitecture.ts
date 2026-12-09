@@ -1,19 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { dailyChallengeIndex, watchLocalDay } from "./localCalendar";
+import { architectureHeroImage, type DailyArchitecture } from "./architectureImage";
 
-export interface DailyArchitecture {
-  name: string;
-  location: { city: string; country: string };
-  images?: { url: string }[];
-}
-
-export function architectureHeroImage(church: DailyArchitecture) {
-  const image = church.images?.[0]?.url;
-  return image?.startsWith("/images/architecture/")
-    ? image.replace(/\.png$/, ".webp")
-    : image || "/images/home/architecture.webp";
-}
+export { architectureHeroImage, type DailyArchitecture };
 
 /** Shared by the homepage hero and the Sacred Architecture page. */
 export function useDailyArchitecture<T extends DailyArchitecture>(churches: T[]): T | null {

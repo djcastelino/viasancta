@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Building2, Clock, Compass, MapPin, Palette, Sparkles } from 'lucide-react';
 import { getChurchBySlugOrId } from '@/app/lib/catalog';
-import { architectureHeroImage } from '@/app/lib/useDailyArchitecture';
+import { architectureHeroImage } from '@/app/lib/architectureImage';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
 
 export const revalidate = 86400;

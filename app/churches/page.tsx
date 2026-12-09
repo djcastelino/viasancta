@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, Compass, MapPin } from 'lucide-react';
 import { getAllChurches } from '@/app/lib/catalog';
-import { architectureHeroImage } from '@/app/lib/useDailyArchitecture';
+import { architectureHeroImage } from '@/app/lib/architectureImage';
 
 export const revalidate = 86400;
 
