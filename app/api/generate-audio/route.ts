@@ -25,13 +25,34 @@ export async function POST(request: NextRequest) {
         throw new ServiceError('Invalid or missing dialogue.', 400);
       }
 
-      const audio = await synthesizeDialogue(turns, rate);
-      return new NextResponse(audio, {
-        headers: {
-          'Content-Type': 'audio/mpeg',
-          'Cache-Control': 'public, max-age=86400',
-        },
-      });
+      try {
+        const audio = await synthesizeDialogue(turns, rate);
+        return new NextResponse(audio, {
+          headers: {
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=86400',
+          },
+        });
+      } catch {
+        const fallbackBase =
+          process.env.DOCTORS_LIBRARY_API_URL ||
+          'https://reels.192-227-172-231.sslip.io/doctors-api';
+        const fbRes = await fetch(`${fallbackBase}/tts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dialogue: turns }),
+          signal: AbortSignal.timeout(45000),
+          cache: 'no-store',
+        });
+        if (!fbRes.ok) throw new ServiceError('Podcast audio is temporarily unavailable.', 502);
+        const fbBuf = await fbRes.arrayBuffer();
+        return new NextResponse(fbBuf, {
+          headers: {
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=86400',
+          },
+        });
+      }
     }
 
     const text = required(body, 'text', 20000);

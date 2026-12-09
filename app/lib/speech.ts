@@ -79,12 +79,13 @@ export async function synthesizeDialogue(turns: DialogueTurn[], rate = 1) {
   }
 
   const rateVal = normalizeRate(rate);
-  const bodyParts = cleanTurns.map((t) => {
+  const bodyParts = cleanTurns.map((t, idx) => {
     const voice = t.speaker === 'Claire' ? 'en-US-AvaNeural' : 'en-US-AndrewNeural';
     const turnRate = t.speaker === 'Claire' ? rateVal : String(Math.max(0.85, Math.min(1.5, Number(rateVal) * 0.97)));
-    return `<voice name="${voice}"><prosody rate="${turnRate}">${escapeXml(t.text)}</prosody></voice>`;
+    const pause = idx < cleanTurns.length - 1 ? '<break time="460ms"/>' : '';
+    return `<voice name="${voice}"><prosody rate="${turnRate}">${escapeXml(t.text)}</prosody>${pause}</voice>`;
   });
 
-  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">${bodyParts.join('<break time="460ms"/>')}</speak>`;
+  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">${bodyParts.join('')}</speak>`;
   return callAzureSsml(ssml);
 }
