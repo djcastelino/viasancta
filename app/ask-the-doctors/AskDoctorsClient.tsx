@@ -86,6 +86,19 @@ interface AskResponse {
 
 type ResearchStage = 'idle' | 'searching' | 'analyzing' | 'voicing';
 
+const QUICK_TOPICS = [
+  'Eucharist',
+  'Fear of God',
+  'Grace',
+  'Confession',
+  'Purgatory',
+  'Suffering',
+  'Humility',
+  'Prayer',
+  'Mercy',
+  'Trinity',
+];
+
 const STARTER_QUESTIONS = [
   'What do the Doctors teach about the Eucharist and the Real Presence?',
   'What do St. Augustine and St. Thomas Aquinas teach about grace and free will?',
@@ -578,8 +591,8 @@ export default function AskDoctorsClient() {
               maxLength={400}
               placeholder={
                 activeDoctorObj
-                  ? `Ask Andrew what ${activeDoctorObj.name} wrote about...`
-                  : 'Ask Andrew what the Doctors & Early Fathers teach about...'
+                  ? `Type a topic (e.g. Fear of God, Grace) or ask ${activeDoctorObj.name}...`
+                  : 'Type 1–2 words (e.g. Eucharist, Fear of God, Grace) or ask a question...'
               }
               className="w-full rounded-xl border border-[#DCD2C0] bg-[#F5F0E6] py-3 pl-10 pr-4 text-sm sm:text-base text-[#221E1A] placeholder-[#857A6B] focus:border-[#4F6348] focus:bg-[#FCFBF8] focus:outline-none transition-colors"
             />
@@ -603,8 +616,28 @@ export default function AskDoctorsClient() {
           </button>
         </form>
 
+        {/* 1-2 WORD QUICK TOPICS */}
+        <div className="mt-3.5">
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A65B3A] mb-1.5">
+            Quick 1–2 Word Topic Podcasts (Copyright-Free Doctors + Bible Chapter:Verse)
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {QUICK_TOPICS.map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => handleAsk(topic)}
+                disabled={loading}
+                className="rounded-lg border border-[#C8D4C2] bg-[#EAEFE7] px-2.5 py-1 text-xs font-semibold text-[#35462F] hover:border-[#4F6348] hover:bg-[#4F6348] hover:text-white transition-colors cursor-pointer"
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* STARTER QUESTIONS */}
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {STARTER_QUESTIONS.map((sq) => (
             <button
               key={sq}
@@ -869,7 +902,7 @@ export default function AskDoctorsClient() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#A65B3A]">
                     <BookOpen className="h-3.5 w-3.5 text-[#4F6348]" />
-                    Scripture References (Chapter:Verse Only):
+                    Bible Chapter:Verse Guideposts (Look Up in Your Own Bible):
                   </span>
                   {result.scriptureRefs.map((ref) => (
                     <span
