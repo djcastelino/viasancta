@@ -112,6 +112,44 @@ function parseJsonObject(raw: string): Record<string, unknown> | null {
   }
 }
 
+function cleanTurnText(text: string, maxSource: number): string {
+  return sanitizeCitations(
+    text
+      .replace(/[*_`#>]+/g, '')
+      .replace(/^(?:(?:Summary|Key Takeaway|Claire|Andrew)(?:\s+speaking)?)\s*[:—-]\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+    maxSource
+  );
+}
+
+function recoverDialogueTurns(plain: string, maxSource: number): DialogueTurn[] {
+  const turns: DialogueTurn[] = [];
+  const lines = plain.split(/\r?\n/);
+  let currentSpeaker: 'Claire' | 'Andrew' | null = null;
+  let buf: string[] = [];
+  const flush = () => {
+    if (!currentSpeaker) return;
+    const text = cleanTurnText(buf.join(' '), maxSource);
+    if (text) turns.push({ speaker: currentSpeaker, text });
+    buf = [];
+  };
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const m = line.match(/^(?:\*\*)?(Claire|Andrew)(?:\s+speaking)?(?:\*\*)?\s*[:—-]\s*(.*)$/i);
+    if (m) {
+      flush();
+      currentSpeaker = m[1].toLowerCase().startsWith('claire') ? 'Claire' : 'Andrew';
+      if (m[2]) buf.push(m[2]);
+    } else if (currentSpeaker) {
+      buf.push(line);
+    }
+  }
+  flush();
+  return turns.slice(0, 10);
+}
+
 async function synthesizeGroundedResponse(
   question: string,
   doctorSlug: string,
@@ -126,7 +164,7 @@ async function synthesizeGroundedResponse(
   scriptureRefs: string[];
 }> {
   const key = process.env.GROQ_API_KEY;
-  const model = process.env.GROQ_MODEL || 'qwen/qwen3.8-27b';
+  const primaryModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 
   if (!key) {
     throw new ServiceError(
@@ -199,7 +237,7 @@ async function synthesizeGroundedResponse(
 
   const userPrompt = `${histBlock}${focusNote}${topicDirective ? `\n${topicDirective}` : ''}\n\nPILGRIM INQUIRY: ${question}\n\nVERIFIED PUBLIC-DOMAIN PDF EXCERPTS:\n${evidenceBlock}\n\nReturn the strict JSON object grounded solely in [1]..[${passages.length}]:`;
 
-  const callGroq = async (chosenModel: string) => {
+  const callGroq = async (chosenModel: string, useJsonMode = true) => {
     const isGptOss = chosenModel.startsWith('openai/gpt-oss-');
     return fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -214,7 +252,8 @@ async function synthesizeGroundedResponse(
           { role: 'user', content: userPrompt },
         ],
         temperature: 0.3,
-        max_completion_tokens: 960 + (isGptOss ? 1024 : 0),
+        max_completion_tokens: 1100 + (isGptOss ? 1024 : 0),
+        ...(useJsonMode ? { response_format: { type: 'json_object' } } : {}),
         ...(isGptOss ? { reasoning_effort: 'low', include_reasoning: false } : {}),
         ...(chosenModel === 'qwen/qwen3.8-27b'
           ? { reasoning_effort: 'none', reasoning_format: 'hidden' }
@@ -225,23 +264,32 @@ async function synthesizeGroundedResponse(
     });
   };
 
-  let response: Response;
-  try {
-    response = await callGroq(model);
-    if (response.status === 429 && model !== 'llama-3.3-70b-versatile') {
-      response = await callGroq('llama-3.3-70b-versatile');
+  const candidates = Array.from(
+    new Set([primaryModel, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'].filter(Boolean))
+  );
+  let response: Response | null = null;
+  let lastStatus = 502;
+  for (const candidateModel of candidates) {
+    try {
+      let res = await callGroq(candidateModel, true);
+      if (res.status === 400) {
+        res = await callGroq(candidateModel, false);
+      }
+      lastStatus = res.status;
+      if (res.ok) {
+        response = res;
+        break;
+      }
+    } catch {
+      lastStatus = 504;
     }
-  } catch {
-    throw new ServiceError('Could not reach the study synthesizer. Please try again.', 504);
   }
-
-  if (!response.ok) {
-    if (response.status === 429) {
+  if (!response || !response.ok) {
+    if (lastStatus === 429 || response?.status === 429) {
       throw new ServiceError('Many pilgrims are studying right now. Please try again in a moment.', 429);
     }
     throw new ServiceError('Unable to synthesize a response right now. Please try again.', 502);
   }
-
   const data = await response.json();
   const rawContent: string = data?.choices?.[0]?.message?.content?.trim() || '';
   if (!rawContent) {
@@ -262,18 +310,20 @@ async function synthesizeGroundedResponse(
         .filter((t): t is Record<string, unknown> => Boolean(t && typeof t === 'object'))
         .map((t) => ({
           speaker: (String(t.speaker || '').toLowerCase().startsWith('claire') ? 'Claire' : 'Andrew') as 'Claire' | 'Andrew',
-          text: sanitizeCitations(String(t.text || '').replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim(), passages.length),
+          text: cleanTurnText(String(t.text || ''), passages.length),
         }))
         .filter((t) => t.text.length > 0)
         .slice(0, 10);
     }
     cleanAnswer = sanitizeCitations(String(parsed.answer || '').trim(), passages.length);
+    if (mode === 'dialogue' && dialogue.length === 0 && cleanAnswer) {
+      dialogue = recoverDialogueTurns(cleanAnswer, passages.length);
+    }
     if (Array.isArray(parsed.followUps)) {
       followUps = parsed.followUps.map((f) => String(f || '').trim()).filter(Boolean).slice(0, 3);
     }
     scriptureRefs = extractScriptureRefs(parsed.scriptureRefs);
   } else {
-    // Graceful plain-text handling if model didn't wrap in JSON
     let plain = rawContent;
     const refMatch = rawContent.match(/\n?\s*SCRIPTURE_REFS:\s*(.+)$/i);
     if (refMatch) {
@@ -282,8 +332,11 @@ async function synthesizeGroundedResponse(
         scriptureRefs = extractScriptureRefs(refMatch[1]);
       }
     }
+    if (mode === 'dialogue') {
+      dialogue = recoverDialogueTurns(plain, passages.length);
+    }
     cleanAnswer = sanitizeCitations(plain, passages.length);
-    summary = cleanAnswer.split('\n')[0]?.slice(0, 220) || '';
+    summary = cleanAnswer.replace(/^(?:\*\*)?summary\s*[:—-]?\s*/i, '').split('\n')[0]?.slice(0, 220) || '';
   }
 
   if (mode === 'dialogue' && dialogue.length > 0) {
@@ -433,7 +486,7 @@ export async function POST(request: NextRequest) {
       abstained: false,
     };
 
-    if (history.length === 0) {
+    if (history.length === 0 && (mode === 'essay' || dialogue.length >= 2)) {
       if (responseCache.size > 120) {
         const oldest = responseCache.keys().next().value;
         if (oldest) responseCache.delete(oldest);

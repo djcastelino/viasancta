@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
           .filter((t): t is Record<string, unknown> => Boolean(t && typeof t === 'object'))
           .map((t) => ({
             speaker: (String(t.speaker || '').toLowerCase().startsWith('claire') ? 'Claire' : 'Andrew') as 'Claire' | 'Andrew',
-            text: String(t.text || '').replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 1600),
+            text: String(t.text || '').replace(/\[\d+\]/g, '').replace(/^(?:(?:Summary|Claire|Andrew)(?:\s+speaking)?)\s*[:—-]\s*/i, '').replace(/\s+/g, ' ').trim().slice(0, 1600),
           }))
           .filter((t) => t.text.length > 0)
       : [];
