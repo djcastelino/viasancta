@@ -6,6 +6,23 @@ import { useState, useRef, useEffect } from 'react';
 import mountainsData from '@/public/sacred-mountains.json';
 import * as sdk from 'microsoft-cognitiveservices-speech-sdk';
 import SourceLinks from '@/app/components/SourceLinks';
+import {
+  BookOpen,
+  Cross,
+  Headphones,
+  Library,
+  Lightbulb,
+  MapPin,
+  Mountain as MountainIcon,
+  Play,
+  ScrollText,
+  Sparkles,
+  Square,
+} from 'lucide-react';
+
+function stripLeadingEmoji(text: string): string {
+  return text.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '');
+}
 
 interface Mountain {
   id: number;
@@ -192,22 +209,22 @@ export default function SacredMountainsClient() {
       {/* Modal */}
       {selectedMountain && (
         <div role="dialog" aria-modal="true" aria-label={selectedMountain.name} className="journey-dialog fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-[#2c2630] dark:text-[#eee6da] rounded-3xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-transparent dark:border-[#49404a]">
+          <div className="bg-[#fbf9f2] dark:bg-[#2c2630] text-[#342d35] dark:text-[#eee6da] shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-[#dcd5c9] dark:border-[#49404a]">
             {/* Header */}
-            <div className="sticky top-0 bg-gradient-to-r from-[#6e3a6c] to-[#8B4789] text-white p-6 rounded-t-3xl z-10">
-              <div className="flex justify-between items-start">
+            <div className="sticky top-0 bg-[#422d40] text-[#f7eddf] p-6 z-10 border-b border-[#7a6074]/50">
+              <div className="flex justify-between items-start gap-4">
                 <div>
-                  <h2 className="text-3xl font-bold mb-2">{selectedMountain.name}</h2>
-                  <p className="text-white/90">
-                    {selectedMountain.location} • {selectedMountain.elevation}
-                  </p>
-                  <p className="text-sm text-[#D4AF37] font-semibold mt-1">
+                  <p className="pilgrim-eyebrow text-[#d8bf86] mb-2">
                     {selectedMountain.testament}
+                  </p>
+                  <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] mb-1.5">{selectedMountain.name}</h2>
+                  <p className="text-[#eadfe5] text-sm">
+                    {selectedMountain.location} · {selectedMountain.elevation}
                   </p>
                 </div>
                 <button
                   aria-label="Close details" onClick={handleCloseModal}
-                  className="text-white hover:bg-white/20 rounded-full p-2 transition-colors"
+                  className="text-white hover:bg-white/20 rounded-full p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -217,10 +234,10 @@ export default function SacredMountainsClient() {
             </div>
 
             {/* Content */}
-            <div className="p-6 space-y-6">
+            <div className="p-6 sm:p-8 space-y-6">
               {/* Hero Image */}
               {selectedMountain.images[0] && (
-                <div className="rounded-xl overflow-hidden">
+                <div className="overflow-hidden border border-[#dcd5c9] dark:border-[#49404a]">
                   <img
                     src={selectedMountain.images[0].url}
                     alt={selectedMountain.name}
@@ -231,28 +248,37 @@ export default function SacredMountainsClient() {
 
               {/* Audio Sections */}
               {selectedMountain.audioSections.length > 0 && (
-                <div className="bg-gradient-to-br from-purple-50 to-blue-50 dark:from-[#262129] dark:to-[#2c2630] dark:border dark:border-[#49404a] rounded-xl p-6">
-                  <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-4">🎧 Audio Tour</h3>
+                <div className="bg-[#f7f4ec] dark:bg-[#231f25] border border-[#dcd5c9] dark:border-[#49404a] p-6">
+                  <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-4 flex items-center gap-2">
+                    <Headphones size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
+                    <span>Audio Tour</span>
+                  </h3>
                   <div className="space-y-3">
-                    {selectedMountain.audioSections.map((section) => (
-                      <div key={section.id} className="bg-white dark:bg-[#352e3a] dark:border dark:border-[#49404a] rounded-lg p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <span className="text-2xl">{section.icon}</span>
-                            <div>
-                              <h4 className="font-semibold text-slate-800 dark:text-[#eee6da]">{section.title}</h4>
-                              <p className="text-xs text-slate-500 dark:text-[#bbafb8]">{formatDuration(section.duration)}</p>
+                    {selectedMountain.audioSections.map((section, idx) => (
+                      <div key={section.id} className="bg-[#fbf9f2] dark:bg-[#2c2630] border border-[#dcd5c9] dark:border-[#49404a] p-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="bg-[#422d40] dark:bg-[#573c54] text-white w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0">
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <h4 className="font-semibold text-[#342d35] dark:text-[#eee6da]">{section.title}</h4>
+                              <p className="text-xs text-[#746b70] dark:text-[#bbafb8]">{formatDuration(section.duration)}</p>
                             </div>
                           </div>
                           <button
                             onClick={() => isPlayingSection === section.id ? stopAudio() : playAudioSection(section)}
-                            className={`px-4 py-2 rounded-lg font-semibold transition ${
+                            className={`inline-flex items-center gap-2 px-4 min-h-[40px] font-semibold text-sm transition shrink-0 ${
                               isPlayingSection === section.id
-                                ? 'bg-red-500 hover:bg-red-600 text-white'
-                                : 'bg-[#D4AF37] hover:bg-[#c49d2f] text-white'
+                                ? 'bg-[#866c42] hover:bg-[#6f5733] text-white'
+                                : 'bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white'
                             }`}
                           >
-                            {isPlayingSection === section.id ? '⏸ Stop' : '▶️ Play'}
+                            {isPlayingSection === section.id ? (
+                              <><Square size={14} /> Stop</>
+                            ) : (
+                              <><Play size={14} /> Play</>
+                            )}
                           </button>
                         </div>
                       </div>
@@ -263,43 +289,58 @@ export default function SacredMountainsClient() {
 
               {/* Significance */}
               <div>
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-3">Why This Mountain Matters</h3>
-                <p className="text-gray-700 dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.significance}</p>
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <MountainIcon size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Why This Mountain Matters</span>
+                </h3>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.significance}</p>
               </div>
 
               {/* Historical Context */}
               <div>
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-3">Historical Context</h3>
-                <p className="text-gray-700 dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.historicalContext}</p>
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <ScrollText size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Historical Context</span>
+                </h3>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.historicalContext}</p>
               </div>
 
               {/* Theological Significance */}
               <div>
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-3">Theological Significance</h3>
-                <p className="text-gray-700 dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.theologicalSignificance}</p>
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <Cross size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Theological Significance</span>
+                </h3>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedMountain.theologicalSignificance}</p>
               </div>
 
               {/* Key Events */}
               <div>
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-3">Key Events</h3>
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <Sparkles size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Key Events</span>
+                </h3>
                 <ul className="space-y-2">
                   {selectedMountain.keyEvents.map((event, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <span className="text-[#D4AF37] dark:text-[#d3b984]">•</span>
-                      <p className="text-gray-700 dark:text-[#d5cbd3]">{event}</p>
+                      <span className="text-[#9d7d43] dark:text-[#d3b984] font-bold">•</span>
+                      <p className="text-[#4a4049] dark:text-[#d5cbd3]">{event}</p>
                     </li>
                   ))}
                 </ul>
               </div>
 
               {/* Fun Facts */}
-              <div className="bg-yellow-50 dark:bg-[#332a24] dark:border dark:border-[#594934] rounded-xl p-6">
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-4">💡 Fun Facts</h3>
+              <div className="bg-[#f7f4ec] dark:bg-[#231f25] border border-[#dcd5c9] dark:border-[#49404a] p-6">
+                <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-4 flex items-center gap-2">
+                  <Lightbulb size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Fun Facts</span>
+                </h3>
                 <div className="space-y-3">
                   {selectedMountain.funFacts.map((fact, index) => (
                     <div key={index} className="flex items-start gap-2">
-                      <span className="text-lg">{fact.substring(0, 2)}</span>
-                      <p className="text-gray-700 dark:text-[#d5cbd3]">{fact.substring(2)}</p>
+                      <span className="text-[#9d7d43] dark:text-[#d3b984] font-bold">•</span>
+                      <p className="text-[#4a4049] dark:text-[#d5cbd3]">{stripLeadingEmoji(fact)}</p>
                     </div>
                   ))}
                 </div>
@@ -307,12 +348,15 @@ export default function SacredMountainsClient() {
 
               {/* Biblical References */}
               <div>
-                <h3 className="text-2xl font-bold text-[#2C5F87] dark:text-[#d3b984] mb-3">📖 Biblical References</h3>
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <BookOpen size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Biblical References</span>
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {selectedMountain.biblicalReferences.map((ref, index) => (
                     <span
                       key={index}
-                      className="bg-slate-100 dark:bg-[#352e3a] text-slate-700 dark:text-[#d5cbd3] px-3 py-1 rounded-full text-sm font-semibold border border-transparent dark:border-[#49404a]"
+                      className="border border-[#dcd5c9] dark:border-[#49404a] bg-[#f7f4ec] dark:bg-[#231f25] text-[#422d40] dark:text-[#d3b984] px-3 py-1 text-xs font-mono tracking-wide"
                     >
                       {ref}
                     </span>
@@ -321,10 +365,13 @@ export default function SacredMountainsClient() {
               </div>
 
               {/* Sources & References (includes CCC) */}
-              <div className="bg-amber-50 dark:bg-[#332a24] rounded-xl p-6 border border-amber-200 dark:border-[#594934]">
-                <h3 className="text-2xl font-bold text-slate-800 dark:text-[#eee6da] mb-4">📚 Sources & References</h3>
+              <div className="bg-[#f7f4ec] dark:bg-[#231f25] p-6 border border-[#dcd5c9] dark:border-[#49404a]">
+                <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-4 flex items-center gap-2">
+                  <Library size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
+                  <span>Sources &amp; References</span>
+                </h3>
                 <SourceLinks sources={selectedMountain.sources} />
-                <p className="text-xs text-gray-500 dark:text-[#bbafb8] mt-4 italic">
+                <p className="text-xs text-[#746b70] dark:text-[#bbafb8] mt-4 italic">
                   References include Catechism of the Catholic Church (CCC) and Sacred Scripture. Click links to read more.
                 </p>
               </div>
@@ -335,9 +382,9 @@ export default function SacredMountainsClient() {
                   href={selectedMountain.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-[#2C5F87] dark:bg-[#573c54] hover:bg-[#1e4460] dark:hover:bg-[#6a4a66] text-white px-8 py-4 rounded-full font-bold text-lg transition"
+                  className="inline-flex items-center gap-2 bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white px-8 min-h-[44px] font-semibold transition-colors"
                 >
-                  📍 View {selectedMountain.name} on Google Maps
+                  <MapPin size={16} strokeWidth={1.5} /> View {selectedMountain.name} on Google Maps
                 </a>
               </div>
             </div>
