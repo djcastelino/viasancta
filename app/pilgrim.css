@@ -181,7 +181,7 @@
   align-items: center;
   gap: 15px;
 }
-.pilgrim-eyebrow > span {
+.pilgrim-eyebrow > span:empty {
   height: 5px;
   width: 5px;
   background: #d8bf86;
@@ -1254,5 +1254,365 @@
   }
   .pilgrim-top-praise-pill span:not(:last-child) {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Inner editorial pages (About, Privacy, etc.) — shares homepage tokens
+   ------------------------------------------------------------------ */
+.pilgrim-page {
+  --p-card: #fbf9f2;
+  min-height: 100svh;
+  background: var(--p-paper);
+  color: var(--p-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 90px;
+}
+.pilgrim-page :is(h1, h2, h3) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  margin: 0;
+}
+.pilgrim-page a:focus-visible {
+  outline: 2px solid #b69b64;
+  outline-offset: 4px;
+}
+.pilgrim-page-header {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 80px 6% 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #866c42;
+}
+.pilgrim-page-header h1 {
+  color: var(--p-ink);
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+}
+.pilgrim-page-header h1 em {
+  color: #9d7d43;
+}
+.pilgrim-page-header > p:last-child {
+  color: var(--p-muted);
+  font-size: 15px;
+}
+.pilgrim-page-body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+.pilgrim-prose {
+  border-top: 1px solid var(--p-line);
+  padding-top: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--p-ink);
+}
+.pilgrim-prose h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.pilgrim-prose h3 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  margin: 26px 0 10px;
+  color: var(--p-plum);
+}
+.pilgrim-prose section > div > p + p,
+.pilgrim-prose section > div > p + ul,
+.pilgrim-prose section > div > ul + p {
+  margin-top: 16px;
+}
+.pilgrim-prose ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pilgrim-prose ul li {
+  position: relative;
+  padding-left: 22px;
+}
+.pilgrim-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--p-gold);
+}
+.pilgrim-prose strong {
+  font-weight: 600;
+}
+.pilgrim-prose a {
+  color: #866c42;
+  text-decoration: underline;
+  text-decoration-color: #d8bf8699;
+  text-underline-offset: 3px;
+}
+.pilgrim-prose a:hover {
+  color: var(--p-plum);
+}
+.pilgrim-prose-divided {
+  border-top: 1px solid var(--p-line);
+  padding-top: 50px;
+  scroll-margin-top: 110px;
+}
+.pilgrim-prose-small {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--p-muted);
+}
+.pilgrim-prose-small > p + p {
+  margin-top: 14px;
+}
+.pilgrim-credit-list li + li {
+  margin-top: 2px;
+}
+.pilgrim-contact-card {
+  margin: 26px 0;
+  padding: 34px 20px;
+  border: 1px solid var(--p-line);
+  background: var(--p-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #866c42;
+}
+.pilgrim-prose .pilgrim-contact-card a {
+  font:
+    24px Georgia,
+    serif;
+  color: var(--p-ink);
+  text-decoration: none;
+  letter-spacing: -0.4px;
+  word-break: break-word;
+  text-align: center;
+}
+.pilgrim-prose .pilgrim-contact-card a:hover {
+  color: #866c42;
+}
+.pilgrim-page-back {
+  border-top: 1px solid var(--p-line);
+  padding-top: 40px;
+  text-align: center;
+}
+.pilgrim-prose .pilgrim-page-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 26px;
+  border: 1px solid #b69b64;
+  color: var(--p-ink);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+.pilgrim-prose .pilgrim-page-back a:hover {
+  background: var(--p-plum);
+  border-color: var(--p-plum);
+  color: #fff9ef;
+}
+.dark .pilgrim-page {
+  --p-paper: #231f25;
+  --p-ink: #eee6da;
+  --p-muted: #bbafb8;
+  --p-line: #49404a;
+  --p-card: #2c2630;
+}
+.dark .pilgrim-page-header,
+.dark .pilgrim-contact-card,
+.dark .pilgrim-prose a {
+  color: #d3b984;
+}
+.dark .pilgrim-page-header h1 em {
+  color: #e4cda0;
+}
+.dark .pilgrim-prose h3 {
+  color: #e4cda0;
+}
+
+/* ------------------------------------------------------------------
+   Settings popover — matches nav (parchment, hairlines, serif title)
+   ------------------------------------------------------------------ */
+.pilgrim-settings {
+  position: relative;
+}
+.pilgrim-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pilgrim-icon-button:hover {
+  background: #d8bf8633;
+}
+.pilgrim-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.pilgrim-settings-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 50;
+  width: min(300px, calc(100vw - 32px));
+  background: #fbf9f2;
+  color: #342d35;
+  border: 1px solid #dcd5c9;
+  box-shadow: 0 22px 50px #342d3524;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.pilgrim-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 10px 14px 22px;
+  border-bottom: 1px solid #dcd5c9;
+}
+.pilgrim-settings-head .pilgrim-eyebrow {
+  color: #866c42;
+}
+.pilgrim-settings-head h3 {
+  font:
+    24px Georgia,
+    serif;
+  letter-spacing: -0.5px;
+  margin: 4px 0 0;
+}
+.pilgrim-settings-list {
+  padding: 8px;
+}
+.pilgrim-settings-row {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pilgrim-settings-row:hover {
+  background: #d8bf8626;
+}
+.pilgrim-settings-row > svg {
+  color: #866c42;
+  flex-shrink: 0;
+}
+.pilgrim-settings-row strong {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+}
+.pilgrim-settings-row small {
+  display: block;
+  font-size: 11px;
+  color: #746b70;
+  margin-top: 2px;
+}
+.pilgrim-settings-row > span {
+  flex: 1;
+}
+.pilgrim-settings-divider {
+  height: 1px;
+  background: #dcd5c9;
+  margin: 6px 14px;
+}
+.pilgrim-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #dcd5c9;
+  transition: background 0.2s;
+}
+.pilgrim-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0000002e;
+  transition: transform 0.2s;
+}
+.pilgrim-switch[data-on="true"] {
+  background: #422d40;
+}
+.pilgrim-switch[data-on="true"]::after {
+  transform: translateX(20px);
+}
+.pilgrim-settings-panel a:focus-visible,
+.pilgrim-settings-panel button:focus-visible {
+  outline: 2px solid #b69b64;
+  outline-offset: -2px;
+}
+.dark .pilgrim-settings-panel {
+  background: #2c2630;
+  color: #eee6da;
+  border-color: #49404a;
+  box-shadow: 0 22px 50px #00000059;
+}
+.dark .pilgrim-settings-head,
+.dark .pilgrim-settings-divider {
+  border-color: #49404a;
+  background-color: #49404a;
+}
+.dark .pilgrim-settings-head {
+  background: none;
+}
+.dark .pilgrim-settings-row small {
+  color: #bbafb8;
+}
+.dark .pilgrim-settings-row > svg,
+.dark .pilgrim-settings-head .pilgrim-eyebrow {
+  color: #d3b984;
+}
+.dark .pilgrim-switch[data-on="true"] {
+  background: #b69b64;
+}
+
+/* Comfortable 44px tap target for the mobile menu toggle */
+.pilgrim-menu-toggle {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: inherit;
+}
+@media (max-width: 900px) {
+  .pilgrim-menu-toggle {
+    display: grid;
   }
 }

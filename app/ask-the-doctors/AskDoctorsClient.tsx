@@ -99,6 +99,8 @@ const QUICK_TOPICS = [
   'Trinity',
 ];
 
+const VISIBLE_TOPIC_COUNT = 6;
+
 const STARTER_QUESTIONS = [
   'What do the Doctors teach about the Eucharist and the Real Presence?',
   'What do St. Augustine and St. Thomas Aquinas teach about grace and free will?',
@@ -132,6 +134,7 @@ export default function AskDoctorsClient() {
   const [expandedSources, setExpandedSources] = useState<Record<number, boolean>>({});
   const [highlightedSourceIdx, setHighlightedSourceIdx] = useState<number | null>(null);
   const [showBibliography, setShowBibliography] = useState<boolean>(false);
+  const [showMoreIdeas, setShowMoreIdeas] = useState<boolean>(false);
 
   // Andrew voice playback state (ON by default so Andrew speaks his analysis aloud)
   const [autoSpeak, setAutoSpeak] = useState<boolean>(true);
@@ -372,7 +375,7 @@ export default function AskDoctorsClient() {
       return (
         <p
           key={pIdx}
-          className="mb-4 last:mb-0 text-[18px] leading-[1.78] text-[#221E1A] font-serif"
+          className="mb-4 last:mb-0 text-[18px] leading-[1.78] text-[#342d35] font-serif"
         >
           {tokens.map((tok, tIdx) => {
             const mCite = tok.match(/^\[(\d+)\]$/);
@@ -384,7 +387,7 @@ export default function AskDoctorsClient() {
                   type="button"
                   onClick={() => jumpToSource(num)}
                   title={`Verify verbatim PDF excerpt [${num}]`}
-                  className="mx-0.5 inline-flex items-center justify-center rounded border border-[#C8D4C2] bg-[#EAEFE7] px-1.5 py-0.5 align-baseline font-sans text-[11px] font-bold text-[#35462F] hover:bg-[#4F6348] hover:text-white transition-colors cursor-pointer"
+                  className="mx-0.5 inline-flex items-center justify-center rounded border border-[#d8c9a6] bg-[#f1e9d6] px-1.5 py-0.5 align-baseline font-sans text-[11px] font-bold text-[#422d40] hover:bg-[#422d40] hover:text-white transition-colors cursor-pointer"
                 >
                   {num}
                 </button>
@@ -393,7 +396,7 @@ export default function AskDoctorsClient() {
             const mBold = tok.match(/^\*\*([^*]+)\*\*$/);
             if (mBold) {
               return (
-                <strong key={tIdx} className="font-semibold text-[#1C1814]">
+                <strong key={tIdx} className="font-semibold text-[#2a232b]">
                   {mBold[1]}
                 </strong>
               );
@@ -425,18 +428,18 @@ export default function AskDoctorsClient() {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6">
       {/* HERO HEADER */}
-      <section className="pt-8 pb-6 text-center border-b border-[#DCD2C0]">
-        <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#A65B3A]">
-          <Cross className="h-3.5 w-3.5 text-[#4F6348]" strokeWidth={1.8} />
+      <section className="pt-8 pb-6 text-center border-b border-[#dcd5c9]">
+        <div className="inline-flex items-center gap-2 pilgrim-eyebrow text-[#866c42]">
+          <Cross className="h-3.5 w-3.5 text-[#866c42]" strokeWidth={1.2} />
           <span>
-            {stats.pdfCount} License-Free Public-Domain PDFs · {stats.doctorCount} Saints &amp; Doctors
+            {stats.pdfCount} Public-Domain Works · {stats.doctorCount} Saints &amp; Doctors
           </span>
         </div>
-        <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#221E1A]">
-          Ask the Doctors of the Church
+        <h1 className="mt-4 font-serif text-4xl sm:text-6xl font-normal tracking-[-0.03em] leading-[1.05] text-[#342d35]">
+          Ask the Doctors <em className="text-[#9d7d43]">of the Church</em>
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#5C5347]">
-          Hosted as a warm two-voice podcast by <span className="text-[#4F6348] font-semibold">Claire &amp; Andrew</span> — who open, discuss, and cite
+        <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#746b70]">
+          Hosted as a warm two-voice podcast by <span className="text-[#422d40] font-semibold">Claire &amp; Andrew</span> — who open, discuss, and cite
           directly from {stats.totalPdfPages.toLocaleString()} pages of pre-1929 public-domain writings by St. Augustine,
           St. Thomas Aquinas, St. Jerome, St. John Chrysostom, St. Francis de Sales, St. Teresa of Ávila,
           St. Thérèse of Lisieux, St. Ignatius of Antioch, St. Irenaeus, and more.
@@ -444,20 +447,20 @@ export default function AskDoctorsClient() {
       </section>
 
       {/* COUNCIL / SAINT SELECTOR */}
-      <section className="mt-6 rounded-2xl border border-[#DCD2C0] bg-[#FCFBF8] p-4 sm:p-6 shadow-[0_14px_36px_rgba(34,30,26,0.06)]">
+      <section className="mt-6 rounded-2xl border border-[#dcd5c9] bg-[#fbf9f2] p-4 sm:p-6 shadow-[0_14px_36px_rgba(34,30,26,0.06)]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A65B3A]">
-            Choose Your Inquiry Scope
+          <span className="pilgrim-eyebrow text-[#866c42]">
+            Who would you like to ask?
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-[#DCD2C0] bg-[#F5F0E6] p-0.5">
+            <div className="inline-flex rounded-xl border border-[#dcd5c9] bg-[#f3eee3] p-0.5">
               <button
                 type="button"
                 onClick={() => setAskMode('dialogue')}
                 className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                   askMode === 'dialogue'
-                    ? 'bg-[#4F6348] text-white shadow-sm'
-                    : 'text-[#5C5347] hover:text-[#221E1A]'
+                    ? 'bg-[#422d40] text-white shadow-sm'
+                    : 'text-[#746b70] hover:text-[#342d35]'
                 }`}
               >
                 Podcast (2 Voices)
@@ -467,8 +470,8 @@ export default function AskDoctorsClient() {
                 onClick={() => setAskMode('essay')}
                 className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                   askMode === 'essay'
-                    ? 'bg-[#4F6348] text-white shadow-sm'
-                    : 'text-[#5C5347] hover:text-[#221E1A]'
+                    ? 'bg-[#422d40] text-white shadow-sm'
+                    : 'text-[#746b70] hover:text-[#342d35]'
                 }`}
               >
                 Solo Essay
@@ -483,14 +486,14 @@ export default function AskDoctorsClient() {
               }}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
                 autoSpeak
-                  ? 'border-[#C8D4C2] bg-[#EAEFE7] text-[#35462F]'
-                  : 'border-[#DCD2C0] bg-[#F5F0E6] text-[#655C50]'
+                  ? 'border-[#d8c9a6] bg-[#f1e9d6] text-[#422d40]'
+                  : 'border-[#dcd5c9] bg-[#f3eee3] text-[#746b70]'
               }`}
               title="Toggle whether Andrew automatically speaks his analysis aloud"
             >
               {autoSpeak ? (
                 <>
-                  <Volume2 className="h-3.5 w-3.5 text-[#4F6348]" />
+                  <Volume2 className="h-3.5 w-3.5 text-[#422d40]" />
                   <span>Podcast Voice: On</span>
                 </>
               ) : (
@@ -505,11 +508,11 @@ export default function AskDoctorsClient() {
               onClick={() => setSelectedDoctor('all')}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
                 selectedDoctor === 'all'
-                  ? 'border-[#4F6348] bg-[#4F6348] text-white shadow-sm'
-                  : 'border-[#DCD2C0] bg-[#F5F0E6] text-[#4E463D] hover:border-[#4F6348]/60 hover:text-[#221E1A]'
+                  ? 'border-[#422d40] bg-[#422d40] text-white shadow-sm'
+                  : 'border-[#dcd5c9] bg-[#f3eee3] text-[#5a4e57] hover:border-[#422d40]/60 hover:text-[#342d35]'
               }`}
             >
-              Council of All {stats.doctorCount} Saints (Recommended)
+              All {stats.doctorCount} Saints (Recommended)
             </button>
           </div>
         </div>
@@ -517,7 +520,7 @@ export default function AskDoctorsClient() {
         {/* The Magnificent 7 */}
         {mag7.length > 0 && (
           <div className="mb-3.5">
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A7062] mb-1.5">
+            <div className="pilgrim-eyebrow text-[#8a8085] mb-1.5">
               The Magnificent 7 Doctors
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -528,8 +531,8 @@ export default function AskDoctorsClient() {
                   onClick={() => setSelectedDoctor(d.slug)}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
                     selectedDoctor === d.slug
-                      ? 'border-[#4F6348] bg-[#4F6348] text-white shadow-xs'
-                      : 'border-[#DCD2C0] bg-[#F5F0E6] text-[#221E1A] hover:border-[#4F6348]/60 hover:bg-[#EAEFE7]'
+                      ? 'border-[#422d40] bg-[#422d40] text-white shadow-xs'
+                      : 'border-[#dcd5c9] bg-[#f3eee3] text-[#342d35] hover:border-[#422d40]/60 hover:bg-[#f1e9d6]'
                   }`}
                 >
                   {d.name}
@@ -542,7 +545,7 @@ export default function AskDoctorsClient() {
         {/* Early Fathers & Spiritual Masters */}
         {earlyAndMystics.length > 0 && (
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7A7062] mb-1.5">
+            <div className="pilgrim-eyebrow text-[#8a8085] mb-1.5">
               Early Church Fathers &amp; Spiritual Masters
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -553,8 +556,8 @@ export default function AskDoctorsClient() {
                   onClick={() => setSelectedDoctor(d.slug)}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
                     selectedDoctor === d.slug
-                      ? 'border-[#4F6348] bg-[#4F6348] text-white shadow-xs'
-                      : 'border-[#DCD2C0] bg-[#F5F0E6] text-[#221E1A] hover:border-[#4F6348]/60 hover:bg-[#EAEFE7]'
+                      ? 'border-[#422d40] bg-[#422d40] text-white shadow-xs'
+                      : 'border-[#dcd5c9] bg-[#f3eee3] text-[#342d35] hover:border-[#422d40]/60 hover:bg-[#f1e9d6]'
                   }`}
                 >
                   {d.name}
@@ -565,12 +568,12 @@ export default function AskDoctorsClient() {
         )}
 
         {activeDoctorObj && (
-          <div className="mt-3.5 rounded-xl border border-[#C8D4C2] bg-[#EAEFE7] px-4 py-3 text-xs text-[#2D3829]">
-            <span className="font-bold text-[#221E1A]">{activeDoctorObj.name}</span>{' '}
-            <span className="text-[#4F6348] font-medium">
+          <div className="mt-3.5 rounded-xl border border-[#d8c9a6] bg-[#f1e9d6] px-4 py-3 text-xs text-[#342d35]">
+            <span className="font-bold text-[#342d35]">{activeDoctorObj.name}</span>{' '}
+            <span className="text-[#422d40] font-medium">
               ({activeDoctorObj.title} · {activeDoctorObj.era})
             </span>
-            <p className="mt-1 text-[#3E4B39] leading-relaxed">{activeDoctorObj.bio}</p>
+            <p className="mt-1 text-[#5a4e57] leading-relaxed">{activeDoctorObj.bio}</p>
           </div>
         )}
 
@@ -583,7 +586,7 @@ export default function AskDoctorsClient() {
           className="mt-4 flex flex-col sm:flex-row gap-2.5"
         >
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A7062]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8085]" />
             <input
               type="text"
               value={question}
@@ -594,13 +597,13 @@ export default function AskDoctorsClient() {
                   ? `Type a topic (e.g. Fear of God, Grace) or ask ${activeDoctorObj.name}...`
                   : 'Type 1–2 words (e.g. Eucharist, Fear of God, Grace) or ask a question...'
               }
-              className="w-full rounded-xl border border-[#DCD2C0] bg-[#F5F0E6] py-3 pl-10 pr-4 text-sm sm:text-base text-[#221E1A] placeholder-[#857A6B] focus:border-[#4F6348] focus:bg-[#FCFBF8] focus:outline-none transition-colors"
+              className="w-full rounded-xl border border-[#dcd5c9] bg-[#f3eee3] py-3 pl-10 pr-4 text-sm sm:text-base text-[#342d35] placeholder-[#8a8085] focus:border-[#422d40] focus:bg-[#fbf9f2] focus:outline-none transition-colors"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !question.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F6348] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#3F5139] disabled:opacity-50 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#422d40] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#302430] disabled:opacity-50 transition-colors cursor-pointer"
           >
             {loading ? (
               <>
@@ -616,56 +619,67 @@ export default function AskDoctorsClient() {
           </button>
         </form>
 
-        {/* 1-2 WORD QUICK TOPICS */}
-        <div className="mt-3.5">
-          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A65B3A] mb-1.5">
-            Quick 1–2 Word Topic Podcasts (Copyright-Free Doctors + Bible Chapter:Verse)
+        {/* QUICK TOPICS — a few visible, the rest + example questions on demand */}
+        <div className="mt-4">
+          <div className="pilgrim-eyebrow text-[#8a8085] mb-2">
+            Or start with a topic
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {QUICK_TOPICS.map((topic) => (
+            {(showMoreIdeas ? QUICK_TOPICS : QUICK_TOPICS.slice(0, VISIBLE_TOPIC_COUNT)).map((topic) => (
               <button
                 key={topic}
                 type="button"
                 onClick={() => handleAsk(topic)}
                 disabled={loading}
-                className="rounded-lg border border-[#C8D4C2] bg-[#EAEFE7] px-2.5 py-1 text-xs font-semibold text-[#35462F] hover:border-[#4F6348] hover:bg-[#4F6348] hover:text-white transition-colors cursor-pointer"
+                className="rounded-lg border border-[#d8c9a6] bg-[#f1e9d6] px-3 py-1.5 text-xs font-semibold text-[#422d40] hover:border-[#422d40] hover:bg-[#422d40] hover:text-white transition-colors cursor-pointer"
               >
                 {topic}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setShowMoreIdeas((v) => !v)}
+              aria-expanded={showMoreIdeas}
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#866c42] hover:text-[#342d35] transition-colors cursor-pointer"
+            >
+              {showMoreIdeas ? 'Fewer ideas' : 'More ideas'}
+              {showMoreIdeas ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            </button>
           </div>
         </div>
 
-        {/* STARTER QUESTIONS */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {STARTER_QUESTIONS.map((sq) => (
-            <button
-              key={sq}
-              type="button"
-              onClick={() => handleAsk(sq)}
-              disabled={loading}
-              className="rounded-lg border border-[#E2D8C8] bg-[#F6F2EA] px-2.5 py-1.5 text-left text-xs text-[#4E463D] hover:border-[#4F6348]/60 hover:bg-[#EAEFE7] hover:text-[#221E1A] transition-colors cursor-pointer"
-            >
-              {sq}
-            </button>
-          ))}
-        </div>
+        {/* STARTER QUESTIONS (revealed with "More ideas") */}
+        {showMoreIdeas && (
+          <div className="mt-3 flex flex-col gap-1.5">
+            {STARTER_QUESTIONS.map((sq) => (
+              <button
+                key={sq}
+                type="button"
+                onClick={() => handleAsk(sq)}
+                disabled={loading}
+                className="rounded-lg border border-[#E2D8C8] bg-[#F6F2EA] px-3 py-2 text-left text-xs text-[#5a4e57] hover:border-[#422d40]/60 hover:bg-[#f1e9d6] hover:text-[#342d35] transition-colors cursor-pointer"
+              >
+                {sq}
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* LIVE ANDREW'S STUDY DESK — SHOWS REAL PDFS & PAGES BEING OPENED AND ANALYZED */}
       {loading && (
-        <section className="mt-6 rounded-2xl border border-[#C8D4C2] bg-[#FCFBF8] p-5 sm:p-6 shadow-[0_14px_36px_rgba(34,30,26,0.06)]">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#4F6348]">
-            <Loader2 className="h-4 w-4 animate-spin text-[#4F6348]" />
+        <section className="mt-6 rounded-2xl border border-[#d8c9a6] bg-[#fbf9f2] p-5 sm:p-6 shadow-[0_14px_36px_rgba(34,30,26,0.06)]">
+          <div className="flex items-center gap-2.5 pilgrim-eyebrow text-[#422d40]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#422d40]" />
             <span>Andrew’s Study Desk — Live PDF Inspection</span>
           </div>
 
           <div className="mt-4 space-y-2.5 text-sm">
-            <div className="flex items-center gap-2.5 text-[#221E1A]">
+            <div className="flex items-center gap-2.5 text-[#342d35]">
               {stage === 'searching' ? (
-                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#A65B3A]" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#866c42]" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4F6348]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#422d40]" />
               )}
               <span>
                 {stage === 'searching'
@@ -676,19 +690,19 @@ export default function AskDoctorsClient() {
 
             {liveUniquePdfs.length > 0 && (
               <div className="ml-6 rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] p-3">
-                <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#A65B3A] mb-2">
+                <div className="pilgrim-eyebrow text-[#866c42] mb-2">
                   PDF Pages Currently Open on Andrew’s Desk
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {liveUniquePdfs.map((src) => (
                     <span
                       key={`${src.id}-${src.pageLabel}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCD2C0] bg-[#FCFBF8] px-2.5 py-1 text-xs text-[#221E1A]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#dcd5c9] bg-[#fbf9f2] px-2.5 py-1 text-xs text-[#342d35]"
                     >
-                      <FileText className="h-3 w-3 text-[#4F6348] shrink-0" />
+                      <FileText className="h-3 w-3 text-[#422d40] shrink-0" />
                       <span className="font-semibold">{src.author}</span>
-                      <span className="text-[#655C50]">· {src.workTitle}</span>
-                      <span className="font-mono text-[11px] text-[#A65B3A]">({src.pageLabel})</span>
+                      <span className="text-[#746b70]">· {src.workTitle}</span>
+                      <span className="font-mono text-[11px] text-[#866c42]">({src.pageLabel})</span>
                     </span>
                   ))}
                 </div>
@@ -697,13 +711,13 @@ export default function AskDoctorsClient() {
 
             <div
               className={`flex items-center gap-2.5 ${
-                stage === 'analyzing' ? 'text-[#221E1A] font-medium' : 'text-[#857A6B]'
+                stage === 'analyzing' ? 'text-[#342d35] font-medium' : 'text-[#8a8085]'
               }`}
             >
               {stage === 'analyzing' ? (
-                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#4F6348]" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#422d40]" />
               ) : (
-                <div className="h-4 w-4 shrink-0 rounded-full border border-[#DCD2C0]" />
+                <div className="h-4 w-4 shrink-0 rounded-full border border-[#dcd5c9]" />
               )}
               <span>
                 Reading these passages side by side and preparing Claire & Andrew’s grounded podcast discussion…
@@ -722,10 +736,10 @@ export default function AskDoctorsClient() {
       {/* ANDREW'S GROUNDED ANALYTICAL ANSWER */}
       {result && (
         <section className="mt-6 space-y-5">
-          <div className="rounded-2xl border border-[#DCD2C0] bg-[#FCFBF8] p-5 sm:p-7 shadow-[0_18px_44px_rgba(34,30,26,0.08)]">
+          <div className="rounded-2xl border border-[#dcd5c9] bg-[#fbf9f2] p-5 sm:p-7 shadow-[0_18px_44px_rgba(34,30,26,0.08)]">
             <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#EAE2D6]">
               <div>
-                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#4F6348]">
+                <div className="inline-flex items-center gap-2 pilgrim-eyebrow text-[#422d40]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>
                     Claire &amp; Andrew Podcast ·{' '}
@@ -734,7 +748,7 @@ export default function AskDoctorsClient() {
                       : `Analyzed ${result.sources.length} Public-Domain PDF Passages`}
                   </span>
                 </div>
-                <h2 className="mt-1.5 font-serif text-xl sm:text-2xl font-bold text-[#221E1A]">
+                <h2 className="mt-1.5 font-serif text-xl sm:text-2xl font-bold text-[#342d35]">
                   {result.question}
                 </h2>
               </div>
@@ -746,8 +760,8 @@ export default function AskDoctorsClient() {
                   disabled={audioLoading}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-sm disabled:opacity-60 transition-colors cursor-pointer ${
                     isPlaying
-                      ? 'bg-[#A65B3A] hover:bg-[#8E4C2F]'
-                      : 'bg-[#4F6348] hover:bg-[#3F5139]'
+                      ? 'bg-[#866c42] hover:bg-[#6f5733]'
+                      : 'bg-[#422d40] hover:bg-[#302430]'
                   }`}
                 >
                   {audioLoading ? (
@@ -774,7 +788,7 @@ export default function AskDoctorsClient() {
             {result.sources && result.sources.length > 0 && (
               <div className="mb-5 rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A65B3A] mr-1">
+                  <span className="pilgrim-eyebrow text-[#866c42] mr-1">
                     PDFs Andrew Examined:
                   </span>
                   {result.sources.map((src, idx) => (
@@ -782,11 +796,11 @@ export default function AskDoctorsClient() {
                       key={src.id}
                       type="button"
                       onClick={() => jumpToSource(idx + 1)}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#DCD2C0] bg-[#FCFBF8] px-2 py-0.5 text-[11px] text-[#221E1A] hover:border-[#4F6348] hover:bg-[#EAEFE7] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#dcd5c9] bg-[#fbf9f2] px-2 py-0.5 text-[11px] text-[#342d35] hover:border-[#422d40] hover:bg-[#f1e9d6] transition-colors cursor-pointer"
                     >
-                      <span className="font-bold text-[#4F6348]">[{idx + 1}]</span>
+                      <span className="font-bold text-[#422d40]">[{idx + 1}]</span>
                       <span className="font-medium">{src.author}</span>
-                      <span className="font-mono text-[10px] text-[#655C50]">{src.pageLabel}</span>
+                      <span className="font-mono text-[10px] text-[#746b70]">{src.pageLabel}</span>
                     </button>
                   ))}
                 </div>
@@ -796,8 +810,8 @@ export default function AskDoctorsClient() {
             {result.dialogue && result.dialogue.length > 0 ? (
               <div className="space-y-3">
                 {result.summary && (
-                  <div className="rounded-xl border-l-4 border-[#A65B3A] bg-[#F6F2EA] px-4 py-3 text-sm leading-relaxed text-[#2D261F]">
-                    <span className="font-bold text-[#A65B3A] mr-1.5">Key Takeaway:</span>
+                  <div className="rounded-xl border-l-4 border-[#866c42] bg-[#F6F2EA] px-4 py-3 text-sm leading-relaxed text-[#2D261F]">
+                    <span className="font-bold text-[#866c42] mr-1.5">Key Takeaway:</span>
                     {result.summary}
                   </div>
                 )}
@@ -811,12 +825,12 @@ export default function AskDoctorsClient() {
                         className={`rounded-xl border px-4 py-3 ${
                           isClaire
                             ? 'border-[#E6D4BE] bg-[#FBF6EE]'
-                            : 'border-[#C8D4C2] bg-[#EFF4EC]'
+                            : 'border-[#d8c9a6] bg-[#f3ecf2]'
                         }`}
                       >
                         <div
-                          className={`text-[11px] font-bold uppercase tracking-[0.14em] mb-1 ${
-                            isClaire ? 'text-[#A65B3A]' : 'text-[#35462F]'
+                          className={`pilgrim-eyebrow mb-1 ${
+                            isClaire ? 'text-[#866c42]' : 'text-[#422d40]'
                           }`}
                         >
                           {turn.speaker}
@@ -832,7 +846,7 @@ export default function AskDoctorsClient() {
                                   type="button"
                                   onClick={() => jumpToSource(num)}
                                   title={`Verify verbatim PDF excerpt [${num}]`}
-                                  className="mx-0.5 inline-flex items-center justify-center rounded border border-[#C8D4C2] bg-[#FCFBF8] px-1.5 py-0.5 align-baseline font-sans text-[11px] font-bold text-[#35462F] hover:bg-[#4F6348] hover:text-white transition-colors cursor-pointer"
+                                  className="mx-0.5 inline-flex items-center justify-center rounded border border-[#d8c9a6] bg-[#fbf9f2] px-1.5 py-0.5 align-baseline font-sans text-[11px] font-bold text-[#422d40] hover:bg-[#422d40] hover:text-white transition-colors cursor-pointer"
                                 >
                                   {num}
                                 </button>
@@ -852,7 +866,7 @@ export default function AskDoctorsClient() {
 
             {!result.abstained && (
               <div className="mt-5 rounded-xl border border-dashed border-[#D8CCBA] bg-[#FAF7F2] p-4">
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A65B3A] mb-2">
+                <div className="pilgrim-eyebrow text-[#866c42] mb-2">
                   Continue the Podcast Discussion
                 </div>
                 {result.followUps && result.followUps.length > 0 && (
@@ -863,7 +877,7 @@ export default function AskDoctorsClient() {
                         type="button"
                         onClick={() => handleAsk(fu, true)}
                         disabled={loading}
-                        className="rounded-lg border border-[#DCD2C0] bg-[#FCFBF8] px-2.5 py-1.5 text-left text-xs text-[#4E463D] hover:border-[#4F6348] hover:bg-[#EAEFE7] transition-colors cursor-pointer"
+                        className="rounded-lg border border-[#dcd5c9] bg-[#fbf9f2] px-2.5 py-1.5 text-left text-xs text-[#5a4e57] hover:border-[#422d40] hover:bg-[#f1e9d6] transition-colors cursor-pointer"
                       >
                         {fu}
                       </button>
@@ -882,13 +896,13 @@ export default function AskDoctorsClient() {
                       }
                     }}
                     placeholder="Ask Claire & Andrew a follow-up question…"
-                    className="flex-1 rounded-xl border border-[#DCD2C0] bg-white px-3 py-2 text-xs sm:text-sm text-[#221E1A] placeholder:text-[#8E8374] focus:border-[#4F6348] focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#dcd5c9] bg-white px-3 py-2 text-xs sm:text-sm text-[#342d35] placeholder:text-[#8E8374] focus:border-[#422d40] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => followUpInput.trim() && handleAsk(followUpInput, true)}
                     disabled={loading || !followUpInput.trim()}
-                    className="rounded-xl bg-[#4F6348] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#3F5139] disabled:opacity-50 cursor-pointer"
+                    className="rounded-xl bg-[#422d40] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#302430] disabled:opacity-50 cursor-pointer"
                   >
                     Ask Follow-Up
                   </button>
@@ -900,26 +914,26 @@ export default function AskDoctorsClient() {
             {result.scriptureRefs && result.scriptureRefs.length > 0 && (
               <div className="mt-6 rounded-xl border border-[#E2D8C8] bg-[#F1EADF] px-4 py-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#A65B3A]">
-                    <BookOpen className="h-3.5 w-3.5 text-[#4F6348]" />
+                  <span className="inline-flex items-center gap-1.5 pilgrim-eyebrow text-[#866c42]">
+                    <BookOpen className="h-3.5 w-3.5 text-[#422d40]" />
                     Bible Chapter:Verse Guideposts (Look Up in Your Own Bible):
                   </span>
                   {result.scriptureRefs.map((ref) => (
                     <span
                       key={ref}
-                      className="rounded-md border border-[#C8D4C2] bg-[#FCFBF8] px-2.5 py-0.5 text-xs font-semibold text-[#35462F]"
+                      className="rounded-md border border-[#d8c9a6] bg-[#fbf9f2] px-2.5 py-0.5 text-xs font-semibold text-[#422d40]"
                     >
                       {ref}
                     </span>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[11px] text-[#655C50]">
+                <p className="mt-1.5 text-[11px] text-[#746b70]">
                   Scripture is cited by chapter and verse only so you may read it in your own Bible without reproducing copyrighted translations.
                 </p>
               </div>
             )}
 
-            <p className="mt-4 text-[11px] text-[#7A7062] leading-relaxed">
+            <p className="mt-4 text-[11px] text-[#8a8085] leading-relaxed">
               Study reflection grounded strictly in pre-1929 public-domain PDFs below. AI synthesis can make mistakes—always verify against the verbatim excerpts underneath. Not spiritual counseling.
             </p>
           </div>
@@ -928,10 +942,10 @@ export default function AskDoctorsClient() {
           {result.sources && result.sources.length > 0 && (
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#A65B3A]">
+                <h3 className="pilgrim-eyebrow text-[#866c42]">
                   Verify Directly in the Public-Domain PDFs ({result.sources.length} Excerpts)
                 </h3>
-                <span className="text-[11px] text-[#655C50]">Click any card to read verbatim</span>
+                <span className="text-[11px] text-[#746b70]">Click any card to read verbatim</span>
               </div>
               <div className="space-y-2.5">
                 {result.sources.map((src, idx) => {
@@ -944,8 +958,8 @@ export default function AskDoctorsClient() {
                       id={`doctor-source-${num}`}
                       className={`rounded-xl border transition-all ${
                         isHi
-                          ? 'border-[#4F6348] bg-[#EAEFE7] shadow-sm'
-                          : 'border-[#DCD2C0] bg-[#FCFBF8]'
+                          ? 'border-[#422d40] bg-[#f1e9d6] shadow-sm'
+                          : 'border-[#dcd5c9] bg-[#fbf9f2]'
                       }`}
                     >
                       <button
@@ -957,27 +971,27 @@ export default function AskDoctorsClient() {
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-[#C8D4C2] bg-[#4F6348] px-1.5 text-[11px] font-bold text-white">
+                            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-[#d8c9a6] bg-[#422d40] px-1.5 text-[11px] font-bold text-white">
                               {num}
                             </span>
-                            <span className="text-sm font-bold text-[#221E1A]">
+                            <span className="text-sm font-bold text-[#342d35]">
                               {src.author}
                             </span>
-                            <span className="text-xs font-semibold text-[#A65B3A]">
+                            <span className="text-xs font-semibold text-[#866c42]">
                               — {src.workTitle}
                             </span>
-                            <span className="rounded border border-[#DCD2C0] bg-[#F5F0E6] px-2 py-0.5 text-[11px] font-mono text-[#5C5347]">
+                            <span className="rounded border border-[#dcd5c9] bg-[#f3eee3] px-2 py-0.5 text-[11px] font-mono text-[#746b70]">
                               {src.pageLabel}
                             </span>
                           </div>
-                          <div className="mt-1 text-xs text-[#655C50] truncate">
+                          <div className="mt-1 text-xs text-[#746b70] truncate">
                             {src.heading} · {src.edition}
                           </div>
                         </div>
                         {isOpen ? (
-                          <ChevronUp className="h-4 w-4 shrink-0 text-[#655C50] mt-1" />
+                          <ChevronUp className="h-4 w-4 shrink-0 text-[#746b70] mt-1" />
                         ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0 text-[#655C50] mt-1" />
+                          <ChevronDown className="h-4 w-4 shrink-0 text-[#746b70] mt-1" />
                         )}
                       </button>
 
@@ -986,11 +1000,11 @@ export default function AskDoctorsClient() {
                           <div className="whitespace-pre-line font-serif text-[16px] leading-[1.75] text-[#2A241E]">
                             {src.excerpt}
                           </div>
-                          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#655C50]">
-                            <FileText className="h-3.5 w-3.5 text-[#4F6348]" />
+                          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#746b70]">
+                            <FileText className="h-3.5 w-3.5 text-[#422d40]" />
                             <span>
                               Source PDF:{' '}
-                              <code className="rounded bg-[#EFE8DC] px-1.5 py-0.5 text-[#221E1A]">
+                              <code className="rounded bg-[#EFE8DC] px-1.5 py-0.5 text-[#342d35]">
                                 {src.pdfFilename}
                               </code>{' '}
                               ({src.pageLabel})
@@ -1008,43 +1022,43 @@ export default function AskDoctorsClient() {
       )}
 
       {/* ABOUT, COPYRIGHT-SAFE PDF SOURCES & PASTORAL NOTICE */}
-      <section className="mt-12 rounded-2xl border border-[#DCD2C0] bg-[#FCFBF8] p-5 sm:p-7 shadow-[0_12px_32px_rgba(34,30,26,0.05)]">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#A65B3A]">
-          <Info className="h-4 w-4 text-[#4F6348]" />
+      <section className="mt-12 rounded-2xl border border-[#dcd5c9] bg-[#fbf9f2] p-5 sm:p-7 shadow-[0_12px_32px_rgba(34,30,26,0.05)]">
+        <div className="flex items-center gap-2 pilgrim-eyebrow text-[#866c42]">
+          <Info className="h-4 w-4 text-[#422d40]" />
           <span>About This Archive, Public-Domain Sources &amp; Pastoral Notice</span>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] p-4">
-            <h3 className="text-sm font-bold text-[#221E1A]">
+            <h3 className="text-sm font-bold text-[#342d35]">
               100% License-Free Public-Domain PDFs
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5C5347]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#746b70]">
               Every answer is grounded strictly in{' '}
-              <strong className="text-[#35462F]">{stats.pdfCount} verified pre-1929 public-domain PDFs</strong>{' '}
+              <strong className="text-[#422d40]">{stats.pdfCount} verified pre-1929 public-domain PDFs</strong>{' '}
               ({stats.totalPdfPages.toLocaleString()} pages · {stats.totalPassages.toLocaleString()} indexed passages) of
               St. Augustine, St. Thomas Aquinas, St. Jerome, and fellow Doctors &amp; Early Fathers. Scripture is cited by{' '}
-              <strong className="text-[#221E1A]">Chapter:Verse only</strong> so copyrighted Bible translations are never reproduced.
+              <strong className="text-[#342d35]">Chapter:Verse only</strong> so copyrighted Bible translations are never reproduced.
             </p>
           </div>
           <div className="rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] p-4">
-            <h3 className="text-sm font-bold text-[#221E1A]">
+            <h3 className="text-sm font-bold text-[#342d35]">
               Closed-Book Grounding (Honest About AI Limits)
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5C5347]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#746b70]">
               Andrew searches only our license-free PDF archive first and synthesizes exclusively from retrieved excerpts,
               refusing to answer when no direct passage is found. Even with strict anti-invention safeguards,{' '}
-              <strong className="text-[#A65B3A]">AI summaries can still make mistakes</strong>—please always verify
+              <strong className="text-[#866c42]">AI summaries can still make mistakes</strong>—please always verify
               against the verbatim PDF excerpts displayed beneath each answer.
             </p>
           </div>
           <div className="rounded-xl border border-[#E2D8C8] bg-[#F6F2EA] p-4">
-            <h3 className="text-sm font-bold text-[#221E1A]">
+            <h3 className="text-sm font-bold text-[#342d35]">
               Not Spiritual Counseling
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5C5347]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#746b70]">
               This archive is an educational study companion to help you explore the historic writings of the Saints. It is{' '}
-              <strong className="text-[#A65B3A]">not spiritual counseling, pastoral direction, or sacramental advice</strong>,
+              <strong className="text-[#866c42]">not spiritual counseling, pastoral direction, or sacramental advice</strong>,
               and never replaces a Catholic priest, spiritual director, or the living Magisterium of the Church.
             </p>
           </div>
@@ -1055,7 +1069,7 @@ export default function AskDoctorsClient() {
           <button
             type="button"
             onClick={() => setShowBibliography((v) => !v)}
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#4F6348] hover:text-[#35462F] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#422d40] hover:text-[#422d40] hover:underline cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>
@@ -1065,9 +1079,9 @@ export default function AskDoctorsClient() {
           </button>
 
           {showBibliography && works.length > 0 && (
-            <div className="mt-4 overflow-x-auto rounded-xl border border-[#DCD2C0] bg-[#FCFBF8]">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-[#dcd5c9] bg-[#fbf9f2]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F1EADF] text-[#A65B3A] uppercase tracking-wider text-[10px]">
+                <thead className="bg-[#F1EADF] text-[#866c42] uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="px-3 py-2.5">Saint / Doctor</th>
                     <th className="px-3 py-2.5">Work</th>
@@ -1075,13 +1089,13 @@ export default function AskDoctorsClient() {
                     <th className="px-3 py-2.5 text-right">PDF Pages</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EAE2D6] text-[#4E463D]">
+                <tbody className="divide-y divide-[#EAE2D6] text-[#5a4e57]">
                   {works.map((w) => (
                     <tr key={w.slug} className="hover:bg-[#F6F2EA]">
-                      <td className="px-3 py-2 font-semibold text-[#221E1A] whitespace-nowrap">{w.author}</td>
+                      <td className="px-3 py-2 font-semibold text-[#342d35] whitespace-nowrap">{w.author}</td>
                       <td className="px-3 py-2">{w.title}</td>
-                      <td className="px-3 py-2 text-[#655C50]">{w.edition}</td>
-                      <td className="px-3 py-2 text-right font-mono text-[#5C5347]">
+                      <td className="px-3 py-2 text-[#746b70]">{w.edition}</td>
+                      <td className="px-3 py-2 text-right font-mono text-[#746b70]">
                         {w.total_pages.toLocaleString()}
                       </td>
                     </tr>

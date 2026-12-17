@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AskTheDoctorsPage() {
   return (
-    <div className="min-h-screen bg-[#F3EDE2] text-[#221E1A] selection:bg-[#4F6348]/20">
+    <div className="min-h-screen bg-[#f7f4ec] text-[#342d35] selection:bg-[#422d40]/20">
       <main className="pt-4 pb-24">
         <AskDoctorsClient />
       </main>

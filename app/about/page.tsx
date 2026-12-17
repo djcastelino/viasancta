@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowLeft, Cross, Mail } from 'lucide-react';
 import discoveryPhotos from '@/public/discovery-photos.json';
 import { showPrayerSection } from '../lib/sectionVisibility';
 
@@ -12,27 +13,27 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#f5f5f0] via-white to-[#e8e8f5]">
+    <main className="pilgrim-page">
       {/* Header */}
-      <header className="text-center pt-12 pb-8 px-5">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#6e3a6c] to-[#8B4789] bg-clip-text text-transparent font-serif">
-          About Divine Pilgrim
+      <header className="pilgrim-page-header">
+        <Cross size={22} strokeWidth={1} />
+        <p className="pilgrim-eyebrow">OUR STORY</p>
+        <h1>
+          About <em>Divine Pilgrim</em>
         </h1>
-        <p className="text-lg text-gray-600">
-          Virtual Sacred Journeys
-        </p>
+        <p>Virtual sacred journeys. Everyday grace.</p>
       </header>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-5 pb-16">
-        <div className="bg-white rounded-3xl shadow-lg p-8 md:p-12 space-y-8">
+      <div className="pilgrim-page-body">
+        <div className="pilgrim-prose">
 
           {/* What is Divine Pilgrim */}
           <section>
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+            <h2>
               What is Divine Pilgrim?
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div>
               <p>
                 Divine Pilgrim is a <strong>Catholic discovery and learning project</strong>.
                 Explore sacred architecture, discover the mountains woven through Scripture, trace the real-world footsteps of the saints on 3D Sacred Trails,
@@ -48,13 +49,13 @@ export default function AboutPage() {
 
           {/* Our Experiences */}
           <section>
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+            <h2>
               Our Sacred Experiences
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div>
               <div>
-                <h3 className="font-bold text-[#6e3a6c] mb-2">Sacred Pilgrimages</h3>
-                <ul className="list-disc pl-6 space-y-2">
+                <h3>Sacred Pilgrimages</h3>
+                <ul>
                   <li><strong>Sacred Mountains:</strong> Explore biblical mountains, their landscapes, and the Scripture accounts associated with them, with audio journeys</li>
                   <li><strong>Sacred Architecture:</strong> Discover churches and basilicas, their history, design, and craftsmanship</li>
                   <li><strong>Sacred Trails:</strong> Walk in the footsteps of the saints (beginning with St. Augustine of Hippo) from birthplace to final resting place across an interactive 3D Earth, exploring historical notes, sacred artwork, and guided voice narration at every stop</li>
@@ -62,8 +63,8 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <h3 className="font-bold text-[#6e3a6c] mb-2">Daily Spiritual Tools</h3>
-                <ul className="list-disc pl-6 space-y-2">
+                <h3>Daily Spiritual Tools</h3>
+                <ul>
                   <li><strong>Daily Scripture Challenge:</strong> Discover one biblical figure each day through six clues, with 365 challenges, an archive, and “Did you know?” fun facts after the answer</li>
                 </ul>
               </div>
@@ -72,14 +73,14 @@ export default function AboutPage() {
 
           {/* Technology for Good */}
           <section>
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+            <h2>
               Technology Meets Faith
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div>
               <p>
                 Technology supports exploration and learning through these features:
               </p>
-              <ul className="list-disc pl-6 space-y-2">
+              <ul>
                 <li><strong>Audio:</strong> Synthetic voices read journey narrations and Scripture quiz fun facts (powered by Azure Speech)</li>
                 <li><strong>Background Music:</strong> Carefully selected ambient tracks create contemplative atmospheres</li>
                 <li><strong>Progressive Web App:</strong> Works on any device, installable like a native app</li>
@@ -89,13 +90,13 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <section id="photo-credits" className="border-t pt-8 scroll-mt-24">
-            <h2 className="text-2xl font-serif text-[#2C5F87] mb-4">Photo Credits &amp; Sources</h2>
-            <p className="text-gray-700 mb-4">Real photographs used in Discovery. Existing collection illustrations are identified separately.</p>
-            <ul className="space-y-4 text-sm text-gray-700">
+          <section id="photo-credits" className="pilgrim-prose-divided">
+            <h2>Photo Credits &amp; Sources</h2>
+            <p>Real photographs used in Discovery. Existing collection illustrations are identified separately.</p>
+            <ul className="pilgrim-prose-small pilgrim-credit-list">
               {discoveryPhotos.map(photo => <li key={photo.id}>
                 <strong>{photo.caption}</strong> — {photo.author} · {photo.rights}.{' '}
-                <a className="underline" href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">Source and public-domain record</a>.{' '}
+                <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">Source and public-domain record</a>.{' '}
                 {photo.modifications}. Record checked {photo.checkedOn}.
               </li>)}
               <li>Map outline: Natural Earth, public-domain map data, distributed through world-atlas.</li>
@@ -103,11 +104,11 @@ export default function AboutPage() {
           </section>
 
           {/* Credits */}
-          <section className="border-t pt-8">
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+          <section className="pilgrim-prose-divided">
+            <h2>
               Credits & Attribution
             </h2>
-            <div className="text-gray-700 space-y-3 text-sm">
+            <div className="pilgrim-prose-small">
               <p>
                 <strong>Sacred Trails (AI-Created Trails, Free-Licensed Images &amp; Sacred Audio):</strong> The Sacred Trails experience combines AI-assisted trail narratives and museum-style scene artwork with public-domain and freely licensed 3D Earth satellite/relief cartography (NASA Blue Marble, Natural Earth, and Wikimedia Commons) and public-domain / Creative Commons sacred audio recordings from Wikimedia Commons (including monastic Gregorian chant, European church bell peals, J.S. Bach orchestral strings, and Johann Pachelbel cathedral pipe organ recordings), alongside procedural Web Audio spatial soundscapes.
               </p>
@@ -120,7 +121,6 @@ export default function AboutPage() {
                   href="https://incompetech.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:underline font-semibold"
                 >
                   Kevin MacLeod
                 </a>
@@ -129,7 +129,6 @@ export default function AboutPage() {
                   href="http://creativecommons.org/licenses/by/4.0/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:underline font-semibold"
                 >
                   Creative Commons: By Attribution 4.0 License
                 </a>
@@ -143,7 +142,6 @@ export default function AboutPage() {
                   href="https://www.youtube.com/@LogosVoiceTV"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:underline font-semibold"
                 >
                   Rev. Dr. John Jose Vettiyankal V.C.
                 </a>
@@ -152,7 +150,6 @@ export default function AboutPage() {
                   href="https://www.youtube.com/@LogosVoiceTV"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:underline font-semibold"
                 >
                   logosvoice.tv
                 </a>.
@@ -162,24 +159,21 @@ export default function AboutPage() {
           </section>
 
           {/* Contact Us */}
-          <section className="border-t pt-8">
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+          <section className="pilgrim-prose-divided">
+            <h2>
               Contact Us
             </h2>
-            <div className="text-gray-700 space-y-4">
-              <p className="text-lg">
+            <div>
+              <p>
                 We welcome your feedback, suggestions, and questions.
               </p>
-              <div className="bg-gradient-to-r from-[#f5f5f0] to-[#e8e8f5] rounded-2xl p-6 text-center">
-                <p className="text-2xl mb-2">📧</p>
-                <a
-                  href="mailto:feedback@divinepilgrim.com"
-                  className="text-[#D4AF37] hover:text-[#c49d2f] font-bold text-xl hover:underline"
-                >
+              <div className="pilgrim-contact-card">
+                <Mail size={22} strokeWidth={1} />
+                <a href="mailto:feedback@divinepilgrim.com">
                   feedback@divinepilgrim.com
                 </a>
               </div>
-              <p className="text-sm">
+              <p className="pilgrim-prose-small">
                 Whether you've found an error, have ideas for new features, or simply want to share
                 how these virtual pilgrimages have touched your faith journey—we'd love to hear from you.
               </p>
@@ -190,10 +184,10 @@ export default function AboutPage() {
               Good triggers: 1000+ users, approaching Azure free tier, proven engagement
           */}
           {false && <section id="support" className="border-t pt-8 scroll-mt-20">
-            <h2 className="text-2xl md:text-3xl font-serif text-[#2C5F87] mb-4">
+            <h2>
               💝 Support This Ministry
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div>
               <p className="text-lg">
                 Divine Pilgrim will always be <strong>free for everyone</strong>. Your donation helps cover
                 infrastructure costs and allows us to scale as more people discover these sacred experiences.
@@ -281,12 +275,9 @@ export default function AboutPage() {
           </section>}
 
           {/* Back to Tours */}
-          <div className="text-center pt-4">
-            <Link
-              href="/"
-              className="inline-block bg-[#D4AF37] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#c49d2f] transition-colors"
-            >
-              ← Back to Divine Pilgrim
+          <div className="pilgrim-page-back">
+            <Link href="/">
+              <ArrowLeft size={16} /> Back to Divine Pilgrim
             </Link>
           </div>
         </div>
