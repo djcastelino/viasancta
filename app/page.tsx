@@ -4,14 +4,17 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
+  Compass,
   Cross,
   Headphones,
   Heart,
+  Landmark,
+  MessageCircle,
   MoveUpRight,
   Sparkles,
 } from "lucide-react";
 import { isSectionVisible, showPrayerSection, showTodaysPromise } from "./lib/sectionVisibility";
-import { getAllSaints } from "./lib/catalog";
+import { getAllDoctorQuestions, getAllSaints } from "./lib/catalog";
 import { SCRIPTURE_ROTATION } from "./lib/scriptureRotation";
 import TodaysPromise from "./components/TodaysPromise";
 import HomeDailyHero from "./components/HomeDailyHero";
@@ -131,6 +134,41 @@ export default function Home() {
       difficulty,
     }),
   );
+  const questionCount = getAllDoctorQuestions().length;
+  const libraryItems = [
+    {
+      href: "/saints",
+      Icon: Compass,
+      eyebrow: `${dailySaints.length} SAINTS · FEAST DAYS & STOPS`,
+      title: "365 Saints Archive",
+      text: "Walk the cities, shrines, and lives of Catholic saints across the liturgical year—with historical stops and audio podcasts.",
+      cta: "Browse all saints",
+    },
+    {
+      href: "/churches",
+      Icon: Landmark,
+      eyebrow: `${dailyChurches.length} BASILICAS & SANCTUARIES`,
+      title: "Sacred Churches",
+      text: "Explore historic cathedrals and basilicas worldwide—from architectural styles and sacred art to guided narrations.",
+      cta: "Explore churches",
+    },
+    {
+      href: "/ask-the-doctors",
+      Icon: Headphones,
+      eyebrow: "14 SAINTS · 17 PUBLIC-DOMAIN WORKS",
+      title: "Ask the Doctors",
+      text: "Ask theological questions answered strictly from verified primary writings of Augustine, Aquinas, Teresa of Ávila, and more.",
+      cta: "Ask a question",
+    },
+    {
+      href: "/questions",
+      Icon: MessageCircle,
+      eyebrow: `${questionCount} CURATED PODCAST DISCUSSIONS`,
+      title: "Catholic Q&A",
+      text: "Listen to two-voice Claire & Andrew conversations on prayer, the Eucharist, grace, suffering, and everyday faith.",
+      cta: "Read & listen",
+    },
+  ];
 
   return (
     <main className="pilgrim-home">
@@ -354,6 +392,58 @@ export default function Home() {
         </div>
       </section>
       )}
+      <section
+        className="pilgrim-library"
+        id="library"
+        aria-labelledby="library-title"
+      >
+        <div className="pilgrim-library-inner">
+          <div className="pilgrim-section-top">
+            <p className="pilgrim-eyebrow">
+              {showPrayerSection ? "04" : "03"} / THE SACRED LIBRARY
+            </p>
+            <span>ARCHIVES · PRIMARY TEXTS · AUDIO STUDY</span>
+          </div>
+          <div className="pilgrim-section-heading">
+            <h2 id="library-title">
+              Explore deeper.
+              <br />
+              <em>Study at your own pace.</em>
+            </h2>
+            <p>
+              Step beyond the daily journeys into our full library of saints,
+              sacred architecture, and Doctors of the Church.
+            </p>
+          </div>
+          <div className="pilgrim-library-grid">
+            {libraryItems.map(({ href, Icon, eyebrow, title, text, cta }) => (
+              <Link href={href} key={href} className="pilgrim-library-card">
+                <div>
+                  <div className="pilgrim-library-top">
+                    <div className="pilgrim-library-meta">
+                      <span
+                        className="pilgrim-library-icon"
+                        aria-hidden="true"
+                      >
+                        <Icon size={18} strokeWidth={1.3} />
+                      </span>
+                      <span className="pilgrim-eyebrow">{eyebrow}</span>
+                    </div>
+                    <ArrowUpRight
+                      size={18}
+                      className="pilgrim-library-arrow"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3>{title}</h3>
+                  <p className="pilgrim-library-text">{text}</p>
+                </div>
+                <span className="pilgrim-library-cta">{cta}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <footer className="pilgrim-footer">
         <div className="pilgrim-footer-main">
           <div>
