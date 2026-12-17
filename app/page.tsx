@@ -11,8 +11,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { isSectionVisible, showPrayerSection, showTodaysPromise } from "./lib/sectionVisibility";
+import { getAllSaints } from "./lib/catalog";
+import { SCRIPTURE_ROTATION } from "./lib/scriptureRotation";
 import TodaysPromise from "./components/TodaysPromise";
 import HomeDailyHero from "./components/HomeDailyHero";
+import HomeTodayStrip from "./components/HomeTodayStrip";
 import churches from "@/public/sacred-architecture.json";
 
 export const metadata = {
@@ -103,9 +106,35 @@ const prayers = [
   },
 ];
 export default function Home() {
+  const dailyChurches = churches.map(
+    ({ name, location, architectureStyle, built, images }) => ({
+      name,
+      location,
+      architectureStyle,
+      built,
+      images: images.slice(0, 1),
+    }),
+  );
+  const dailySaints = getAllSaints().map(
+    ({ date, id, saintName, feastDay, eraSpan }) => ({
+      date,
+      id,
+      saintName,
+      feastDay,
+      eraSpan,
+    }),
+  );
+  const dailyChallenges = SCRIPTURE_ROTATION.map(
+    ({ clues, testament, difficulty }) => ({
+      clue: clues[0],
+      testament,
+      difficulty,
+    }),
+  );
+
   return (
     <main className="pilgrim-home">
-      <HomeDailyHero churches={churches.map(({ name, location, images }) => ({ name, location, images: images.slice(0, 1) }))} />
+      <HomeDailyHero churches={dailyChurches} />
       <div className="pilgrim-welcome">
         <Cross size={20} strokeWidth={1} />
         <p>
@@ -114,6 +143,11 @@ export default function Home() {
         <span>YOUR DAILY COMPANION IN FAITH</span>
       </div>
       {showTodaysPromise && <TodaysPromise editorial />}
+      <HomeTodayStrip
+        saints={dailySaints}
+        challenges={dailyChallenges}
+        churches={dailyChurches}
+      />
       <section
         className="pilgrim-section"
         id="tours"
