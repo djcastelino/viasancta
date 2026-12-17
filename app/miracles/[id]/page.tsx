@@ -8,6 +8,7 @@ import { createSpeechBlob } from '@/app/lib/clientSpeech';
 import MiracleImageGallery from '@/app/components/MiracleImageGallery';
 import SourceLinks from '@/app/components/SourceLinks';
 import eucharisticMusicManager from '@/app/lib/eucharisticMusicManager';
+import { recordListening } from '@/app/lib/recentListening';
 
 export default function MiraclePage({ params }: { params: Promise<{ id: string }> }) {
   const [miracleId, setMiracleId] = useState<string>('');
@@ -161,6 +162,13 @@ export default function MiraclePage({ params }: { params: Promise<{ id: string }
       // Now play narration with music ducked to 10%
       await audioElement.play();
       audioRef.current = audioElement;
+      recordListening({
+        kind: 'miracle',
+        title: miracle.name,
+        subtitle: 'Eucharistic Miracles · Audio Journey',
+        href: `/miracles/${encodeURIComponent(String(miracle.id))}`,
+        durationSec: audioElement.duration,
+      });
       setIsPlaying(true);
     } catch (err: any) {
       setError(err.message || 'Failed to play narration');

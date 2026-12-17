@@ -1558,12 +1558,25 @@
   right: 0;
   top: calc(100% + 10px);
   z-index: 50;
-  width: min(300px, calc(100vw - 32px));
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
   background: #fbf9f2;
   color: #342d35;
   border: 1px solid #dcd5c9;
   box-shadow: 0 22px 50px #342d3524;
   font-family: Arial, Helvetica, sans-serif;
+}
+@media (max-width: 600px) {
+  .pilgrim-settings-panel {
+    position: fixed;
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: 358px;
+    margin-left: auto;
+  }
 }
 .pilgrim-settings-head {
   display: flex;
@@ -1973,4 +1986,233 @@
 .dark .pilgrim-saved-count {
   background: #d3b984;
   color: #231f25;
+}
+
+/* ------------------------------------------------------------------
+   Homepage "Continue listening" bar (rendered only when history exists)
+   ------------------------------------------------------------------ */
+.pilgrim-continue {
+  padding: 0 7% 28px;
+}
+.pilgrim-continue-card {
+  max-width: 1462px;
+  margin: auto;
+  padding: 20px 24px;
+  background: #fbf9f2;
+  border: 1px solid var(--p-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pilgrim-continue-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.pilgrim-continue-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--p-line);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #866c42;
+}
+.pilgrim-continue-copy {
+  min-width: 0;
+}
+.pilgrim-continue-copy .pilgrim-eyebrow {
+  color: #866c42;
+}
+.pilgrim-continue-copy h3 {
+  margin-top: 5px;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  color: var(--p-ink);
+}
+.pilgrim-continue-meta {
+  margin-top: 4px !important;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--p-muted);
+}
+.pilgrim-continue-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.pilgrim-continue-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: #422d40;
+  color: #f7f4ec;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  transition: background 0.2s;
+}
+.pilgrim-continue-cta:hover {
+  background: #302430;
+}
+.pilgrim-continue-dismiss {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--p-line);
+  background: none;
+  color: var(--p-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.pilgrim-continue-dismiss:hover {
+  border-color: #866c42;
+  color: var(--p-ink);
+  background: #f3eee3;
+}
+.dark .pilgrim-continue-card {
+  background: #2c2630;
+}
+.dark .pilgrim-continue-icon,
+.dark .pilgrim-continue-copy .pilgrim-eyebrow {
+  color: #d3b984;
+}
+.dark .pilgrim-continue-cta {
+  background: #573c54;
+  color: #f7f4ec;
+}
+.dark .pilgrim-continue-cta:hover {
+  background: #6a4a66;
+}
+.dark .pilgrim-continue-dismiss:hover {
+  border-color: #d3b984;
+  background: #352e3a;
+}
+@media (max-width: 680px) {
+  .pilgrim-continue {
+    padding: 0 6% 24px;
+  }
+  .pilgrim-continue-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 16px;
+  }
+  .pilgrim-continue-actions {
+    justify-content: space-between;
+  }
+  .pilgrim-continue-cta {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Settings Daily Reminder inset controls
+   ------------------------------------------------------------------ */
+.pilgrim-reminder-box {
+  margin: 4px 12px 10px;
+  padding: 12px;
+  background: #f3eee3;
+  border: 1px solid #dcd5c9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pilgrim-reminder-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pilgrim-reminder-time-row label {
+  font-size: 12px;
+  color: #5e565d;
+}
+.pilgrim-reminder-time {
+  min-height: 36px;
+  padding: 4px 10px;
+  background: #fffdf8;
+  color: #342d35;
+  border: 1px solid #dcd5c9;
+  font-size: 13px;
+}
+.pilgrim-reminder-btn {
+  width: 100%;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: #422d40;
+  color: #f7f4ec;
+  border: 0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pilgrim-reminder-btn:hover {
+  background: #302430;
+}
+.pilgrim-reminder-secondary {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  background: none;
+  color: #422d40;
+  border: 1px solid #dcd5c9;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.pilgrim-reminder-secondary:hover {
+  background: #fffdf8;
+  border-color: #866c42;
+}
+.pilgrim-reminder-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #5e565d;
+}
+.dark .pilgrim-reminder-box {
+  background: #231f25;
+  border-color: #49404a;
+}
+.dark .pilgrim-reminder-time-row label,
+.dark .pilgrim-reminder-note {
+  color: #d5cbd3;
+}
+.dark .pilgrim-reminder-time {
+  background: #352e3a;
+  color: #eee6da;
+  border-color: #49404a;
+  color-scheme: dark;
+}
+.dark .pilgrim-reminder-btn {
+  background: #573c54;
+}
+.dark .pilgrim-reminder-btn:hover {
+  background: #6a4a66;
+}
+.dark .pilgrim-reminder-secondary {
+  color: #d3b984;
+  border-color: #49404a;
+}
+.dark .pilgrim-reminder-secondary:hover {
+  background: #352e3a;
+  border-color: #d3b984;
 }

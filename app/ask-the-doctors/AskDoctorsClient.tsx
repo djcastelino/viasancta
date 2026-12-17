@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { recordListening } from '@/app/lib/recentListening';
 import {
   BookOpen,
   CheckCircle2,
@@ -206,7 +207,8 @@ export default function AskDoctorsClient() {
     spokenText: string,
     dialogue?: DialogueTurn[],
     reqId?: number,
-    isAuto = false
+    isAuto = false,
+    topicTitle?: string
   ) {
     const hasDialogue = Array.isArray(dialogue) && dialogue.length > 0;
     if (!spokenText && !hasDialogue) return;
@@ -247,6 +249,13 @@ export default function AskDoctorsClient() {
       audio.onended = () => setIsPlaying(false);
       audio.onerror = () => setIsPlaying(false);
       await audio.play();
+      recordListening({
+        kind: 'doctors',
+        title: topicTitle || result?.question || question || 'Ask the Doctors',
+        subtitle: 'Ask the Doctors · 2-Voice Podcast',
+        href: '/ask-the-doctors',
+        durationSec: audio.duration,
+      });
       setIsPlaying(true);
     } catch {
       if (isAuto) {
@@ -333,7 +342,7 @@ export default function AskDoctorsClient() {
       setStage('idle');
 
       if (autoSpeak && (data.spokenText || (data.dialogue && data.dialogue.length > 0))) {
-        void playPodcastAudio(data.spokenText, data.dialogue, myReqId, true);
+        void playPodcastAudio(data.spokenText, data.dialogue, myReqId, true, data.question || q);
       }
     } catch {
       if (myReqId === requestIdRef.current) {
@@ -355,7 +364,7 @@ export default function AskDoctorsClient() {
     }
     setErrorMsg('');
     unlockSafariAudio();
-    await playPodcastAudio(result.spokenText, result.dialogue, requestIdRef.current, false);
+    await playPodcastAudio(result.spokenText, result.dialogue, requestIdRef.current, false, result.question);
   }
 
   function jumpToSource(numIndex: number) {

@@ -3,8 +3,10 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowUpRight,
   Bookmark,
   Compass,
+  Headphones,
   Landmark,
   MessageCircle,
   Trash2,
@@ -14,6 +16,7 @@ import {
   useSavedPilgrimage,
   type SavedItemKind,
 } from '@/app/lib/savedPilgrimage';
+import { formatAudioTime, useRecentListening } from '@/app/lib/recentListening';
 
 type FilterTab = 'all' | SavedItemKind;
 
@@ -28,6 +31,11 @@ const KIND_META: Record<
 
 export default function SavedPilgrimageClient() {
   const { items, remove, clearAll } = useSavedPilgrimage();
+  const {
+    items: recentItems,
+    remove: removeRecent,
+    clearAll: clearRecent,
+  } = useRecentListening();
   const [filter, setFilter] = useState<FilterTab>('all');
 
   const counts = useMemo(
@@ -54,6 +62,73 @@ export default function SavedPilgrimageClient() {
 
   return (
     <div className="mt-6">
+      {recentItems.length > 0 && (
+        <section
+          aria-label="Continue listening"
+          className="mb-8 rounded-2xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#2c2630] p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e] dark:text-[#d3b984]">
+              <Headphones className="h-4 w-4" aria-hidden="true" />
+              <span>Continue Listening</span>
+            </div>
+            <button
+              type="button"
+              onClick={clearRecent}
+              className="text-xs font-semibold text-[#746b70] dark:text-[#bbafb8] hover:text-[#422d40] dark:hover:text-[#e4cda0] transition cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {recentItems.slice(0, 3).map((item) => {
+              const pos = formatAudioTime(item.positionSec);
+              const dur = formatAudioTime(item.durationSec);
+              const timeDetail = pos
+                ? dur
+                  ? ` · ${pos} / ${dur}`
+                  : ` · Paused at ${pos}`
+                : '';
+              return (
+                <div
+                  key={item.key}
+                  className="flex flex-col justify-between rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#231f25] p-4"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#866c42] dark:text-[#d3b984]">
+                        {item.subtitle}
+                        {timeDetail}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => removeRecent(item.key)}
+                        aria-label={`Dismiss ${item.title}`}
+                        className="grid h-7 w-7 -mt-1 -mr-1 shrink-0 place-items-center rounded-lg text-[#746b70] dark:text-[#bbafb8] hover:bg-[#f3eee3] dark:hover:bg-[#352e3a] transition cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <h2 className="mt-1.5 font-serif text-lg font-normal leading-snug text-[#342d35] dark:text-[#eee6da]">
+                      {item.title}
+                    </h2>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-[#e9e2d4] dark:border-[#49404a]">
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#422d40] dark:text-[#d3b984] hover:underline"
+                    >
+                      <span>Resume</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           className="flex flex-wrap gap-2"

@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from 'react';
 import Script from 'next/script';
 import stations from '@/src/stations-of-the-cross.json';
 import * as sdk from 'microsoft-cognitiveservices-speech-sdk';
+import { recordListening } from '@/app/lib/recentListening';
 
 interface Station {
   id: number;
@@ -500,6 +501,13 @@ export default function StationsOfTheCross() {
       audioRef.current = audioElement;
       setIsPlaying(true);
       await audioElement.play();
+      recordListening({
+        kind: 'stations',
+        title: `Station ${currentStation.number}: ${currentStation.title}`,
+        subtitle: 'Stations of the Cross · Audio Journey',
+        href: '/stations-of-the-cross',
+        durationSec: audioElement.duration,
+      });
 
     } catch (error) {
       setIsGeneratingAudio(false);

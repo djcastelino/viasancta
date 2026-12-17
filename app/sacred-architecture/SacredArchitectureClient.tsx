@@ -9,6 +9,7 @@ import ChurchCard from '@/app/components/ChurchCard';
 import { Headphones, Info, Landmark, Lightbulb, Loader2, MapPin, Mic, Palette, ScrollText, Sparkles, Square } from 'lucide-react';
 import JourneyFrame from '@/app/components/JourneyFrame';
 import { useDailyArchitecture, architectureHeroImage } from '@/app/lib/useDailyArchitecture';
+import { recordListening, updateListeningProgress } from '@/app/lib/recentListening';
 
 interface SacredArchitectureClientProps {
   churches: any[];
@@ -36,6 +37,7 @@ export default function SacredArchitectureClient({ churches, countries, styles }
   const [expandedFunFact, setExpandedFunFact] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const backgroundMusicRef = useRef<HTMLAudioElement | null>(null);
+  const listeningKeyRef = useRef<string | null>(null);
 
   // Gregorian chant for sacred architecture
   const musicOptions = [
@@ -50,6 +52,13 @@ export default function SacredArchitectureClient({ churches, countries, styles }
   const handleCloseModal = () => {
     // Stop audio if playing
     if (audioRef.current) {
+      if (listeningKeyRef.current && audioRef.current.currentTime > 2) {
+        updateListeningProgress(
+          listeningKeyRef.current,
+          audioRef.current.currentTime,
+          audioRef.current.duration,
+        );
+      }
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
       audioRef.current = null;
@@ -138,11 +147,24 @@ export default function SacredArchitectureClient({ churches, countries, styles }
       audioRef.current = audioElement;
       startBackgroundMusic();
       await audioElement.play();
+      listeningKeyRef.current = recordListening({
+        kind: 'architecture',
+        title: church.name,
+        subtitle:
+          section === 'funFacts'
+            ? 'Claire & Andrew Podcast · Sacred Architecture'
+            : section === 'history'
+              ? 'Sacred History · Audio Journey'
+              : 'Architecture & Design · Audio Journey',
+        href: `/sacred-architecture?place=${encodeURIComponent(String(church.id))}`,
+        durationSec: audioElement.duration,
+      });
       setIsPlaying(true);
       setIsGenerating(false);
       setLoadingMessage('');
       audioElement.onended = () => {
         URL.revokeObjectURL(audioUrl);
+        updateListeningProgress(listeningKeyRef.current, undefined, audioElement.duration);
         setIsPlaying(false);
         setCurrentSection(null);
         fadeOutMusic();
@@ -158,6 +180,13 @@ export default function SacredArchitectureClient({ churches, countries, styles }
 
   const handleStop = () => {
     if (audioRef.current) {
+      if (listeningKeyRef.current && audioRef.current.currentTime > 2) {
+        updateListeningProgress(
+          listeningKeyRef.current,
+          audioRef.current.currentTime,
+          audioRef.current.duration,
+        );
+      }
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
       audioRef.current = null;

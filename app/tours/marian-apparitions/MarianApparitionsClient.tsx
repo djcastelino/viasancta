@@ -6,6 +6,7 @@ import { useState, useMemo, useRef, useEffect } from 'react';
 import ApparitionCard from '@/app/components/ApparitionCard';
 import { createSpeechBlob } from '@/app/lib/clientSpeech';
 import marianMusicManager from '@/app/lib/marianMusicManager';
+import { recordListening } from '@/app/lib/recentListening';
 
 interface MarianApparitionsClientProps {
   apparitions: any[];
@@ -160,6 +161,13 @@ export default function MarianApparitionsClient({ apparitions, countries }: Mari
       };
       marianMusicManager.duck();
       await audioElement.play();
+      recordListening({
+        kind: 'marian',
+        title: selectedApparition.name,
+        subtitle: 'Marian Apparitions · Audio Journey',
+        href: '/tours/marian-apparitions',
+        durationSec: audioElement.duration,
+      });
       setIsPlaying(true);
       setIsGenerating(false);
       setLoadingMessage('');

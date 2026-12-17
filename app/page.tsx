@@ -19,6 +19,7 @@ import { SCRIPTURE_ROTATION } from "./lib/scriptureRotation";
 import TodaysPromise from "./components/TodaysPromise";
 import HomeDailyHero from "./components/HomeDailyHero";
 import HomeTodayStrip from "./components/HomeTodayStrip";
+import ContinueListeningBar from "./components/ContinueListeningBar";
 import churches from "@/public/sacred-architecture.json";
 
 export const metadata = {
@@ -181,6 +182,7 @@ export default function Home() {
         <span>YOUR DAILY COMPANION IN FAITH</span>
       </div>
       {showTodaysPromise && <TodaysPromise editorial />}
+      <ContinueListeningBar />
       <HomeTodayStrip
         saints={dailySaints}
         challenges={dailyChallenges}

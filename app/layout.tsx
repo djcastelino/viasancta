@@ -6,6 +6,7 @@ import "./pilgrim.css";
 import "./scripture.css";
 import "./journeys.css";
 import Navigation from "./components/Navigation";
+import DailyReminderWatcher from "./components/DailyReminderWatcher";
 import { DarkModeProvider } from "./components/DarkModeProvider";
 
 const geistSans = Geist({
@@ -103,6 +104,7 @@ export default function RootLayout({
       >
         <DarkModeProvider>
           <Navigation />
+          <DailyReminderWatcher />
           {children}
         </DarkModeProvider>
       </body>

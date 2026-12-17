@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Headphones, Loader2, Mic2, Pause, Play, Square } from 'lucide-react';
 import { trackUmami } from '@/app/lib/analytics';
+import { recordListening, updateListeningProgress } from '@/app/lib/recentListening';
 
 export interface PodcastTurn {
   speaker: 'Claire' | 'Andrew';
@@ -43,12 +45,21 @@ export default function PodcastDiscussionPlayer({
   const [loading, setLoading] = useState<boolean>(false);
   const [playing, setPlaying] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
+  const pathname = usePathname();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
+  const listeningKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
       if (audioRef.current) {
+        if (listeningKeyRef.current && audioRef.current.currentTime > 2) {
+          updateListeningProgress(
+            listeningKeyRef.current,
+            audioRef.current.currentTime,
+            audioRef.current.duration,
+          );
+        }
         audioRef.current.pause();
       }
       if (urlRef.current) {
@@ -61,6 +72,9 @@ export default function PodcastDiscussionPlayer({
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
+    }
+    if (listeningKeyRef.current) {
+      updateListeningProgress(listeningKeyRef.current, undefined, audioRef.current?.duration);
     }
     setPlaying(false);
   }
@@ -87,6 +101,13 @@ export default function PodcastDiscussionPlayer({
 
     if (playing && audioRef.current) {
       audioRef.current.pause();
+      if (listeningKeyRef.current && audioRef.current.currentTime > 2) {
+        updateListeningProgress(
+          listeningKeyRef.current,
+          audioRef.current.currentTime,
+          audioRef.current.duration,
+        );
+      }
       setPlaying(false);
       return;
     }
@@ -94,6 +115,14 @@ export default function PodcastDiscussionPlayer({
     if (audioRef.current && urlRef.current && audioRef.current.src === urlRef.current) {
       try {
         await audioRef.current.play();
+        listeningKeyRef.current = recordListening({
+          kind: topicType === 'doctors' ? 'doctors' : 'podcast',
+          title,
+          subtitle: badgeLabel,
+          href: pathname || '/',
+          positionSec: audioRef.current.currentTime,
+          durationSec: audioRef.current.duration,
+        });
         setPlaying(true);
         return;
       } catch {
@@ -160,12 +189,22 @@ export default function PodcastDiscussionPlayer({
       const audio = audioRef.current || new Audio();
       audioRef.current = audio;
       audio.src = url;
-      audio.onended = () => setPlaying(false);
+      audio.onended = () => {
+        setPlaying(false);
+        updateListeningProgress(listeningKeyRef.current, undefined, audio.duration);
+      };
       audio.onerror = () => {
         setPlaying(false);
         setError('Playback failed on this browser.');
       };
       await audio.play();
+      listeningKeyRef.current = recordListening({
+        kind: topicType === 'doctors' ? 'doctors' : 'podcast',
+        title,
+        subtitle: badgeLabel,
+        href: pathname || '/',
+        durationSec: audio.duration,
+      });
       setPlaying(true);
     } catch (err) {
       setError(

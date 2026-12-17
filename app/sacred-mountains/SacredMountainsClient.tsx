@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from 'react';
 import mountainsData from '@/public/sacred-mountains.json';
 import * as sdk from 'microsoft-cognitiveservices-speech-sdk';
 import SourceLinks from '@/app/components/SourceLinks';
+import { recordListening } from '@/app/lib/recentListening';
 import {
   BookOpen,
   Cross,
@@ -160,6 +161,15 @@ export default function SacredMountainsClient() {
 
       audioRef.current = audioElement;
       await audioElement.play();
+      if (selectedMountain) {
+        recordListening({
+          kind: 'mountain',
+          title: selectedMountain.name,
+          subtitle: `${stripLeadingEmoji(section.title || 'Audio Reflection')} · Sacred Mountains`,
+          href: `/sacred-mountains?place=${encodeURIComponent(String(selectedMountain.id))}`,
+          durationSec: audioElement.duration,
+        });
+      }
     } catch (error) {
       console.error('Audio playback error:', error);
       setIsPlayingSection(null);
