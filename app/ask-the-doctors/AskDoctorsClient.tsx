@@ -99,7 +99,7 @@ const QUICK_TOPICS = [
   'Trinity',
 ];
 
-const VISIBLE_TOPIC_COUNT = 6;
+const VISIBLE_STARTER_COUNT = 3;
 
 const STARTER_QUESTIONS = [
   'What do the Doctors teach about the Eucharist and the Real Presence?',
@@ -135,6 +135,7 @@ export default function AskDoctorsClient() {
   const [highlightedSourceIdx, setHighlightedSourceIdx] = useState<number | null>(null);
   const [showBibliography, setShowBibliography] = useState<boolean>(false);
   const [showMoreIdeas, setShowMoreIdeas] = useState<boolean>(false);
+  const [showDoctorPicker, setShowDoctorPicker] = useState<boolean>(false);
 
   // Andrew voice playback state (ON by default so Andrew speaks his analysis aloud)
   const [autoSpeak, setAutoSpeak] = useState<boolean>(true);
@@ -505,74 +506,119 @@ export default function AskDoctorsClient() {
             </button>
             <button
               type="button"
-              onClick={() => setSelectedDoctor('all')}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
-                selectedDoctor === 'all'
+              onClick={() => setShowDoctorPicker((v) => !v)}
+              aria-expanded={showDoctorPicker}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
+                showDoctorPicker || selectedDoctor !== 'all'
                   ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-sm'
                   : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#f3eee3] dark:bg-[#352e3a] text-[#5a4e57] dark:text-[#d5cbd3] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:text-[#342d35] dark:hover:text-[#eee6da]'
               }`}
             >
-              All {stats.doctorCount} Saints (Recommended)
+              <span>
+                {activeDoctorObj ? activeDoctorObj.name : `All ${stats.doctorCount} Saints`}
+              </span>
+              {showDoctorPicker ? (
+                <ChevronUp className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* The Magnificent 7 */}
-        {mag7.length > 0 && (
-          <div className="mb-3.5">
-            <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-1.5">
-              The Magnificent 7 Doctors
+        {/* COLLAPSIBLE SAINT / DOCTOR PICKER */}
+        {showDoctorPicker && (mag7.length > 0 || earlyAndMystics.length > 0) && (
+          <div className="mb-4 rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#f3eee3] dark:bg-[#231f25] p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDoctor('all');
+                  setShowDoctorPicker(false);
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer border ${
+                  selectedDoctor === 'all'
+                    ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-xs'
+                    : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#352e3a] text-[#342d35] dark:text-[#eee6da] hover:border-[#422d40]/60 dark:hover:border-[#d3b984]'
+                }`}
+              >
+                All {stats.doctorCount} Saints (Recommended)
+              </button>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {mag7.map((d) => (
-                <button
-                  key={d.slug}
-                  type="button"
-                  onClick={() => setSelectedDoctor(d.slug)}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
-                    selectedDoctor === d.slug
-                      ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-xs'
-                      : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#f3eee3] dark:bg-[#352e3a] text-[#342d35] dark:text-[#eee6da] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:bg-[#f1e9d6] dark:hover:bg-[#3e3644]'
-                  }`}
-                >
-                  {d.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
-        {/* Early Fathers & Spiritual Masters */}
-        {earlyAndMystics.length > 0 && (
-          <div>
-            <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-1.5">
-              Early Church Fathers &amp; Spiritual Masters
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {earlyAndMystics.map((d) => (
-                <button
-                  key={d.slug}
-                  type="button"
-                  onClick={() => setSelectedDoctor(d.slug)}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
-                    selectedDoctor === d.slug
-                      ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-xs'
-                      : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#f3eee3] dark:bg-[#352e3a] text-[#342d35] dark:text-[#eee6da] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:bg-[#f1e9d6] dark:hover:bg-[#3e3644]'
-                  }`}
-                >
-                  {d.name}
-                </button>
-              ))}
-            </div>
+            {mag7.length > 0 && (
+              <div>
+                <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-1.5">
+                  The Magnificent 7 Doctors
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {mag7.map((d) => (
+                    <button
+                      key={d.slug}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDoctor(d.slug);
+                        setShowDoctorPicker(false);
+                      }}
+                      className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
+                        selectedDoctor === d.slug
+                          ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-xs'
+                          : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#352e3a] text-[#342d35] dark:text-[#eee6da] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:bg-[#f1e9d6] dark:hover:bg-[#3e3644]'
+                      }`}
+                    >
+                      {d.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {earlyAndMystics.length > 0 && (
+              <div>
+                <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-1.5">
+                  Early Church Fathers &amp; Spiritual Masters
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {earlyAndMystics.map((d) => (
+                    <button
+                      key={d.slug}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDoctor(d.slug);
+                        setShowDoctorPicker(false);
+                      }}
+                      className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer border ${
+                        selectedDoctor === d.slug
+                          ? 'border-[#422d40] dark:border-[#6a4a66] bg-[#422d40] dark:bg-[#573c54] text-white shadow-xs'
+                          : 'border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#352e3a] text-[#342d35] dark:text-[#eee6da] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:bg-[#f1e9d6] dark:hover:bg-[#3e3644]'
+                      }`}
+                    >
+                      {d.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
         {activeDoctorObj && (
           <div className="mt-3.5 rounded-xl border border-[#d8c9a6] dark:border-[#5e4d37] bg-[#f1e9d6] dark:bg-[#332a24] px-4 py-3 text-xs text-[#342d35] dark:text-[#eee6da]">
-            <span className="font-bold text-[#342d35] dark:text-[#eee6da]">{activeDoctorObj.name}</span>{' '}
-            <span className="text-[#422d40] dark:text-[#d3b984] font-medium">
-              ({activeDoctorObj.title} · {activeDoctorObj.era})
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="font-bold text-[#342d35] dark:text-[#eee6da]">{activeDoctorObj.name}</span>{' '}
+                <span className="text-[#422d40] dark:text-[#d3b984] font-medium">
+                  ({activeDoctorObj.title} · {activeDoctorObj.era})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedDoctor('all')}
+                className="text-xs font-semibold text-[#866c42] dark:text-[#d3b984] hover:underline cursor-pointer"
+              >
+                Reset to all
+              </button>
+            </div>
             <p className="mt-1 text-[#5a4e57] dark:text-[#d5cbd3] leading-relaxed">{activeDoctorObj.bio}</p>
           </div>
         )}
@@ -619,39 +665,13 @@ export default function AskDoctorsClient() {
           </button>
         </form>
 
-        {/* QUICK TOPICS — a few visible, the rest + example questions on demand */}
+        {/* 3 SAMPLE QUESTIONS + EXPANDABLE TOPICS & EXTRA QUESTIONS */}
         <div className="mt-4">
           <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-2">
-            Or start with a topic
+            Try a sample question
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {(showMoreIdeas ? QUICK_TOPICS : QUICK_TOPICS.slice(0, VISIBLE_TOPIC_COUNT)).map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                onClick={() => handleAsk(topic)}
-                disabled={loading}
-                className="rounded-lg border border-[#d8c9a6] dark:border-[#5e4d37] bg-[#f1e9d6] dark:bg-[#332a24] px-3 py-1.5 text-xs font-semibold text-[#422d40] dark:text-[#d3b984] hover:border-[#422d40] dark:hover:border-[#d3b984] hover:bg-[#422d40] dark:hover:bg-[#573c54] hover:text-white transition-colors cursor-pointer"
-              >
-                {topic}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setShowMoreIdeas((v) => !v)}
-              aria-expanded={showMoreIdeas}
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#866c42] dark:text-[#d3b984] hover:text-[#342d35] dark:hover:text-[#eee6da] transition-colors cursor-pointer"
-            >
-              {showMoreIdeas ? 'Fewer ideas' : 'More ideas'}
-              {showMoreIdeas ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* STARTER QUESTIONS (revealed with "More ideas") */}
-        {showMoreIdeas && (
-          <div className="mt-3 flex flex-col gap-1.5">
-            {STARTER_QUESTIONS.map((sq) => (
+          <div className="flex flex-col gap-1.5">
+            {STARTER_QUESTIONS.slice(0, VISIBLE_STARTER_COUNT).map((sq) => (
               <button
                 key={sq}
                 type="button"
@@ -662,6 +682,53 @@ export default function AskDoctorsClient() {
                 {sq}
               </button>
             ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowMoreIdeas((v) => !v)}
+            aria-expanded={showMoreIdeas}
+            className="mt-2.5 inline-flex items-center gap-1 rounded-lg px-1 py-1.5 text-xs font-semibold text-[#866c42] dark:text-[#d3b984] hover:text-[#342d35] dark:hover:text-[#eee6da] transition-colors cursor-pointer"
+          >
+            {showMoreIdeas ? 'Hide extra topics & questions' : 'More topics & questions'}
+            {showMoreIdeas ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        </div>
+
+        {showMoreIdeas && (
+          <div className="mt-3 pt-3 border-t border-[#EAE2D6] dark:border-[#49404a] space-y-3">
+            <div>
+              <div className="pilgrim-eyebrow text-[#8a8085] dark:text-[#bbafb8] mb-2">
+                Quick 1–2 word topic podcasts
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {QUICK_TOPICS.map((topic) => (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => handleAsk(topic)}
+                    disabled={loading}
+                    className="rounded-lg border border-[#d8c9a6] dark:border-[#5e4d37] bg-[#f1e9d6] dark:bg-[#332a24] px-3 py-1.5 text-xs font-semibold text-[#422d40] dark:text-[#d3b984] hover:border-[#422d40] dark:hover:border-[#d3b984] hover:bg-[#422d40] dark:hover:bg-[#573c54] hover:text-white transition-colors cursor-pointer"
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              {STARTER_QUESTIONS.slice(VISIBLE_STARTER_COUNT).map((sq) => (
+                <button
+                  key={sq}
+                  type="button"
+                  onClick={() => handleAsk(sq)}
+                  disabled={loading}
+                  className="rounded-lg border border-[#E2D8C8] dark:border-[#49404a] bg-[#F6F2EA] dark:bg-[#352e3a] px-3 py-2 text-left text-xs text-[#5a4e57] dark:text-[#d5cbd3] hover:border-[#422d40]/60 dark:hover:border-[#d3b984] hover:bg-[#f1e9d6] dark:hover:bg-[#3e3644] hover:text-[#342d35] dark:hover:text-[#eee6da] transition-colors cursor-pointer"
+                >
+                  {sq}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </section>
