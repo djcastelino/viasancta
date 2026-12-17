@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Compass, Globe, MapPin, Quote, Sparkles } from 'lucide-react';
 import { getSaintDetail } from '@/app/lib/catalog';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
+import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -134,6 +135,15 @@ export default async function SaintDetailPage({
               <Compass className="h-4 w-4" />
               <span>Ask the Doctors About This Tradition</span>
             </Link>
+            <SavePilgrimageButton
+              item={{
+                kind: 'saint',
+                id: saint.id,
+                href: `/saints/${encodeURIComponent(saint.id)}`,
+                title: saint.saintName,
+                subtitle: `Feast: ${saint.feastDay} · ${saint.eraSpan}`,
+              }}
+            />
           </div>
         </article>
 

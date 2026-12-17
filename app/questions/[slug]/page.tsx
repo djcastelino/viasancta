@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, FileText, Sparkles } from 'lucide-react';
 import { getDoctorQuestionBySlug } from '@/app/lib/catalog';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
+import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -95,6 +96,15 @@ export default async function QuestionDetailPage({
             >
               <span>Explore 365 Saints →</span>
             </Link>
+            <SavePilgrimageButton
+              item={{
+                kind: 'question',
+                id: item.slug,
+                href: `/questions/${encodeURIComponent(item.slug)}`,
+                title: item.question,
+                subtitle: `${item.category} · ${item.sources.length} primary sources`,
+              }}
+            />
           </div>
         </article>
 

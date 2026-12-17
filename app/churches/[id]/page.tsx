@@ -5,6 +5,7 @@ import { ArrowLeft, Building2, Clock, Compass, MapPin, Palette, Sparkles } from 
 import { getChurchBySlugOrId } from '@/app/lib/catalog';
 import { architectureHeroImage } from '@/app/lib/architectureImage';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
+import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -134,6 +135,15 @@ export default async function ChurchDetailPage({
                 <span>View on Map ↗</span>
               </a>
             )}
+            <SavePilgrimageButton
+              item={{
+                kind: 'church',
+                id: church.slug,
+                href: `/churches/${encodeURIComponent(church.slug)}`,
+                title: church.name,
+                subtitle: `${church.location.city}, ${church.location.country} · ${church.architectureStyle}`,
+              }}
+            />
           </div>
         </article>
 

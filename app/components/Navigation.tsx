@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Cross, Menu, X, ArrowUpRight } from "lucide-react";
+import { Bookmark, Cross, Menu, X, ArrowUpRight } from "lucide-react";
 import SettingsMenu from "./SettingsMenu";
 import PraiseChainBadge from "./PraiseChainBadge";
 import { showPrayerSection } from "../lib/sectionVisibility";
+import { useSavedPilgrimage } from "../lib/savedPilgrimage";
 const links = [
   ["/", "Home"],
   ["/discover", "Discover"],
@@ -17,6 +18,7 @@ const links = [
 export default function Navigation() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { count } = useSavedPilgrimage();
   return (
     <header className="pilgrim-nav">
       <div className="pilgrim-nav-inner">
@@ -68,6 +70,20 @@ export default function Navigation() {
           <Link href="/about" className="pilgrim-about-link">
             Our story <ArrowUpRight size={14} />
           </Link>
+          <Link
+            href="/saved"
+            className="pilgrim-icon-button pilgrim-saved-nav"
+            aria-label={count > 0 ? `My Pilgrimage (${count} saved)` : "My Pilgrimage"}
+            aria-current={pathname === "/saved" ? "page" : undefined}
+            title="My Pilgrimage"
+          >
+            <Bookmark size={19} strokeWidth={1.4} fill={count > 0 ? "currentColor" : "none"} />
+            {count > 0 && (
+              <span className="pilgrim-saved-count" aria-hidden="true">
+                {count > 99 ? "99+" : count}
+              </span>
+            )}
+          </Link>
           <SettingsMenu />
           <button
             className="pilgrim-menu-toggle"
@@ -88,6 +104,7 @@ export default function Navigation() {
         >
           {[
             ...links,
+            ["/saved", "My Pilgrimage"],
             ["/about", "Our story"],
           ].map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>

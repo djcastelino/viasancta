@@ -482,6 +482,7 @@ export default function Home() {
             <Link href="/churches">Sacred Churches</Link>
             <Link href="/questions">Catholic Q&amp;A</Link>
             <Link href="/challenge">Daily Scripture Challenge</Link>
+            <Link href="/saved">My Pilgrimage</Link>
             <Link href="/about">
               Our story <ArrowUpRight size={14} />
             </Link>

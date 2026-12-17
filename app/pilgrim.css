@@ -1938,3 +1938,39 @@
     font-size: 24px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Header "My Pilgrimage" saved favorites bookmark icon & count badge
+   ------------------------------------------------------------------ */
+.pilgrim-saved-nav {
+  position: relative;
+  color: inherit;
+}
+.pilgrim-saved-nav[aria-current="page"] {
+  background: #d8bf8633;
+  color: #866c42;
+}
+.dark .pilgrim-saved-nav[aria-current="page"] {
+  color: #d3b984;
+}
+.pilgrim-saved-count {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #422d40;
+  color: #fff9ef;
+  font:
+    700 9px/16px Arial,
+    sans-serif;
+  text-align: center;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+.dark .pilgrim-saved-count {
+  background: #d3b984;
+  color: #231f25;
+}
