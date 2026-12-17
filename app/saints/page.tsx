@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calendar, Compass, MapPin, Sparkles } from 'lucide-react';
+import { Compass, Sparkles } from 'lucide-react';
 import { getAllSaints } from '@/app/lib/catalog';
+import SaintsDirectoryClient, {
+  type SaintDirectoryItem,
+} from './SaintsDirectoryClient';
 
 export const revalidate = 86400;
 
@@ -29,13 +32,17 @@ const MONTH_NAMES: Record<string, string> = {
 };
 
 export default function SaintsDirectoryPage() {
-  const saints = getAllSaints();
-  const grouped = new Map<string, typeof saints>();
-  for (const saint of saints) {
-    const bucket = grouped.get(saint.monthKey) || [];
-    bucket.push(saint);
-    grouped.set(saint.monthKey, bucket);
-  }
+  const directorySaints: SaintDirectoryItem[] = getAllSaints().map(
+    ({ id, monthKey, saintName, shortTitle, feastDay, eraSpan, stopCount }) => ({
+      id,
+      monthKey,
+      saintName,
+      shortTitle,
+      feastDay,
+      eraSpan,
+      stopCount,
+    })
+  );
 
   return (
     <main className="min-h-screen bg-[#f7f4ec] dark:bg-[#231f25] px-4 py-10 text-[#342d35] dark:text-[#eee6da] sm:px-6 lg:px-8">
@@ -55,7 +62,7 @@ export default function SaintsDirectoryPage() {
             365 Catholic Saints &amp; Sacred Trails
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#5e565d] dark:text-[#d5cbd3]">
-            Walk the real-world cities, basilicas, and turning points of {saints.length} Catholic saints—complete with historical notes, living shrine guides, and Claire &amp; Andrew podcast discussions.
+            Walk the real-world cities, basilicas, and turning points of {directorySaints.length} Catholic saints—complete with historical notes, living shrine guides, and Claire &amp; Andrew podcast discussions.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
@@ -80,57 +87,7 @@ export default function SaintsDirectoryPage() {
           </div>
         </header>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {Array.from(grouped.keys()).map((mk) => (
-            <a
-              key={mk}
-              href={`#month-${mk}`}
-              className="rounded-lg border border-[#dcd5c9] dark:border-[#49404a] bg-white dark:bg-[#2c2630] px-3 py-1.5 text-xs font-semibold text-[#422d40] dark:text-[#d3b984] hover:border-[#a58b60] dark:hover:border-[#d3b984]"
-            >
-              {MONTH_NAMES[mk] || mk}
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-8 space-y-10">
-          {Array.from(grouped.entries()).map(([monthKey, items]) => (
-            <section key={monthKey} id={`month-${monthKey}`}>
-              <h2 className="mb-4 flex items-center gap-2 border-b border-[#dcd5c9] dark:border-[#49404a] pb-2 font-serif text-2xl font-normal text-[#342d35] dark:text-[#eee6da]">
-                <Calendar className="h-5 w-5 text-[#866c42] dark:text-[#d3b984]" />
-                <span>{MONTH_NAMES[monthKey] || monthKey}</span>
-                <span className="ml-auto text-xs font-sans font-semibold text-[#746b70] dark:text-[#bbafb8]">
-                  {items.length} saints
-                </span>
-              </h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((saint) => (
-                  <Link
-                    key={saint.id}
-                    href={`/saints/${encodeURIComponent(saint.id)}`}
-                    className="group flex flex-col justify-between rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-4 transition hover:border-[#866c42] dark:hover:border-[#d3b984] hover:shadow-sm"
-                  >
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#7c5c2e] dark:text-[#d3b984]">
-                        Feast: {saint.feastDay}
-                      </div>
-                      <h3 className="mt-1 font-serif text-lg font-normal text-[#342d35] dark:text-[#eee6da] group-hover:text-[#422d40] dark:group-hover:text-[#e4cda0]">
-                        {saint.saintName}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#746b70] dark:text-[#bbafb8]">{saint.eraSpan}</p>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between text-xs font-semibold text-[#422d40] dark:text-[#d3b984]">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5" />
-                        {saint.stopCount} stops
-                      </span>
-                      <span>Read &amp; Listen →</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <SaintsDirectoryClient saints={directorySaints} monthNames={MONTH_NAMES} />
       </div>
     </main>
   );
