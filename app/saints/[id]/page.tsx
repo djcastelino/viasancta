@@ -71,22 +71,22 @@ export default async function SaintDetailPage({
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f4ec] px-4 py-8 text-[#342d35] sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#f7f4ec] dark:bg-[#231f25] px-4 py-8 text-[#342d35] dark:text-[#eee6da] sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-4xl">
-        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium text-[#746b70]">
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium text-[#746b70] dark:text-[#bbafb8]">
           <Link href="/" className="hover:underline">Home</Link>
           <span>/</span>
           <Link href="/saints" className="hover:underline">365 Saints Archive</Link>
           <span>/</span>
-          <span className="text-[#342d35]">{saint.saintName}</span>
+          <span className="text-[#342d35] dark:text-[#eee6da]">{saint.saintName}</span>
         </nav>
 
-        <article className="rounded-2xl border border-[#dcd5c9] bg-[#fffdf8] p-6 shadow-sm sm:p-8">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e]">
+        <article className="rounded-2xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-6 shadow-sm sm:p-8">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e] dark:text-[#d3b984]">
             <span className="inline-flex items-center gap-1">
               <Calendar className="h-3.5 w-3.5" />
               Feast Day: {saint.feastDay}
@@ -95,16 +95,16 @@ export default async function SaintDetailPage({
             <span>{saint.eraSpan}</span>
           </div>
 
-          <h1 className="mt-2 font-serif text-3xl font-normal text-[#342d35] sm:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl font-normal text-[#342d35] dark:text-[#eee6da] sm:text-4xl">
             {saint.saintName}
           </h1>
 
           {saint.trailSubtitle && (
-            <p className="mt-2 text-base text-[#5e565d]">{saint.trailSubtitle}</p>
+            <p className="mt-2 text-base text-[#5e565d] dark:text-[#d5cbd3]">{saint.trailSubtitle}</p>
           )}
 
           {saint.previewImage && (
-            <figure className="mt-5 overflow-hidden rounded-xl border border-[#dcd5c9] bg-[#efe9dc]">
+            <figure className="mt-5 overflow-hidden rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#efe9dc] dark:bg-[#352e3a]">
               <img
                 src={saint.previewImage}
                 alt={`${saint.saintName} pilgrimage illustration`}
@@ -114,7 +114,7 @@ export default async function SaintDetailPage({
           )}
 
           {saint.completionSummary && (
-            <p className="mt-5 text-base leading-relaxed text-[#342d35]">
+            <p className="mt-5 text-base leading-relaxed text-[#342d35] dark:text-[#d5cbd3]">
               {saint.completionSummary}
             </p>
           )}
@@ -122,14 +122,14 @@ export default async function SaintDetailPage({
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/sacred-trails"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#422d40] px-5 py-3 text-sm font-semibold text-[#f7f4ec] hover:bg-[#573c54]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#422d40] dark:bg-[#573c54] px-5 py-3 text-sm font-semibold text-[#f7f4ec] hover:bg-[#573c54] dark:hover:bg-[#6a4a66]"
             >
               <Globe className="h-4 w-4" />
               <span>Walk Today’s 3D Sacred Trail</span>
             </Link>
             <Link
               href={`/ask-the-doctors?q=${encodeURIComponent(`What can we learn from ${saint.saintName}?`)}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#dcd5c9] bg-white px-4 py-3 text-sm font-semibold text-[#342d35] hover:bg-[#f7f4ec]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-white dark:bg-[#352e3a] px-4 py-3 text-sm font-semibold text-[#342d35] dark:text-[#eee6da] hover:bg-[#f7f4ec] dark:hover:bg-[#3e3644]"
             >
               <Compass className="h-4 w-4" />
               <span>Ask the Doctors About This Tradition</span>
@@ -149,37 +149,37 @@ export default async function SaintDetailPage({
 
         {saint.stops.length > 0 && (
           <section className="mt-8 space-y-5">
-            <h2 className="font-serif text-2xl font-normal text-[#342d35]">
+            <h2 className="font-serif text-2xl font-normal text-[#342d35] dark:text-[#eee6da]">
               Historical Pilgrimage Stops ({saint.stops.length})
             </h2>
             {saint.stops.map((stop) => (
               <div
                 key={stop.stopNumber}
-                className="rounded-2xl border border-[#dcd5c9] bg-[#fffdf8] p-5 shadow-sm sm:p-6"
+                className="rounded-2xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-5 shadow-sm sm:p-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e] dark:text-[#d3b984]">
                   <span>Stop {stop.stopNumber} · {stop.eraLabel || saint.eraSpan}</span>
                   {(stop.modernPlaceName || stop.modernCountry) && (
-                    <span className="inline-flex items-center gap-1 text-[#422d40]">
+                    <span className="inline-flex items-center gap-1 text-[#422d40] dark:text-[#e4cda0]">
                       <MapPin className="h-3.5 w-3.5" />
                       {[stop.modernPlaceName, stop.modernCountry].filter(Boolean).join(', ')}
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-1 font-serif text-xl font-normal text-[#342d35]">
+                <h3 className="mt-1 font-serif text-xl font-normal text-[#342d35] dark:text-[#eee6da]">
                   {stop.title}
                 </h3>
 
                 {stop.image && (
-                  <figure className="mt-4 overflow-hidden rounded-xl border border-[#e6decb] bg-[#efe9dc]">
+                  <figure className="mt-4 overflow-hidden rounded-xl border border-[#e6decb] dark:border-[#49404a] bg-[#efe9dc] dark:bg-[#352e3a]">
                     <img
                       src={stop.image}
                       alt={stop.imageCaption || stop.title}
                       className="max-h-80 w-full object-cover"
                     />
                     {stop.imageCaption && (
-                      <figcaption className="border-t border-[#e6decb] px-3 py-2 text-xs text-[#6a6066]">
+                      <figcaption className="border-t border-[#e6decb] dark:border-[#49404a] px-3 py-2 text-xs text-[#6a6066] dark:text-[#bbafb8]">
                         {stop.imageCaption}
                       </figcaption>
                     )}
@@ -187,14 +187,14 @@ export default async function SaintDetailPage({
                 )}
 
                 {stop.whatYouCanSeeToday && (
-                  <p className="mt-4 text-sm leading-relaxed text-[#342d35]">
-                    <strong>What You Can See Today:</strong> {stop.whatYouCanSeeToday}
+                  <p className="mt-4 text-sm leading-relaxed text-[#342d35] dark:text-[#d5cbd3]">
+                    <strong className="dark:text-[#eee6da]">What You Can See Today:</strong> {stop.whatYouCanSeeToday}
                   </p>
                 )}
 
                 {stop.didYouKnowHighlight && (
-                  <div className="mt-3 rounded-xl border border-[#e3d4b4] bg-[#fbf6ea] p-4 text-sm leading-relaxed text-[#342d35]">
-                    <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#866331]">
+                  <div className="mt-3 rounded-xl border border-[#e3d4b4] dark:border-[#594934] bg-[#fbf6ea] dark:bg-[#332a24] p-4 text-sm leading-relaxed text-[#342d35] dark:text-[#d5cbd3]">
+                    <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#866331] dark:text-[#d3b984]">
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>Did You Know?</span>
                     </div>
@@ -203,8 +203,8 @@ export default async function SaintDetailPage({
                 )}
 
                 {stop.saintQuote && (
-                  <blockquote className="mt-3 flex items-start gap-2 border-l-2 border-[#a58b60] pl-3 font-serif text-base italic text-[#422d40]">
-                    <Quote className="mt-1 h-4 w-4 shrink-0 text-[#866c42]" />
+                  <blockquote className="mt-3 flex items-start gap-2 border-l-2 border-[#a58b60] dark:border-[#d3b984] pl-3 font-serif text-base italic text-[#422d40] dark:text-[#e4cda0]">
+                    <Quote className="mt-1 h-4 w-4 shrink-0 text-[#866c42] dark:text-[#d3b984]" />
                     <span>“{stop.saintQuote}”</span>
                   </blockquote>
                 )}
@@ -215,7 +215,7 @@ export default async function SaintDetailPage({
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="mb-4 font-serif text-2xl font-normal text-[#342d35]">
+            <h2 className="mb-4 font-serif text-2xl font-normal text-[#342d35] dark:text-[#eee6da]">
               More Catholic Saints &amp; Sacred Trails
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -223,11 +223,11 @@ export default async function SaintDetailPage({
                 <Link
                   key={r.id}
                   href={`/saints/${encodeURIComponent(r.id)}`}
-                  className="rounded-xl border border-[#dcd5c9] bg-[#fffdf8] p-4 hover:border-[#866c42]"
+                  className="rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-4 hover:border-[#866c42] dark:hover:border-[#d3b984]"
                 >
-                  <div className="text-xs font-semibold text-[#7c5c2e]">{r.feastDay}</div>
-                  <div className="mt-1 font-serif text-lg text-[#342d35]">{r.saintName}</div>
-                  <div className="mt-1 text-xs text-[#746b70]">{r.eraSpan}</div>
+                  <div className="text-xs font-semibold text-[#7c5c2e] dark:text-[#d3b984]">{r.feastDay}</div>
+                  <div className="mt-1 font-serif text-lg text-[#342d35] dark:text-[#eee6da]">{r.saintName}</div>
+                  <div className="mt-1 text-xs text-[#746b70] dark:text-[#bbafb8]">{r.eraSpan}</div>
                 </Link>
               ))}
             </div>
@@ -237,7 +237,7 @@ export default async function SaintDetailPage({
         <div className="mt-8">
           <Link
             href="/saints"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#422d40] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#422d40] dark:text-[#d3b984] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to all 365 Catholic Saints</span>

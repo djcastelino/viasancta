@@ -182,19 +182,19 @@ export default function PodcastDiscussionPlayer({
   return (
     <section
       aria-label="Claire and Andrew podcast discussion"
-      className="my-6 rounded-2xl border border-[#d9ceb8] bg-[#fffdf8] p-5 shadow-sm sm:p-6"
+      className="my-6 rounded-2xl border border-[#d9ceb8] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-5 shadow-sm sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7c5c2e] dark:text-[#d3b984]">
             <Headphones className="h-4 w-4" />
             <span>{badgeLabel}</span>
           </div>
-          <h2 className="mt-1 font-serif text-xl font-normal text-[#342d35] sm:text-2xl">
+          <h2 className="mt-1 font-serif text-xl font-normal text-[#342d35] dark:text-[#eee6da] sm:text-2xl">
             Listen: {title}
           </h2>
           {summary && (
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#5e565d]">
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#5e565d] dark:text-[#d5cbd3]">
               {summary}
             </p>
           )}
@@ -205,7 +205,7 @@ export default function PodcastDiscussionPlayer({
             type="button"
             onClick={handlePlayToggle}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#422d40] px-5 py-3 text-sm font-semibold text-[#f7f4ec] transition hover:bg-[#573c54] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#422d40] dark:bg-[#573c54] px-5 py-3 text-sm font-semibold text-[#f7f4ec] transition hover:bg-[#573c54] dark:hover:bg-[#6a4a66] disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -232,7 +232,7 @@ export default function PodcastDiscussionPlayer({
               type="button"
               onClick={stopPlayback}
               aria-label="Stop audio"
-              className="inline-flex items-center justify-center rounded-xl border border-[#dcd5c9] bg-white p-3 text-[#342d35] hover:bg-[#f7f4ec]"
+              className="inline-flex items-center justify-center rounded-xl border border-[#dcd5c9] dark:border-[#49404a] bg-white dark:bg-[#352e3a] p-3 text-[#342d35] dark:text-[#eee6da] hover:bg-[#f7f4ec] dark:hover:bg-[#3e3644]"
             >
               <Square className="h-4 w-4" />
             </button>
@@ -241,14 +241,14 @@ export default function PodcastDiscussionPlayer({
       </div>
 
       {error && (
-        <p role="status" className="mt-3 text-sm text-[#8a3b2c]">
+        <p role="status" className="mt-3 text-sm text-[#8a3b2c] dark:text-[#f0a392]">
           {error}
         </p>
       )}
 
       {dialogue.length > 0 && (
-        <div className="mt-5 space-y-2.5 border-t border-[#e9e2d4] pt-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#746b70]">
+        <div className="mt-5 space-y-2.5 border-t border-[#e9e2d4] dark:border-[#49404a] pt-4">
+          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#746b70] dark:text-[#bbafb8]">
             <Mic2 className="h-3.5 w-3.5" />
             <span>Podcast Transcript</span>
           </div>
@@ -259,13 +259,13 @@ export default function PodcastDiscussionPlayer({
                 key={idx}
                 className={`rounded-xl border px-4 py-3 text-sm leading-relaxed ${
                   isClaire
-                    ? 'border-[#e6dac6] bg-[#f9f4ea] text-[#342d35]'
-                    : 'border-[#ddd7d9] bg-[#f6f3f6] text-[#2f2830]'
+                    ? 'border-[#e6dac6] dark:border-[#594934] bg-[#f9f4ea] dark:bg-[#332a24] text-[#342d35] dark:text-[#eee6da]'
+                    : 'border-[#ddd7d9] dark:border-[#55445b] bg-[#f6f3f6] dark:bg-[#322836] text-[#2f2830] dark:text-[#eee6da]'
                 }`}
               >
                 <span
                   className={`mr-2 inline-block text-xs font-bold uppercase tracking-wider ${
-                    isClaire ? 'text-[#866331]' : 'text-[#422d40]'
+                    isClaire ? 'text-[#866331] dark:text-[#d3b984]' : 'text-[#422d40] dark:text-[#e4cda0]'
                   }`}
                 >
                   {turn.speaker}:

@@ -268,11 +268,11 @@ export default function SacredArchitectureClient({ churches, countries, styles }
       {/* Today's Featured Church - ONLY THIS ONE */}
       <section className="max-w-7xl mx-auto px-5 pb-8">
         <div className="text-center mb-8">
-          <p className="pilgrim-eyebrow text-[#866c42] mb-4">TODAY’S FEATURED CHURCH</p>
-          <h2 className="text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#342d35] mb-4 font-serif">
-            Discover one sacred space, <em className="text-[#9d7d43]">daily.</em>
+          <p className="pilgrim-eyebrow text-[#866c42] dark:text-[#d3b984] mb-4">TODAY’S FEATURED CHURCH</p>
+          <h2 className="text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#342d35] dark:text-[#eee6da] mb-4 font-serif">
+            Discover one sacred space, <em className="text-[#9d7d43] dark:text-[#e4cda0]">daily.</em>
           </h2>
-          <p className="text-[#746b70] max-w-2xl mx-auto">
+          <p className="text-[#746b70] dark:text-[#bbafb8] max-w-2xl mx-auto">
             Experience a new magnificent church each day. Explore its history, architecture, and fascinating facts with audio tours.
           </p>
         </div>
@@ -285,13 +285,13 @@ export default function SacredArchitectureClient({ churches, countries, styles }
           />
 
           {/* Quick Two-Voice Podcast Discussion Bar right on Today's Church */}
-          <div className="mt-5 border border-[#dcd5c9] bg-[#fbf9f2] p-5">
+          <div className="mt-5 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#2c2630] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="pilgrim-eyebrow text-[#866c42]">
+                <div className="pilgrim-eyebrow text-[#866c42] dark:text-[#d3b984]">
                   Claire &amp; Andrew Podcast · Today’s Sacred Space
                 </div>
-                <p className="text-sm text-[#5a4e57] mt-1">
+                <p className="text-sm text-[#5a4e57] dark:text-[#d5cbd3] mt-1">
                   Hear a lively 60-second two-host conversation on {todaysFeaturedChurch.name} &amp; its “Did You Know?” gems.
                 </p>
               </div>
@@ -302,7 +302,7 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                 className={`inline-flex items-center gap-2 px-5 min-h-[44px] font-semibold text-sm transition-all cursor-pointer ${
                   currentSection === 'funFacts' && isPlaying
                     ? 'bg-[#866c42] hover:bg-[#6f5733] text-white'
-                    : 'bg-[#422d40] hover:bg-[#302430] text-white'
+                    : 'bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white'
                 } disabled:opacity-50`}
               >
                 {isGenerating && currentSection === 'funFacts' ? (
@@ -315,19 +315,19 @@ export default function SacredArchitectureClient({ churches, countries, styles }
               </button>
             </div>
             {error && !selectedChurch && (
-              <p className="mt-2 text-xs text-red-600">{error}</p>
+              <p className="mt-2 text-xs text-red-600 dark:text-[#f3b5a7]">{error}</p>
             )}
             {podcastDialogue.length > 0 && !selectedChurch && (
-              <div className="mt-4 space-y-2 border-t border-[#E6DDD0] pt-3">
+              <div className="mt-4 space-y-2 border-t border-[#E6DDD0] dark:border-[#49404a] pt-3">
                 {podcastSummary && (
-                  <p className="text-xs text-[#655C50] italic">{podcastSummary}</p>
+                  <p className="text-xs text-[#655C50] dark:text-[#bbafb8] italic">{podcastSummary}</p>
                 )}
                 {podcastDialogue.map((t, idx) => (
-                  <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#f6efe1] border border-[#e6d8bd]' : 'bg-[#f3ecf2] border border-[#e2d3df]'}`}>
-                    <span className={`font-bold uppercase tracking-wider mr-1.5 ${t.speaker === 'Claire' ? 'text-[#866c42]' : 'text-[#422d40]'}`}>
+                  <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#f6efe1] dark:bg-[#332a24] border border-[#e6d8bd] dark:border-[#594934]' : 'bg-[#f3ecf2] dark:bg-[#322836] border border-[#e2d3df] dark:border-[#55445b]'}`}>
+                    <span className={`font-bold uppercase tracking-wider mr-1.5 ${t.speaker === 'Claire' ? 'text-[#866c42] dark:text-[#d3b984]' : 'text-[#422d40] dark:text-[#e4cda0]'}`}>
                       {t.speaker}:
                     </span>
-                    <span className="text-[#2A241E]">{t.text}</span>
+                    <span className="text-[#2A241E] dark:text-[#eee6da]">{t.text}</span>
                   </div>
                 ))}
               </div>
@@ -336,12 +336,12 @@ export default function SacredArchitectureClient({ churches, countries, styles }
         </div>
 
         {/* Come Back Tomorrow Message */}
-        <div className="text-center mt-10 pt-8 border-t border-[#dcd5c9] max-w-2xl mx-auto">
-          <Sparkles size={20} strokeWidth={1} className="mx-auto mb-3 text-[#866c42]" />
-          <p className="font-serif text-xl text-[#342d35] mb-2">
-            Come back tomorrow <em className="text-[#9d7d43]">for another sacred space.</em>
+        <div className="text-center mt-10 pt-8 border-t border-[#dcd5c9] dark:border-[#49404a] max-w-2xl mx-auto">
+          <Sparkles size={20} strokeWidth={1} className="mx-auto mb-3 text-[#866c42] dark:text-[#d3b984]" />
+          <p className="font-serif text-xl text-[#342d35] dark:text-[#eee6da] mb-2">
+            Come back tomorrow <em className="text-[#9d7d43] dark:text-[#e4cda0]">for another sacred space.</em>
           </p>
-          <p className="text-sm text-[#746b70]">
+          <p className="text-sm text-[#746b70] dark:text-[#bbafb8]">
             Each day features a different church from our collection of 30 magnificent Catholic sacred buildings
           </p>
         </div>
@@ -350,7 +350,7 @@ export default function SacredArchitectureClient({ churches, countries, styles }
       {/* Modal */}
       {selectedChurch && (
         <div role="dialog" aria-modal="true" aria-label={selectedChurch.name} className="journey-dialog fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-[#fbf9f2] text-[#342d35] shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-[#fbf9f2] dark:bg-[#2c2630] text-[#342d35] dark:text-[#eee6da] shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-[#dcd5c9] dark:border-[#49404a]">
             {/* Header with Image */}
             <div className="relative h-80 overflow-hidden">
               <img
@@ -378,12 +378,12 @@ export default function SacredArchitectureClient({ churches, countries, styles }
             {/* Content */}
             <div className="p-8 space-y-6">
               {/* Audio Tour Buttons */}
-              <div className="bg-[#f7f4ec] p-6 border border-[#dcd5c9]">
-                <h3 className="text-xl font-serif font-normal text-[#342d35] mb-4 flex items-center gap-2">
-                  <Headphones size={20} strokeWidth={1.3} className="text-[#866c42]" />
+              <div className="bg-[#f7f4ec] dark:bg-[#231f25] p-6 border border-[#dcd5c9] dark:border-[#49404a]">
+                <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-4 flex items-center gap-2">
+                  <Headphones size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
                   <span>Audio Tours</span>
                 </h3>
-                <p className="text-[#746b70] text-sm mb-4">
+                <p className="text-[#746b70] dark:text-[#bbafb8] text-sm mb-4">
                   Listen to detailed narrations with soothing Gregorian chant background
                 </p>
                 <div className="grid md:grid-cols-2 gap-3">
@@ -393,7 +393,7 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                     className={`inline-flex items-center justify-center gap-2 px-4 py-3 font-semibold transition-all ${
                       currentSection === 'history' && isPlaying
                         ? 'bg-[#866c42] hover:bg-[#6f5733] text-white'
-                        : 'bg-[#422d40] hover:bg-[#302430] text-white'
+                        : 'bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white'
                     } disabled:opacity-50`}
                   >
                     {currentSection === 'history' && isPlaying ? <><Square size={14} /> Stop</> : <><ScrollText size={16} strokeWidth={1.5} /> History</>}
@@ -404,29 +404,29 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                     className={`inline-flex items-center justify-center gap-2 px-4 py-3 font-semibold transition-all ${
                       currentSection === 'architecture' && isPlaying
                         ? 'bg-[#866c42] hover:bg-[#6f5733] text-white'
-                        : 'bg-[#422d40] hover:bg-[#302430] text-white'
+                        : 'bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white'
                     } disabled:opacity-50`}
                   >
                     {currentSection === 'architecture' && isPlaying ? <><Square size={14} /> Stop</> : <><Landmark size={16} strokeWidth={1.5} /> Architecture</>}
                   </button>
                 </div>
                 {isGenerating && (
-                  <p className="text-center text-sm text-[#746b70] mt-3">
+                  <p className="text-center text-sm text-[#746b70] dark:text-[#bbafb8] mt-3">
                     {loadingMessage}
                   </p>
                 )}
                 {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mt-3 text-sm">
+                  <div className="bg-red-50 dark:bg-[#3b2320] border border-red-200 dark:border-[#7a3f37] text-red-700 dark:text-[#f3b5a7] px-4 py-3 rounded-lg mt-3 text-sm">
                     {error}
                   </div>
                 )}
               </div>
 
               {/* Fun Facts - Audio First */}
-              <div className="bg-[#f7f4ec] p-6 border border-[#dcd5c9]">
+              <div className="bg-[#f7f4ec] dark:bg-[#231f25] p-6 border border-[#dcd5c9] dark:border-[#49404a]">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-serif font-normal text-[#342d35] flex items-center gap-2">
-                    <Lightbulb size={20} strokeWidth={1.3} className="text-[#866c42]" />
+                  <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] flex items-center gap-2">
+                    <Lightbulb size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
                     <span>Fun Facts</span>
                   </h3>
                   <button
@@ -435,50 +435,50 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                     className={`inline-flex items-center gap-2 px-4 py-2 font-semibold text-sm transition-all ${
                       currentSection === 'funFacts' && isPlaying
                         ? 'bg-[#866c42] hover:bg-[#6f5733] text-white'
-                        : 'bg-[#422d40] hover:bg-[#302430] text-white'
+                        : 'bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white'
                     } disabled:opacity-50`}
                   >
                     {currentSection === 'funFacts' && isPlaying ? <><Square size={14} /> Stop podcast</> : <><Mic size={16} strokeWidth={1.5} /> Podcast discussion</>}
                   </button>
                 </div>
-                <p className="text-[#746b70] text-sm mb-4">
+                <p className="text-[#746b70] dark:text-[#bbafb8] text-sm mb-4">
                   Hear Claire & Andrew discuss the “Did You Know?” highlights aloud, or click each card below to read.
                 </p>
                 {podcastDialogue.length > 0 && (
-                  <div className="mb-4 space-y-2 border border-[#dcd5c9] bg-[#fbf9f2] p-3.5">
-                    <div className="pilgrim-eyebrow text-[#866c42]">
+                  <div className="mb-4 space-y-2 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#2c2630] p-3.5">
+                    <div className="pilgrim-eyebrow text-[#866c42] dark:text-[#d3b984]">
                       Claire &amp; Andrew Discussion Transcript
                     </div>
                     {podcastDialogue.map((t, idx) => (
-                      <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#f6efe1]' : 'bg-[#f3ecf2]'}`}>
-                        <span className={`font-bold mr-1.5 ${t.speaker === 'Claire' ? 'text-[#866c42]' : 'text-[#422d40]'}`}>
+                      <div key={idx} className={`rounded-lg px-3 py-2 text-xs leading-relaxed ${t.speaker === 'Claire' ? 'bg-[#f6efe1] dark:bg-[#332a24]' : 'bg-[#f3ecf2] dark:bg-[#322836]'}`}>
+                        <span className={`font-bold mr-1.5 ${t.speaker === 'Claire' ? 'text-[#866c42] dark:text-[#d3b984]' : 'text-[#422d40] dark:text-[#e4cda0]'}`}>
                           {t.speaker}:
                         </span>
-                        <span className="text-gray-800">{t.text}</span>
+                        <span className="text-gray-800 dark:text-[#eee6da]">{t.text}</span>
                       </div>
                     ))}
                   </div>
                 )}
                 <div className="space-y-3">
                   {selectedChurch.quickFacts.map((fact: string, i: number) => (
-                    <div key={i} className="bg-[#fbf9f2] border border-[#dcd5c9] overflow-hidden">
+                    <div key={i} className="bg-[#fbf9f2] dark:bg-[#2c2630] border border-[#dcd5c9] dark:border-[#49404a] overflow-hidden">
                       <button
                         onClick={() => setExpandedFunFact(expandedFunFact === i ? null : i)}
-                        className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#D4AF37]/5 transition-colors"
+                        className="w-full px-4 py-3 flex items-center justify-between hover:bg-[#f1e9d6] dark:hover:bg-[#352e3a] transition-colors"
                       >
-                        <span className="font-semibold text-[#342d35] flex items-center gap-2">
-                          <span className="bg-[#422d40] text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">
+                        <span className="font-semibold text-[#342d35] dark:text-[#eee6da] flex items-center gap-2">
+                          <span className="bg-[#422d40] dark:bg-[#573c54] text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">
                             {i + 1}
                           </span>
                           <span>Fun Fact #{i + 1}</span>
                         </span>
-                        <span className="text-[#9d7d43]">
+                        <span className="text-[#9d7d43] dark:text-[#d3b984]">
                           {expandedFunFact === i ? '▼' : '▶'}
                         </span>
                       </button>
                       {expandedFunFact === i && (
-                        <div className="px-4 py-3 bg-[#D4AF37]/5 border-t border-[#D4AF37]/20">
-                          <p className="text-[#4a4049]">{fact}</p>
+                        <div className="px-4 py-3 bg-[#f1e9d6]/40 dark:bg-[#262129] border-t border-[#dcd5c9] dark:border-[#49404a]">
+                          <p className="text-[#4a4049] dark:text-[#d5cbd3]">{fact}</p>
                         </div>
                       )}
                     </div>
@@ -488,44 +488,44 @@ export default function SacredArchitectureClient({ churches, countries, styles }
 
               {/* Architecture Style & Architects */}
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="bg-[#fbf9f2] border border-[#dcd5c9] p-4">
-                  <h4 className="font-serif font-normal text-[#342d35] mb-2">Architecture Style</h4>
-                  <p className="text-[#4a4049]">{selectedChurch.architectureStyle}</p>
+                <div className="bg-[#fbf9f2] dark:bg-[#262129] border border-[#dcd5c9] dark:border-[#49404a] p-4">
+                  <h4 className="font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-2">Architecture Style</h4>
+                  <p className="text-[#4a4049] dark:text-[#d5cbd3]">{selectedChurch.architectureStyle}</p>
                 </div>
-                <div className="bg-[#fbf9f2] border border-[#dcd5c9] p-4">
-                  <h4 className="font-serif font-normal text-[#342d35] mb-2">Architects</h4>
-                  <p className="text-[#4a4049]">{selectedChurch.architects.join(', ')}</p>
+                <div className="bg-[#fbf9f2] dark:bg-[#262129] border border-[#dcd5c9] dark:border-[#49404a] p-4">
+                  <h4 className="font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-2">Architects</h4>
+                  <p className="text-[#4a4049] dark:text-[#d5cbd3]">{selectedChurch.architects.join(', ')}</p>
                 </div>
               </div>
 
               {/* History */}
               <div>
-                <h3 className="text-2xl font-serif font-normal text-[#342d35] mb-3 flex items-center gap-2">
-                  <ScrollText size={22} strokeWidth={1.2} className="text-[#866c42]" />
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <ScrollText size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
                   <span>History</span>
                 </h3>
-                <p className="text-[#4a4049] leading-relaxed">{selectedChurch.history}</p>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedChurch.history}</p>
               </div>
 
               {/* Architecture */}
               <div>
-                <h3 className="text-2xl font-serif font-normal text-[#342d35] mb-3 flex items-center gap-2">
-                  <Landmark size={22} strokeWidth={1.2} className="text-[#866c42]" />
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <Landmark size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
                   <span>Architecture</span>
                 </h3>
-                <p className="text-[#4a4049] leading-relaxed">{selectedChurch.architecture}</p>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedChurch.architecture}</p>
               </div>
 
               {/* Notable Art */}
               <div>
-                <h3 className="text-2xl font-serif font-normal text-[#342d35] mb-3 flex items-center gap-2">
-                  <Palette size={22} strokeWidth={1.2} className="text-[#866c42]" />
+                <h3 className="text-2xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <Palette size={22} strokeWidth={1.2} className="text-[#866c42] dark:text-[#d3b984]" />
                   <span>Notable Art & Features</span>
                 </h3>
                 <ul className="space-y-2">
                   {selectedChurch.notableArt.map((art: string, i: number) => (
-                    <li key={i} className="flex items-start gap-2 text-[#4a4049]">
-                      <span className="text-[#9d7d43] font-bold mt-1">•</span>
+                    <li key={i} className="flex items-start gap-2 text-[#4a4049] dark:text-[#d5cbd3]">
+                      <span className="text-[#9d7d43] dark:text-[#d3b984] font-bold mt-1">•</span>
                       <span>{art}</span>
                     </li>
                   ))}
@@ -533,12 +533,12 @@ export default function SacredArchitectureClient({ churches, countries, styles }
               </div>
 
               {/* Visit Info */}
-              <div className="bg-[#f7f4ec] border border-[#dcd5c9] p-6">
-                <h3 className="text-xl font-serif font-normal text-[#342d35] mb-3 flex items-center gap-2">
-                  <Info size={20} strokeWidth={1.3} className="text-[#866c42]" />
+              <div className="bg-[#f7f4ec] dark:bg-[#231f25] border border-[#dcd5c9] dark:border-[#49404a] p-6">
+                <h3 className="text-xl font-serif font-normal text-[#342d35] dark:text-[#eee6da] mb-3 flex items-center gap-2">
+                  <Info size={20} strokeWidth={1.3} className="text-[#866c42] dark:text-[#d3b984]" />
                   <span>Visitor Information</span>
                 </h3>
-                <p className="text-[#4a4049] leading-relaxed">{selectedChurch.visitInfo}</p>
+                <p className="text-[#4a4049] dark:text-[#d5cbd3] leading-relaxed">{selectedChurch.visitInfo}</p>
               </div>
 
               {/* Google Maps Link */}
@@ -547,14 +547,14 @@ export default function SacredArchitectureClient({ churches, countries, styles }
                   href={selectedChurch.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#422d40] hover:bg-[#302430] text-white px-8 min-h-[44px] font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#422d40] dark:bg-[#573c54] hover:bg-[#302430] dark:hover:bg-[#6a4a66] text-white px-8 min-h-[44px] font-semibold transition-colors"
                 >
                   <MapPin size={16} strokeWidth={1.5} /> View on Google Maps
                 </a>
               </div>
 
               {/* Image Credit */}
-              <p className="text-xs text-gray-400 text-center">
+              <p className="text-xs text-gray-400 dark:text-[#bbafb8] text-center">
                 Image: {selectedChurch.images[0].credit}
               </p>
             </div>

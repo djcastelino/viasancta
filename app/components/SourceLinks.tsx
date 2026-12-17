@@ -14,13 +14,13 @@ export default function SourceLinks({ sources, className = '' }: SourceLinksProp
     <div className={`space-y-2 ${className}`}>
       {linkedSources.map((source, index) => (
         <div key={index} className="flex items-start">
-          <span className="text-purple-600 mr-2">•</span>
+          <span className="text-purple-600 dark:text-[#d3b984] mr-2">•</span>
           {source.url ? (
             <a
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-700 hover:text-purple-600 underline decoration-purple-300 hover:decoration-purple-600 transition-colors"
+              className="text-sm text-gray-700 dark:text-[#d5cbd3] hover:text-purple-600 dark:hover:text-[#e4cda0] underline decoration-purple-300 dark:decoration-[#786340] hover:decoration-purple-600 dark:hover:decoration-[#d3b984] transition-colors"
             >
               {source.text}
               <svg
@@ -38,7 +38,7 @@ export default function SourceLinks({ sources, className = '' }: SourceLinksProp
               </svg>
             </a>
           ) : (
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-gray-700 dark:text-[#d5cbd3]">
               {source.text}
             </span>
           )}
