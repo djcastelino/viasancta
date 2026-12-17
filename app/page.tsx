@@ -450,6 +450,27 @@ export default function Home() {
             <Cross size={32} strokeWidth={1} />
             <h2>Divine Pilgrim</h2>
             <p>Sacred journeys. Everyday grace.</p>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.divinepilgrim.www.twa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pilgrim-play-badge"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.995.61-1.34zm11.244 11.247l2.976 2.976-10.74 6.135 7.764-9.111zm3.904-2.23l2.632 1.503c.813.465.813 1.227 0 1.692l-2.632 1.503-3.28-3.349 3.28-3.349zm-4.965-.225L6.03 1.495l10.74 6.135-2.977 2.976z" />
+              </svg>
+              <span>
+                <small>GET IT ON</small>
+                <strong>Google Play</strong>
+              </span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </div>
           <p>
             A quiet invitation to discover,

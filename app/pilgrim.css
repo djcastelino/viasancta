@@ -464,6 +464,7 @@
   position: absolute;
   bottom: 23px;
   left: 20px;
+  right: 68px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -706,13 +707,56 @@
 .pilgrim-footer-main > div:last-child {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 6px;
   font-size: 12px;
 }
+.pilgrim-footer-main > div:last-child a {
+  min-height: 36px;
+}
 .pilgrim-footer-main a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 25px;
+  gap: 6px;
+  width: fit-content;
+  transition: color 0.2s;
+}
+.pilgrim-footer-main a:hover,
+.pilgrim-footer-bottom a:hover {
+  color: #d8bf86;
+}
+.pilgrim-play-badge {
+  margin-top: 22px;
+  min-height: 44px;
+  padding: 8px 16px;
+  gap: 12px !important;
+  border: 1px solid #d8bf8655;
+  background: #3a2b3a;
+  color: #f5eede;
+}
+.pilgrim-play-badge:hover {
+  background: #483548;
+  border-color: #d8bf86;
+  color: #fff9ef !important;
+}
+.pilgrim-play-badge > svg:first-child {
+  color: #d8bf86;
+  flex-shrink: 0;
+}
+.pilgrim-play-badge small {
+  display: block;
+  font:
+    7px/1.2 "Courier New",
+    monospace;
+  letter-spacing: 1.4px;
+  color: #cbb9c3;
+}
+.pilgrim-play-badge strong {
+  display: block;
+  font:
+    15px/1.2 Georgia,
+    serif;
+  font-weight: 400;
+  margin-top: 2px;
 }
 .pilgrim-footer-bottom {
   border-top: 1px solid #ffffff25;
@@ -726,6 +770,13 @@
     monospace;
   letter-spacing: 1.3px;
   color: #b8a5af;
+}
+.pilgrim-footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  transition: color 0.2s;
 }
 .dark .pilgrim-home {
   --p-paper: #231f25;
@@ -873,13 +924,25 @@
   .pilgrim-image-label {
     font-size: 6px;
     left: 12px;
-    letter-spacing: 0.7px;
+    right: 50px;
+    bottom: 20px;
+    gap: 5px;
+    letter-spacing: 0.6px;
+  }
+  .pilgrim-image-label svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
   .pilgrim-round-arrow {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     right: 12px;
-    bottom: 17px;
+    bottom: 14px;
+  }
+  .pilgrim-round-arrow svg {
+    width: 16px;
+    height: 16px;
   }
   .pilgrim-prayer-grid {
     gap: 20px;
@@ -904,7 +967,13 @@
   }
   .pilgrim-footer-main > div:last-child {
     flex-direction: row;
+    flex-wrap: wrap;
     grid-column: span 2;
+    gap: 4px 22px;
+  }
+  .pilgrim-footer-main > div:last-child a {
+    min-height: 44px;
+    padding: 6px 0;
   }
   .pilgrim-footer-bottom > span:nth-child(2) {
     display: none;
@@ -1114,10 +1183,20 @@
     right: 18px;
     bottom: 18px;
   }
+  .pilgrim-round-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
   .pilgrim-image-label {
     left: 20px;
+    right: 64px;
     bottom: 26px;
     font-size: 7px;
+    gap: 8px;
+  }
+  .pilgrim-image-label svg {
+    width: 18px;
+    height: 18px;
   }
   .pilgrim-word {
     padding: 55px 7%;
@@ -1192,12 +1271,12 @@
   .pilgrim-footer-main > div:last-child {
     grid-column: auto;
     flex-wrap: wrap;
-    font-size: 11px;
-    gap: 25px;
+    font-size: 13px;
+    gap: 4px 22px;
   }
   .pilgrim-footer-bottom {
-    font-size: 6px;
-    letter-spacing: 0.8px;
+    font-size: 8px;
+    letter-spacing: 0.9px;
     gap: 15px;
   }
   .pilgrim-home [id] {

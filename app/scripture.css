@@ -1364,9 +1364,9 @@
 }
 
 .scripture-reset-note {
-  margin: 0;
-  padding: 20px 7% 0;
+  margin: 0 0 20px;
+  padding: 0;
   color: var(--s-muted, #655b65);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
 }
