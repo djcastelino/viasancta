@@ -1,0 +1,56 @@
+# Robots & AI Search Crawler Policy for Divine Pilgrim (divinepilgrim.com)
+# Explicit permission for open-web search & AI answer engines to index and cite public content.
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+Host: https://www.divinepilgrim.com
+Sitemap: https://www.divinepilgrim.com/sitemap.xml
+# llms.txt: https://www.divinepilgrim.com/llms.txt

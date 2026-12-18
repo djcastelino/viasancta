@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import sacredArchitecture from "@/public/sacred-architecture.json";
+import { getAllChurches } from "@/app/lib/catalog";
 import sacredMountains from "@/public/sacred-mountains.json";
 import sacredRelics from "@/public/sacred-relics.json";
 
@@ -124,33 +124,25 @@ export async function GET() {
     },
   ];
 
-  // 30 Iconic Cathedrals & Basilicas (all live on /sacred-architecture)
-  if (Array.isArray(sacredArchitecture)) {
-    for (const a of sacredArchitecture as unknown as Array<{
-      id?: string | number;
-      name?: string;
-      location?: unknown;
-      architectureStyle?: string;
-      history?: string;
-      images?: Array<{ url?: string; caption?: string }>;
-    }>) {
-      if (!a?.name) continue;
-      const rawImg = Array.isArray(a.images) && a.images[0]?.url ? a.images[0].url : "";
-      if (!rawImg) continue;
-      const loc = formatLocation(a.location);
-      const slug = encodeURIComponent(String(a.id ?? a.name));
-      const desc =
-        typeof a.history === "string" && a.history.trim()
-          ? a.history.trim().slice(0, 280)
-          : `Explore ${a.name}${loc ? ` in ${loc}` : ""} on Divine Pilgrim's Sacred Architecture guide.`;
-      items.push({
-        title: `${a.name}${loc ? ` (${loc})` : ""} — Sacred Architecture`,
-        link: `${SITE}/sacred-architecture`,
-        guid: `${SITE}/sacred-architecture#${slug}`,
-        description: `${a.architectureStyle ? `${a.architectureStyle}. ` : ""}${desc}`,
-        image: resolveImg(rawImg),
-      });
-    }
+  // 30 Iconic Cathedrals & Basilicas (deep-linked to canonical /churches/[slug] pages)
+  const churches = getAllChurches();
+  for (const a of churches) {
+    if (!a?.name) continue;
+    const rawImg = Array.isArray(a.images) && a.images[0]?.url ? a.images[0].url : "";
+    if (!rawImg) continue;
+    const loc = formatLocation(a.location);
+    const desc =
+      typeof a.history === "string" && a.history.trim()
+        ? a.history.trim().slice(0, 280)
+        : `Explore ${a.name}${loc ? ` in ${loc}` : ""} on Divine Pilgrim's Sacred Churches guide.`;
+    const churchUrl = `${SITE}/churches/${encodeURIComponent(a.slug)}`;
+    items.push({
+      title: `${a.name}${loc ? ` (${loc})` : ""} — Sacred Architecture`,
+      link: churchUrl,
+      guid: churchUrl,
+      description: `${a.architectureStyle ? `${a.architectureStyle}. ` : ""}${desc}`,
+      image: resolveImg(rawImg),
+    });
   }
 
   // 15 Sacred Mountains of Scripture (all live on /sacred-mountains)

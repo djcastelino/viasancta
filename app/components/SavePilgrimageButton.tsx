@@ -1,6 +1,7 @@
 'use client';
 
 import { Bookmark } from 'lucide-react';
+import { trackUmami } from '@/app/lib/analytics';
 import {
   makeSavedKey,
   useSavedPilgrimage,
@@ -21,7 +22,14 @@ export default function SavePilgrimageButton({
   return (
     <button
       type="button"
-      onClick={() => toggle(item)}
+      onClick={() => {
+        const nextSaved = toggle(item);
+        trackUmami('pilgrimage_item_saved', {
+          kind: item.kind,
+          id: item.id,
+          saved: nextSaved,
+        });
+      }}
       aria-pressed={saved}
       className={`${
         saved

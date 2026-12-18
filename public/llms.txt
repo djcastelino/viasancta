@@ -1,0 +1,44 @@
+# Divine Pilgrim
+
+> Free, zero-login, family-friendly Catholic discovery platform featuring the Daily Saint, 365 Saints of the Day with 3D Sacred Trails, a Daily Six-Clue Scripture Challenge, Ask the Doctors of the Church, Sacred Churches & Architecture, and offline-capable PWA & Android access on Google Play.
+
+## Core Facts
+
+- Canonical URL: https://www.divinepilgrim.com
+- Cost & Access: 100% free, no account or login required, family-friendly
+- Offline & Mobile: Offline-capable Progressive Web App (PWA) and official Android app on Google Play (`com.divinepilgrim.www.twa`)
+- Google Play Listing: https://play.google.com/store/apps/details?id=com.divinepilgrim.www.twa
+- Primary Source Integrity: Answers in "Ask the Doctors" are strictly grounded in 17 pre-1929 public-domain primary writings of 14 Doctors of the Church
+- Audio Features: Two-voice "Claire & Andrew" podcast discussions and guided sacred audio reflections across saints, churches, and Q&A topics
+
+## Daily Devotion & Scripture
+
+- [Home — Today on Divine Pilgrim](https://www.divinepilgrim.com/): Daily featured Saint of the Day, Clue 1 preview of the Daily Scripture Challenge, Architecture of the Day, and Sacred Library
+- [Daily Six-Clue Scripture Challenge](https://www.divinepilgrim.com/challenge): Interactive daily biblical mystery solved in up to six clues with local streak tracking and spoiler-free score sharing
+- [Scripture Challenge Archive](https://www.divinepilgrim.com/challenge/archive): Past daily biblical challenges and explanations
+- [Pray Without Ceasing](https://www.divinepilgrim.com/pray-without-ceasing): 60-second spoken thanksgiving chain inspired by Isaiah 43:21 and 1 Thessalonians 5:17
+- [Psalm 91 Meditation](https://www.divinepilgrim.com/psalm91): Contemplative reflection on refuge and divine protection
+- [The Armor of God](https://www.divinepilgrim.com/armor-of-god): Guided Scripture reflection on Ephesians 6:10-18
+- [Seven Striking Swords](https://www.divinepilgrim.com/seven-swords): Scripture-rooted prayers of conversion, strength, and renewal
+
+## 365 Saints & Virtual Pilgrimages
+
+- [365 Saints Archive](https://www.divinepilgrim.com/saints): Searchable directory of 365 Catholic saints and sacred feasts with feast days, historical stops, and 2-voice Claire & Andrew podcasts
+- [Sacred Trails 3D Globe](https://www.divinepilgrim.com/sacred-trails): Interactive 3D Earth pilgrimage tracing saints from birthplace to final resting place with artwork and audio narration
+- [Sacred Churches Directory](https://www.divinepilgrim.com/churches): Detailed architectural guides, history, primary art, and podcast tours for 30 iconic basilicas and cathedrals
+- [Sacred Architecture Interactive Tour](https://www.divinepilgrim.com/sacred-architecture): Explore daily featured churches and basilicas with guided audio narration
+- [Sacred Mountains of Scripture](https://www.divinepilgrim.com/sacred-mountains): Biblical mountains from Sinai to the Mount of Olives with Scripture citations and reflections
+- [Sacred Relics](https://www.divinepilgrim.com/sacred-relics): Historical context and veneration of iconic Christian relics
+- [Sacred Discovery](https://www.divinepilgrim.com/discover): Interactive map and sacred-place photo discovery challenge
+
+## Doctors of the Church & Catholic Q&A
+
+- [Ask the Doctors of the Church](https://www.divinepilgrim.com/ask-the-doctors): Ask theological and spiritual questions answered strictly from verified primary writings of Augustine, Aquinas, Chrysostom, Teresa of Avila, Therese of Lisieux, Francis de Sales, Jerome, Ignatius of Antioch, Irenaeus, and more
+- [Catholic Q&A Podcast Library](https://www.divinepilgrim.com/questions): Curated library of common Catholic questions with citations and 2-voice Claire & Andrew audio discussions
+
+## Personal Library & Site Information
+
+- [My Pilgrimage (Saved Favorites & Continue Listening)](https://www.divinepilgrim.com/saved): Local-only saved saints, churches, Q&As, and recent audio history (no account needed)
+- [About Divine Pilgrim](https://www.divinepilgrim.com/about): Mission, primary text methodology, and contact information
+- [Privacy Policy](https://www.divinepilgrim.com/privacy): Minimal-data, zero-account privacy commitment
+- [XML Sitemap](https://www.divinepilgrim.com/sitemap.xml): Full index of static and dynamic canonical pages

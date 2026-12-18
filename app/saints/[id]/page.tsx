@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, Compass, Globe, MapPin, Quote, Sparkles } from 'lu
 import { getSaintDetail } from '@/app/lib/catalog';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
 import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
+import ShareSaintCardButton from '@/app/components/ShareSaintCardButton';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -61,14 +62,72 @@ export default async function SaintDetailPage({
     .join('\n\n')
     .slice(0, 2200);
 
+  const canonicalUrl = `https://www.divinepilgrim.com/saints/${encodeURIComponent(saint.id)}`;
+  const descriptionText = saint.completionSummary || saint.trailSubtitle || saint.eraSpan;
+  const imageUrl = saint.previewImage
+    ? saint.previewImage.startsWith('http')
+      ? saint.previewImage
+      : `https://www.divinepilgrim.com${saint.previewImage}`
+    : 'https://www.divinepilgrim.com/feature_graphic.png';
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: `${saint.saintName} — Pilgrimage Trail & Podcast`,
-    description: saint.completionSummary || saint.trailSubtitle || saint.eraSpan,
-    image: saint.previewImage,
-    url: `https://www.divinepilgrim.com/saints/${saint.id}`,
-    publisher: { '@type': 'Organization', name: 'Divine Pilgrim' },
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        headline: `${saint.saintName} — Pilgrimage Trail & Podcast`,
+        description: descriptionText,
+        image: imageUrl,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        about: { '@id': `${canonicalUrl}#person` },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Divine Pilgrim',
+          url: 'https://www.divinepilgrim.com',
+        },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${canonicalUrl}#person`,
+        name: saint.saintName,
+        description: descriptionText,
+        image: imageUrl,
+        url: canonicalUrl,
+      },
+      {
+        '@type': 'AudioObject',
+        '@id': `${canonicalUrl}#audio`,
+        name: `Listen: ${saint.saintName} — Claire & Andrew Podcast`,
+        description: `Two-voice Catholic podcast exploring the life, feast day (${saint.feastDay}), and historical stops of ${saint.saintName}.`,
+        url: canonicalUrl,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.divinepilgrim.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: '365 Saints Archive',
+            item: 'https://www.divinepilgrim.com/saints',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: saint.saintName,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -143,6 +202,15 @@ export default async function SaintDetailPage({
                 title: saint.saintName,
                 subtitle: `Feast: ${saint.feastDay} · ${saint.eraSpan}`,
               }}
+            />
+            <ShareSaintCardButton
+              saintId={saint.id}
+              saintName={saint.saintName}
+              feastDay={saint.feastDay}
+              eraSpan={saint.eraSpan}
+              subtitle={saint.trailSubtitle}
+              summary={saint.completionSummary}
+              quote={firstQuote}
             />
           </div>
         </article>

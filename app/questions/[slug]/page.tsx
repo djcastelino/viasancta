@@ -40,17 +40,68 @@ export default async function QuestionDetailPage({
 
   const { item, related } = data;
 
+  const canonicalUrl = `https://www.divinepilgrim.com/questions/${encodeURIComponent(item.slug)}`;
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@graph': [
       {
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer || item.summary,
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer || item.summary,
+            },
+          },
+        ],
+      },
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        headline: item.question,
+        description: item.summary,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Divine Pilgrim',
+          url: 'https://www.divinepilgrim.com',
         },
+      },
+      {
+        '@type': 'AudioObject',
+        '@id': `${canonicalUrl}#audio`,
+        name: `Listen: ${item.question} — Claire & Andrew Podcast`,
+        description: item.summary,
+        url: canonicalUrl,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.divinepilgrim.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Catholic Q&A',
+            item: 'https://www.divinepilgrim.com/questions',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: item.question,
+            item: canonicalUrl,
+          },
+        ],
       },
     ],
   };

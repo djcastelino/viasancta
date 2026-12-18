@@ -46,14 +46,72 @@ export default async function ChurchDetailPage({
   const { church, related } = data;
   const img = architectureHeroImage(church);
 
+  const canonicalUrl = `https://www.divinepilgrim.com/churches/${encodeURIComponent(church.slug)}`;
+  const imageUrl = img.startsWith('http') ? img : `https://www.divinepilgrim.com${img}`;
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: `${church.name} (${church.location.city}, ${church.location.country})`,
-    description: church.history.slice(0, 220),
-    image: img.startsWith('http') ? img : `https://www.divinepilgrim.com${img}`,
-    url: `https://www.divinepilgrim.com/churches/${church.slug}`,
-    publisher: { '@type': 'Organization', name: 'Divine Pilgrim' },
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        headline: `${church.name} (${church.location.city}, ${church.location.country})`,
+        description: church.history.slice(0, 220),
+        image: imageUrl,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        about: { '@id': `${canonicalUrl}#church` },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Divine Pilgrim',
+          url: 'https://www.divinepilgrim.com',
+        },
+      },
+      {
+        '@type': 'Church',
+        '@id': `${canonicalUrl}#church`,
+        name: church.name,
+        description: church.history.slice(0, 220),
+        image: imageUrl,
+        url: canonicalUrl,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: church.location.city,
+          addressCountry: church.location.country,
+        },
+      },
+      {
+        '@type': 'AudioObject',
+        '@id': `${canonicalUrl}#audio`,
+        name: `Listen: ${church.name} — Claire & Andrew Architecture Tour`,
+        description: `Two-voice podcast exploring the sacred history and ${church.architectureStyle} architecture of ${church.name}.`,
+        url: canonicalUrl,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.divinepilgrim.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Sacred Churches',
+            item: 'https://www.divinepilgrim.com/churches',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: church.name,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (

@@ -469,7 +469,7 @@ export default function PrayWithoutCeasingClient() {
     }
   };
 
-  const shareUrl = 'https://divinepilgrim.com/pray-without-ceasing';
+  const shareUrl = 'https://www.divinepilgrim.com/pray-without-ceasing?utm_source=share&utm_medium=prayer_chain';
   const shareMessage = `🙏 I just joined the 1-Minute "Pray Without Ceasing" Thanksgiving Chain to Jesus Christ (Isaiah 43:21 · 1 Thess 5:17).\n\nHelp keep the chain of praise to our Lord unbroken today — take 60 seconds and pray this aloud:\n${shareUrl}`;
 
   const handleCopyShare = () => {
@@ -913,7 +913,7 @@ export default function PrayWithoutCeasingClient() {
               </span>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#d4af37]">
-              Direct Link: divinepilgrim.com/pray-without-ceasing
+              Direct Link: www.divinepilgrim.com/pray-without-ceasing
             </span>
           </div>
         </div>

@@ -11,6 +11,7 @@ import { localDateKey, previousLocalDate, watchLocalDay } from "@/app/lib/localC
 import { scriptureChallengeForDate } from "@/app/lib/scriptureRotation";
 import { applyScriptureGuess, restoreScriptureDay } from "@/app/lib/challengeProgress";
 import { useSacredAudio } from "@/app/lib/useSacredAudio";
+import { trackUmami } from "@/app/lib/analytics";
 import {
   ScriptureHeader,
   ScriptureFooter,
@@ -268,11 +269,15 @@ export default function ChallengePage() {
       buildScoreGrid(),
       "",
       "Can you guess today's biblical figure? (No spoilers!)",
-      "https://www.divinepilgrim.com/challenge",
+      "https://www.divinepilgrim.com/challenge?utm_source=share&utm_medium=scripture_challenge",
     ].join("\n");
   };
 
   const handleShare = async () => {
+    trackUmami("scripture_challenge_shared", {
+      won: Boolean(gameState?.isWon),
+      guesses: gameState?.guesses?.length || 0,
+    });
     const text = buildShareText();
     const copyFallback = async () => {
       try {

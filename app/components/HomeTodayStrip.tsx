@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Compass, Landmark } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Compass, Flame, Landmark, Share2 } from "lucide-react";
 import { watchLocalDay } from "@/app/lib/localCalendar";
+import {
+  recordDailyPilgrimageVisit,
+  useDailyPilgrimageStreak,
+} from "@/app/lib/dailyStreak";
+import { shareOrDownloadDailyCard } from "@/app/lib/dailyShareCard";
 import {
   useDailyArchitecture,
   type DailyArchitecture,
@@ -114,11 +119,14 @@ export default function HomeTodayStrip({
     day: string;
     savedToday: SavedChallengeSnapshot | null;
   }>({ day: "", savedToday: null });
+  const [shareStatus, setShareStatus] = useState<"idle" | "shared" | "downloaded">("idle");
+  const streak = useDailyPilgrimageStreak();
   const church = useDailyArchitecture(churches);
 
   useEffect(
     () =>
       watchLocalDay((nextDay) => {
+        recordDailyPilgrimageVisit(nextDay);
         setDailyState({
           day: nextDay,
           savedToday: readSavedChallengeForDay(nextDay),
@@ -126,6 +134,32 @@ export default function HomeTodayStrip({
       }),
     [],
   );
+
+  const handleShareCard = async () => {
+    const outcome = await shareOrDownloadDailyCard({
+      dateLabel: formattedDate || "DAILY REFLECTION",
+      dayKey: day,
+      saintName: saint?.saintName || "Today’s Saint",
+      saintMeta: saint
+        ? `Feast: ${saint.feastDay} · ${saint.eraSpan}`
+        : "Explore all 365 saints",
+      scriptureClue:
+        displayClue || "Six clues. One biblical discovery every day.",
+      scriptureMeta: todayChallenge
+        ? `${todayChallenge.testament} Testament · ${todayChallenge.difficulty} · 6 clues`
+        : "Daily Six-Clue Scripture Challenge",
+      churchName: church?.name || "Today’s Sacred Space",
+      churchMeta: church
+        ? `${church.location.city}, ${church.location.country}${
+            church.architectureStyle ? ` · ${church.architectureStyle}` : ""
+          }`
+        : "Sacred Architecture Audio Tour",
+    });
+    if (outcome === "shared" || outcome === "downloaded") {
+      setShareStatus(outcome);
+      window.setTimeout(() => setShareStatus("idle"), 3000);
+    }
+  };
 
   const formattedDate = day
     ? new Date(`${day}T12:00:00`)
@@ -148,9 +182,44 @@ export default function HomeTodayStrip({
           <p id="today-strip-title" className="pilgrim-eyebrow">
             TODAY ON DIVINE PILGRIM
           </p>
-          <span className="pilgrim-today-date">
-            {formattedDate || "UPDATED AT LOCAL MIDNIGHT"}
-          </span>
+          <div className="pilgrim-today-right">
+            {streak.currentStreak >= 1 && (
+              <span
+                className="pilgrim-streak-pill"
+                title={`Daily pilgrimage visits: ${streak.totalDays} total · Best ${streak.bestStreak}-day streak`}
+              >
+                <Flame size={13} strokeWidth={1.6} aria-hidden="true" />
+                <span>
+                  {streak.currentStreak}-day streak
+                  {streak.bestStreak > streak.currentStreak
+                    ? ` · Best ${streak.bestStreak}`
+                    : ""}
+                </span>
+              </span>
+            )}
+            <span className="pilgrim-today-date">
+              {formattedDate || "UPDATED AT LOCAL MIDNIGHT"}
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleShareCard()}
+              className="pilgrim-today-share"
+              aria-label="Download or share Today's 9:16 card"
+            >
+              {shareStatus === "idle" ? (
+                <Share2 size={14} strokeWidth={1.5} aria-hidden="true" />
+              ) : (
+                <Check size={14} strokeWidth={1.7} aria-hidden="true" />
+              )}
+              <span>
+                {shareStatus === "shared"
+                  ? "Card shared"
+                  : shareStatus === "downloaded"
+                    ? "Card saved"
+                    : "Share 9:16 Card"}
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="pilgrim-today-grid">

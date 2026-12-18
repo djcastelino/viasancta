@@ -1723,13 +1723,32 @@
 .pilgrim-today-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  gap: 14px 20px;
   flex-wrap: wrap;
   margin-bottom: 24px;
 }
 .pilgrim-today-head .pilgrim-eyebrow {
   color: #866c42;
+}
+.pilgrim-today-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.pilgrim-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  background: #fbf9f2;
+  border: 1px solid var(--p-line);
+  color: #866c42;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 .pilgrim-today-date {
   font:
@@ -1738,6 +1757,43 @@
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--p-muted);
+}
+.pilgrim-today-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  background: #fbf9f2;
+  border: 1px solid #b69b64;
+  color: var(--p-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.pilgrim-today-share:hover {
+  background: #422d40;
+  border-color: #422d40;
+  color: #f7f4ec;
+}
+.dark .pilgrim-streak-pill,
+.dark .pilgrim-today-share {
+  background: #2c2630;
+  border-color: #49404a;
+  color: #d3b984;
+}
+.dark .pilgrim-today-share {
+  border-color: #7c6642;
+  color: #eee6da;
+}
+.dark .pilgrim-today-share:hover {
+  background: #573c54;
+  border-color: #573c54;
+  color: #f7f4ec;
 }
 .pilgrim-today-grid {
   display: grid;

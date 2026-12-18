@@ -136,6 +136,60 @@ export default function Home() {
     }),
   );
   const questionCount = getAllDoctorQuestions().length;
+  const homeFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is Divine Pilgrim?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Divine Pilgrim is a free, zero-login Catholic spiritual and educational companion featuring a 365 Saints Archive, 3D Sacred Trails, Sacred Architecture audio tours, a Daily 6-Clue Scripture Challenge, and Ask the Doctors of the Church.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I explore the Catholic Saint of the Day on Divine Pilgrim?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The homepage features Today on Divine Pilgrim with the Saint of the Day synced to your local date, linking directly to that saint's historical pilgrimage stops, feast day notes, and a two-voice Claire & Andrew audio podcast.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is the Daily Six-Clue Scripture Challenge?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Every day at local midnight, Divine Pilgrim publishes a new six-clue biblical mystery where you guess a figure from the Old or New Testament, track your local streak without signing in, and share a spoiler-free score grid.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How does Ask the Doctors of the Church verify its Catholic answers?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ask the Doctors searches 17 pre-1929 public-domain primary works by 14 Doctors and Fathers of the Church—such as St. Augustine, St. Thomas Aquinas, St. Teresa of Avila, and St. John Chrysostom—citing primary passages directly.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is Divine Pilgrim free and available offline or on Android?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Divine Pilgrim is 100% free with no account required, works as an offline-capable Progressive Web App in any browser, and is available on Google Play for Android devices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does Divine Pilgrim include free daily Catholic prayers and audio reflections?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Visitors can pray the 60-second Pray Without Ceasing thanksgiving chain, meditate on Psalm 91, The Armor of God, and Seven Striking Swords, and listen to narrated pilgrimages and two-voice Q&A discussions.",
+        },
+      },
+    ],
+  };
   const libraryItems = [
     {
       href: "/saints",
@@ -173,6 +227,10 @@ export default function Home() {
 
   return (
     <main className="pilgrim-home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+      />
       <HomeDailyHero churches={dailyChurches} />
       <div className="pilgrim-welcome">
         <Cross size={20} strokeWidth={1} />

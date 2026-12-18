@@ -1,7 +1,7 @@
 import { hiddenSections } from "./app/lib/sectionVisibility";
 import type { NextConfig } from "next";
 
-// @ts-ignore - next-pwa doesn't have TypeScript definitions
+// @ts-expect-error - next-pwa doesn't have TypeScript definitions
 import withPWA from 'next-pwa';
 
 const nextConfig: NextConfig = {
@@ -16,6 +16,31 @@ const nextConfig: NextConfig = {
       {
         source: '/.well-known/assetlinks.json',
         destination: '/api/assetlinks',
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/llms.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=3600' },
+        ],
+      },
+      {
+        source: '/robots.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=3600' },
+        ],
+      },
+      {
+        source: '/dp2026a9c4e7f1b8d30562a4c9e1f7b3.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
       },
     ];
   },
