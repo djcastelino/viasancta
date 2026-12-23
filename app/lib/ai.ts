@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export class ServiceError extends Error {
-  constructor(message: string, public status = 502) { super(message); }
+  constructor(
+    message: string,
+    public status = 502,
+    public retryAfterSec?: number
+  ) {
+    super(message);
+  }
 }
 
 export type Input = Record<string, unknown>;
@@ -32,8 +38,14 @@ export async function readInput(request: NextRequest): Promise<Input> {
 export function apiError(error: unknown) {
   const known = error instanceof ServiceError;
   console.error('AI request failed:', known ? error.message : 'Unexpected server error');
-  return NextResponse.json({ error: known ? error.message : 'Unable to complete this request. Please try again.' },
-    { status: known ? error.status : 500 });
+  const headers: HeadersInit = {};
+  if (known && error.retryAfterSec) {
+    headers['Retry-After'] = String(error.retryAfterSec);
+  }
+  return NextResponse.json(
+    { error: known ? error.message : 'Unable to complete this request. Please try again.' },
+    { status: known ? error.status : 500, headers }
+  );
 }
 
 export async function generateText(system: string, prompt: string, maxTokens = 1400) {

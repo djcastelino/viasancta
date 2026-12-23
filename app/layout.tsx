@@ -7,6 +7,7 @@ import "./scripture.css";
 import "./journeys.css";
 import Navigation from "./components/Navigation";
 import DailyReminderWatcher from "./components/DailyReminderWatcher";
+import UmamiTracker from "./components/UmamiTracker";
 import { DarkModeProvider } from "./components/DarkModeProvider";
 
 const geistSans = Geist({
@@ -151,12 +152,6 @@ export default function RootLayout({
             gtag('config', 'G-Y9BMLBXK0T');
           `}
         </Script>
-        <Script
-          src="/api/umami/script"
-          data-host-url="/api/umami"
-          data-website-id="722f5bca-d797-4466-8481-393aa336273b"
-          strategy="afterInteractive"
-        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#f7f4ec] dark:bg-[#231f25] text-[#342d35] dark:text-[#eee6da] transition-colors`}
@@ -164,6 +159,7 @@ export default function RootLayout({
         <DarkModeProvider>
           <Navigation />
           <DailyReminderWatcher />
+          <UmamiTracker />
           {children}
         </DarkModeProvider>
       </body>

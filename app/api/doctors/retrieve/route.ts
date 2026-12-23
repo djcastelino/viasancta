@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 
 const DOCTORS_API_BASE =
   process.env.DOCTORS_LIBRARY_API_URL ||
@@ -7,6 +8,11 @@ const DOCTORS_API_BASE =
 
 export async function GET(request: NextRequest) {
   try {
+    guardApiRequest(request, {
+      bucket: 'doctors-retrieve',
+      maxRequests: 40,
+      windowMs: 10 * 60 * 1000,
+    });
     const q = (request.nextUrl.searchParams.get('q') || '').trim().slice(0, 400);
     if (!q) {
       throw new ServiceError('Please enter a question.', 400);

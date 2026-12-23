@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, readInput, required, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 import { synthesize, synthesizeDialogue, type DialogueTurn } from '@/app/lib/speech';
 
 export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   try {
+    guardApiRequest(request, {
+      bucket: 'tts-audio',
+      maxRequests: 20,
+      windowMs: 10 * 60 * 1000,
+    });
     const body = await readInput(request);
     const rate = body.rate === undefined ? 1 : body.rate;
     if (typeof rate !== 'number' || rate < 0.5 || rate > 2) {

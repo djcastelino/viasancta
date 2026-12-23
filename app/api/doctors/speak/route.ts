@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, readInput, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 import { synthesize, synthesizeDialogue, type DialogueTurn } from '@/app/lib/speech';
 
 export const maxDuration = 60;
@@ -10,6 +11,11 @@ const DOCTORS_API_BASE =
 
 export async function POST(request: NextRequest) {
   try {
+    guardApiRequest(request, {
+      bucket: 'tts-speak',
+      maxRequests: 20,
+      windowMs: 10 * 60 * 1000,
+    });
     const input = await readInput(request);
     const rawDialogue = Array.isArray(input.dialogue) ? input.dialogue : null;
     const text = typeof input.text === 'string' ? input.text.trim().slice(0, 3600) : '';

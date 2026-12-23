@@ -1,6 +1,70 @@
-# Robots & AI Search Crawler Policy for Divine Pilgrim (divinepilgrim.com)
-# Explicit permission for open-web search & AI answer engines to index and cite public content.
+# Robots & Crawler Policy for Divine Pilgrim (divinepilgrim.com)
+# Strictly allows search engines, AI search/citation bots, and social link-preview crawlers
+# while disallowing crawling of /api/ and internal test pages.
 
+# --- Traditional Search Engines ---
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+# --- Social Link-Preview Crawlers ---
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Facebot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: LinkedInBot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Pinterestbot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+User-agent: Slackbot
+Allow: /
+Disallow: /api/
+Disallow: /jesus-in-ot/test
+
+# --- AI Search & Citation Crawlers ---
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
@@ -46,6 +110,7 @@ Allow: /
 Disallow: /api/
 Disallow: /jesus-in-ot/test
 
+# --- Default Rule ---
 User-agent: *
 Allow: /
 Disallow: /api/

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, generateText, object, readInput, required, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 import prompts from '@/app/lib/prompts.json';
 import apparitions from '@/public/marian-apparitions.json';
 
@@ -7,6 +8,11 @@ export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   try {
+    guardApiRequest(request, {
+      bucket: 'marian-narration',
+      maxRequests: 20,
+      windowMs: 10 * 60 * 1000,
+    });
     const body = await readInput(request);
     const data = object(body.apparition);
     const name = required(data, 'name');

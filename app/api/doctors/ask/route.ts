@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, readInput, required, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 import type { DialogueTurn } from '@/app/lib/speech';
 
 const DOCTORS_API_BASE =
@@ -42,26 +43,7 @@ interface AskPayload {
 }
 
 const responseCache = new Map<string, { ts: number; data: AskPayload }>();
-const ipHits = new Map<string, { windowStart: number; count: number }>();
 const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hour
-const RATE_WINDOW_MS = 1000 * 60 * 10; // 10 minutes
-const RATE_MAX = 25;
-
-function checkRateLimit(ip: string) {
-  const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
-    ipHits.set(ip, { windowStart: now, count: 1 });
-    return;
-  }
-  entry.count += 1;
-  if (entry.count > RATE_MAX) {
-    throw new ServiceError(
-      'Please pause a few minutes before asking more questions so Andrew and Claire can serve every pilgrim.',
-      429
-    );
-  }
-}
 
 function sanitizeCitations(text: string, maxSource: number): string {
   return text.replace(/\[(\d+)\]/g, (full, numStr) => {
@@ -383,11 +365,13 @@ function buildSpokenText(answer: string, dialogue: DialogueTurn[], scriptureRefs
 
 export async function POST(request: NextRequest) {
   try {
-    const ip =
-      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-      request.headers.get('x-real-ip') ||
-      'unknown';
-    checkRateLimit(ip);
+    guardApiRequest(request, {
+      bucket: 'doctors-ask',
+      maxRequests: 25,
+      windowMs: 10 * 60 * 1000,
+      message:
+        'Please pause a few minutes before asking more questions so Andrew and Claire can serve every pilgrim.',
+    });
 
     const input = await readInput(request);
     const question = required(input, 'question', 400);

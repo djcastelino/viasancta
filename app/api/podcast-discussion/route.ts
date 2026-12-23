@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { apiError, readInput, required, ServiceError } from '@/app/lib/ai';
+import { guardApiRequest } from '@/app/lib/apiGuard';
 import type { DialogueTurn } from '@/app/lib/speech';
 
 export const maxDuration = 45;
@@ -133,6 +134,11 @@ function buildFallbackDialogue(
 
 export async function POST(request: NextRequest) {
   try {
+    guardApiRequest(request, {
+      bucket: 'podcast-discussion',
+      maxRequests: 25,
+      windowMs: 10 * 60 * 1000,
+    });
     const input = await readInput(request);
     const topicType = input.topicType === 'saint' ? 'saint' : 'architecture';
     const title = required(input, 'title', 200);
