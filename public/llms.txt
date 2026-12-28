@@ -51,6 +51,7 @@
 ## Personal Library & Site Information
 
 - [My Pilgrimage (Saved Favorites & Continue Listening)](https://www.divinepilgrim.com/saved): Local-only saved saints, churches, Q&As, and recent audio history (no account needed)
+- [Family Feast-Day Almanac](https://www.divinepilgrim.com/almanac): 100% private, zero-login keepsake poster studio pairing family birthdays, baptisms, anniversaries, and memorials with 366 days of Catholic feast days, 3 heirloom themes, inline SVG medallions, and 300 DPI PNG / PDF print export
 - [About Divine Pilgrim](https://www.divinepilgrim.com/about): Mission, primary text methodology, and contact information
 - [Privacy Policy](https://www.divinepilgrim.com/privacy): Minimal-data, zero-account privacy commitment
 - [XML Sitemap](https://www.divinepilgrim.com/sitemap.xml): Full index of static and dynamic canonical pages

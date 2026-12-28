@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, freq: "daily" },
     { path: "/saints", priority: 0.95, freq: "weekly" },
     { path: "/library", priority: 0.95, freq: "weekly" },
+    { path: "/almanac", priority: 0.9, freq: "monthly" },
     { path: "/churches", priority: 0.9, freq: "weekly" },
     { path: "/questions", priority: 0.95, freq: "weekly" },
     { path: "/ask-the-doctors", priority: 0.95, freq: "weekly" },

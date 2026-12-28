@@ -502,20 +502,37 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#231f25] px-6 py-5">
-            <div>
-              <p className="pilgrim-eyebrow">NEW · FREE PUBLIC-DOMAIN AUDIOBOOKS</p>
-              <p className="mt-1 font-serif text-xl text-[#342d35] dark:text-[#eee6da]">
-                Sacred Audio Library — 8 complete Catholic &amp; Christian classics
-              </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#231f25] px-6 py-5">
+              <div>
+                <p className="pilgrim-eyebrow">NEW · FREE PUBLIC-DOMAIN AUDIOBOOKS</p>
+                <p className="mt-1 font-serif text-xl text-[#342d35] dark:text-[#eee6da]">
+                  Sacred Audio Library — 8 complete classics
+                </p>
+              </div>
+              <Link
+                href="/library"
+                className="inline-flex min-h-[44px] items-center gap-2 bg-[#422d40] dark:bg-[#573c54] px-5 text-xs font-semibold tracking-wide text-[#f7f4ec] transition hover:bg-[#302430] dark:hover:bg-[#6a4a66]"
+              >
+                <span>Open Listening Room</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              href="/library"
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#422d40] dark:bg-[#573c54] px-5 text-xs font-semibold tracking-wide text-[#f7f4ec] transition hover:bg-[#302430] dark:hover:bg-[#6a4a66]"
-            >
-              <span>Open Listening Room</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#231f25] px-6 py-5">
+              <div>
+                <p className="pilgrim-eyebrow">100% PRIVATE · PRINT-READY KEEPSAKE</p>
+                <p className="mt-1 font-serif text-xl text-[#342d35] dark:text-[#eee6da]">
+                  Family Feast-Day Almanac — 300 DPI poster studio
+                </p>
+              </div>
+              <Link
+                href="/almanac"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#b69b64] bg-[#fffdf8] dark:bg-[#2c2630] px-5 text-xs font-semibold tracking-wide text-[#342d35] dark:text-[#eee6da] transition hover:bg-[#422d40] hover:border-[#422d40] hover:text-[#f7f4ec] dark:hover:bg-[#573c54] dark:hover:border-[#573c54]"
+              >
+                <span>Create Poster</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -554,6 +571,7 @@ export default function Home() {
           </p>
           <div>
             <Link href="/library">Sacred Audio Library</Link>
+            <Link href="/almanac">Family Feast-Day Almanac</Link>
             <Link href="/saints">365 Saints Archive</Link>
             <Link href="/churches">Sacred Churches</Link>
             <Link href="/questions">Catholic Q&amp;A</Link>

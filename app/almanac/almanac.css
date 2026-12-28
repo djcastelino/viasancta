@@ -1,0 +1,39 @@
+@media print {
+  @page {
+    size: auto;
+    margin: 0.3in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #2d272c !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pilgrim-nav,
+  .almanac-no-print {
+    display: none !important;
+  }
+
+  .almanac-page-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .almanac-grid {
+    display: block !important;
+  }
+
+  #almanac-print-poster {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
