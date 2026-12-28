@@ -6,6 +6,7 @@ import {
   getAllDoctorQuestions,
   getAllSaints,
 } from "@/app/lib/catalog";
+import { getAllLibraryBooks } from "@/app/lib/sacredLibrary";
 
 const BASE = "https://www.divinepilgrim.com";
 
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "", priority: 1.0, freq: "daily" },
     { path: "/saints", priority: 0.95, freq: "weekly" },
+    { path: "/library", priority: 0.95, freq: "weekly" },
     { path: "/churches", priority: 0.9, freq: "weekly" },
     { path: "/questions", priority: 0.95, freq: "weekly" },
     { path: "/ask-the-doctors", priority: 0.95, freq: "weekly" },
@@ -51,6 +53,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: r.freq,
       priority: r.priority,
     }));
+
+  for (const book of getAllLibraryBooks()) {
+    entries.push({
+      url: `${BASE}/library/${encodeURIComponent(book.slug)}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    });
+  }
 
   for (const saint of getAllSaints()) {
     entries.push({

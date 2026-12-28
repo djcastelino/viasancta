@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 
 export type RecentListeningKind =
   | 'podcast'
+  | 'audiobook'
   | 'architecture'
   | 'mountain'
   | 'marian'

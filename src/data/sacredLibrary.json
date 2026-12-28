@@ -1,0 +1,2325 @@
+{
+  "generatedAt": "2026-12-28T23:18:01.862Z",
+  "books": [
+    {
+      "slug": "the-confessions",
+      "title": "The Confessions",
+      "author": "St. Augustine of Hippo",
+      "region": "North Africa & Italy",
+      "century": "4th–5th Century (written c. 397–400)",
+      "feastDay": "August 28",
+      "filters": [
+        "Saints & Doctors",
+        "Bedtime Stillness"
+      ],
+      "intro": "One of the most honest spiritual autobiographies ever written — a prayerful conversation tracing Augustine’s restless youth, dramatic conversion in a Milan garden, and abiding peace in God.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "Confessions",
+      "iaIdentifier": "confessions_augustine_0911_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/confessions_augustine_0911_librivox",
+      "totalDurationSec": 49790,
+      "totalDurationLabel": "13:49:50",
+      "chapterCount": 31,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Book 01, Chapters 01-10",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_01_01-10_augustine.mp3",
+          "durationSec": 1716,
+          "durationLabel": "28:36"
+        },
+        {
+          "index": 1,
+          "title": "Book 01, Chapters 11-19",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_01_11-19_augustine.mp3",
+          "durationSec": 1530,
+          "durationLabel": "25:30"
+        },
+        {
+          "index": 2,
+          "title": "Book 02, Chapters 01-10",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_02_01-10_augustine.mp3",
+          "durationSec": 1977,
+          "durationLabel": "32:57"
+        },
+        {
+          "index": 3,
+          "title": "Book 03, Chapters 01-07",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_03_01-07_augustine.mp3",
+          "durationSec": 1784,
+          "durationLabel": "29:44"
+        },
+        {
+          "index": 4,
+          "title": "Book 03, Chapters 08-12",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_03_08-12_augustine.mp3",
+          "durationSec": 915,
+          "durationLabel": "15:15"
+        },
+        {
+          "index": 5,
+          "title": "Book 04, Chapters 01-09",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_04_01-09_augustine.mp3",
+          "durationSec": 1535,
+          "durationLabel": "25:35"
+        },
+        {
+          "index": 6,
+          "title": "Book 04, Chapters 10-15",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_04_10-15_augustine.mp3",
+          "durationSec": 1678,
+          "durationLabel": "27:58"
+        },
+        {
+          "index": 7,
+          "title": "Book 05, Chapters 01-07",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_05_01-07_augustine.mp3",
+          "durationSec": 1425,
+          "durationLabel": "23:45"
+        },
+        {
+          "index": 8,
+          "title": "Book 05, Chapters 08-14",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_05_08-14_augustine.mp3",
+          "durationSec": 1559,
+          "durationLabel": "25:59"
+        },
+        {
+          "index": 9,
+          "title": "Book 06, Chapters 01-07",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_06_01-07_augustine.mp3",
+          "durationSec": 1826,
+          "durationLabel": "30:26"
+        },
+        {
+          "index": 10,
+          "title": "Book 06, Chapters 08-16",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_06_08-16_augustine.mp3",
+          "durationSec": 1715,
+          "durationLabel": "28:35"
+        },
+        {
+          "index": 11,
+          "title": "Book 07, Chapters 01-09",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_07_01-09_augustine.mp3",
+          "durationSec": 2170,
+          "durationLabel": "36:10"
+        },
+        {
+          "index": 12,
+          "title": "Book 07, Chapters 10-21",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_07_10-21_augustine.mp3",
+          "durationSec": 1586,
+          "durationLabel": "26:26"
+        },
+        {
+          "index": 13,
+          "title": "Book 08, Chapters 01-06",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_08_01-06_augustine.mp3",
+          "durationSec": 1967,
+          "durationLabel": "32:47"
+        },
+        {
+          "index": 14,
+          "title": "Book 08, Chapters 07-12",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_08_07-12_augustine.mp3",
+          "durationSec": 1618,
+          "durationLabel": "26:58"
+        },
+        {
+          "index": 15,
+          "title": "Book 09, Chapters 01-08",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_09_01-08_augustine.mp3",
+          "durationSec": 2290,
+          "durationLabel": "38:10"
+        },
+        {
+          "index": 16,
+          "title": "Book 09, Chapters 09-13",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_09_09-13_augustine.mp3",
+          "durationSec": 1552,
+          "durationLabel": "25:52"
+        },
+        {
+          "index": 17,
+          "title": "Book 10, Chapters 01-10",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_10_01-10_augustine.mp3",
+          "durationSec": 1656,
+          "durationLabel": "27:36"
+        },
+        {
+          "index": 18,
+          "title": "Book 10, Chapters 11-22",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_10_11-22_augustine.mp3",
+          "durationSec": 1743,
+          "durationLabel": "29:03"
+        },
+        {
+          "index": 19,
+          "title": "Book 10, Chapters 23-33",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_10_23-33_augustine.mp3",
+          "durationSec": 1766,
+          "durationLabel": "29:26"
+        },
+        {
+          "index": 20,
+          "title": "Book 10, Chapters 34-43",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_10_34-43_augustine.mp3",
+          "durationSec": 1771,
+          "durationLabel": "29:31"
+        },
+        {
+          "index": 21,
+          "title": "Book 11, Chapters 01-11",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_11_01-11_augustine.mp3",
+          "durationSec": 1435,
+          "durationLabel": "23:55"
+        },
+        {
+          "index": 22,
+          "title": "Book 11, Chapters 12-21",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_11_12-21_augustine.mp3",
+          "durationSec": 1499,
+          "durationLabel": "24:59"
+        },
+        {
+          "index": 23,
+          "title": "Book 11, Chapters 22-31",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_11_22-31_augustine.mp3",
+          "durationSec": 1768,
+          "durationLabel": "29:28"
+        },
+        {
+          "index": 24,
+          "title": "Book 12, Chapters 01-11",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_12_01-11_augustine.mp3",
+          "durationSec": 895,
+          "durationLabel": "14:55"
+        },
+        {
+          "index": 25,
+          "title": "Book 12, Chapters 12-22",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_12_12-22_augustine.mp3",
+          "durationSec": 1397,
+          "durationLabel": "23:17"
+        },
+        {
+          "index": 26,
+          "title": "Book 12, Chapters 23-32",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_12_23-32_augustine.mp3",
+          "durationSec": 1184,
+          "durationLabel": "19:44"
+        },
+        {
+          "index": 27,
+          "title": "Book 13, Chapters 01-10",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_13_01-10_augustine.mp3",
+          "durationSec": 1143,
+          "durationLabel": "19:03"
+        },
+        {
+          "index": 28,
+          "title": "Book 13, Chapters 11-20",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_13_11-20_augustine.mp3",
+          "durationSec": 1850,
+          "durationLabel": "30:50"
+        },
+        {
+          "index": 29,
+          "title": "Book 13, Chapters 21-29",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_13_21-29_augustine.mp3",
+          "durationSec": 1919,
+          "durationLabel": "31:59"
+        },
+        {
+          "index": 30,
+          "title": "Book 13, Chapters 30-38",
+          "mp3Url": "https://archive.org/download/confessions_augustine_0911_librivox/confessions_13_30-38_augustine.mp3",
+          "durationSec": 921,
+          "durationLabel": "15:21"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/the-confessions.jpg",
+        "title": "Saint Romuald or Saint Augustine in His Study",
+        "artist": "Andrea Lilio",
+        "date": "n.d.",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/85076",
+        "remoteUrl": "https://www.artic.edu/iiif/2/007f914e-9d5d-54d0-590d-72f9f21634d9/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/3296",
+      "textSectionCount": 14,
+      "quotes": [
+        {
+          "text": "Thou hast made us for thyself, O Lord, and our heart is restless until it finds its rest in thee.",
+          "chapterHint": "Book I, Chapter 1"
+        },
+        {
+          "text": "Late have I loved thee, O Beauty so ancient and so new, late have I loved thee.",
+          "chapterHint": "Book X, Chapter 27"
+        },
+        {
+          "text": "Give me chastity and continency, only not yet.",
+          "chapterHint": "Book VIII, Chapter 7"
+        },
+        {
+          "text": "Behold, thou wert within, and I abroad, and there I searched for thee.",
+          "chapterHint": "Book X, Chapter 27"
+        },
+        {
+          "text": "Take up and read; take up and read.",
+          "chapterHint": "Book VIII, Chapter 12"
+        },
+        {
+          "text": "Command what thou wilt, and give what thou commandest.",
+          "chapterHint": "Book X, Chapter 29"
+        },
+        {
+          "text": "The house of my soul is too narrow for thee to come in unto it; let it be enlarged by thee.",
+          "chapterHint": "Book I, Chapter 5"
+        }
+      ],
+      "relatedSaintId": "augustine",
+      "relatedQuestionSlug": "what-does-st-augustine-say-about-restlessness"
+    },
+    {
+      "slug": "the-imitation-of-christ",
+      "title": "The Imitation of Christ",
+      "author": "Thomas à Kempis",
+      "region": "Low Countries (Germany & Netherlands)",
+      "century": "15th Century (c. 1418–1427)",
+      "feastDay": null,
+      "filters": [
+        "5–10 Min Reflections",
+        "Bedtime Stillness"
+      ],
+      "intro": "Short, luminous chapters born in monastic stillness. For six centuries, pilgrims have opened a single page at morning or night to quiet the heart and follow Christ with humility.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "The Imitation of Christ",
+      "iaIdentifier": "imitation_of_christ_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/imitation_of_christ_librivox",
+      "totalDurationSec": 31328,
+      "totalDurationLabel": "8:42:08",
+      "chapterCount": 13,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Book 1 - Chapters 01 to 10",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_1_1_kempis.mp3",
+          "durationSec": 1524,
+          "durationLabel": "25:24"
+        },
+        {
+          "index": 1,
+          "title": "Book 1 - Chapters 11 to 20",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_1_2_kempis.mp3",
+          "durationSec": 2525,
+          "durationLabel": "42:05"
+        },
+        {
+          "index": 2,
+          "title": "Book 1 - Chapters 21 to 25",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_1_3_kempis.mp3",
+          "durationSec": 2261,
+          "durationLabel": "37:41"
+        },
+        {
+          "index": 3,
+          "title": "Book 2 - Chapters 01 to 10",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_2_1_kempis.mp3",
+          "durationSec": 2715,
+          "durationLabel": "45:15"
+        },
+        {
+          "index": 4,
+          "title": "Book 2 - Chapters 11 to 12",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_2_2_kempis.mp3",
+          "durationSec": 1200,
+          "durationLabel": "20:00"
+        },
+        {
+          "index": 5,
+          "title": "Book 3 - Chapters 01 to 10",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_1_kempis.mp3",
+          "durationSec": 2878,
+          "durationLabel": "47:58"
+        },
+        {
+          "index": 6,
+          "title": "Book 3 - Chapters 11 to 20",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_2_kempis.mp3",
+          "durationSec": 2215,
+          "durationLabel": "36:55"
+        },
+        {
+          "index": 7,
+          "title": "Book 3 - Chapters 21 to 30",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_3_kempis.mp3",
+          "durationSec": 2577,
+          "durationLabel": "42:57"
+        },
+        {
+          "index": 8,
+          "title": "Book 3 - Chapters 31 to 40",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_4_kempis.mp3",
+          "durationSec": 2077,
+          "durationLabel": "34:37"
+        },
+        {
+          "index": 9,
+          "title": "Book 3 - Chapters 41 to 50",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_5_kempis.mp3",
+          "durationSec": 2829,
+          "durationLabel": "47:09"
+        },
+        {
+          "index": 10,
+          "title": "Book 3 - Chapters 51 to 59",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_3_6_kempis.mp3",
+          "durationSec": 2864,
+          "durationLabel": "47:44"
+        },
+        {
+          "index": 11,
+          "title": "Book 4 - Chapters 01 to 10",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_4_1_kempis.mp3",
+          "durationSec": 3463,
+          "durationLabel": "57:43"
+        },
+        {
+          "index": 12,
+          "title": "Book 4 - Chapters 11 to 18",
+          "mp3Url": "https://archive.org/download/imitation_of_christ_librivox/imitationofchrist_4_2_kempis.mp3",
+          "durationSec": 2200,
+          "durationLabel": "36:40"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/the-imitation-of-christ.jpg",
+        "title": "Christ Carrying the Cross",
+        "artist": "Master of the Worcester Carrying of the Cross",
+        "date": "c. 1425",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/59897",
+        "remoteUrl": "https://www.artic.edu/iiif/2/84899261-2add-0f0d-b7fa-eba017663d07/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/1653",
+      "textSectionCount": 115,
+      "quotes": [
+        {
+          "text": "He that followeth Me walketh not in darkness, saith the Lord.",
+          "chapterHint": "Book I, Chapter 1"
+        },
+        {
+          "text": "Truly at the day of judgment we shall not be examined on what we have read, but on what we have done.",
+          "chapterHint": "Book I, Chapter 3"
+        },
+        {
+          "text": "If thy heart were sincere and upright, then every creature would be unto thee a looking-glass of life and a book of holy doctrine.",
+          "chapterHint": "Book II, Chapter 4"
+        },
+        {
+          "text": "When Jesus is present, all is well, and nothing seems difficult; but when Jesus is absent, everything is hard.",
+          "chapterHint": "Book II, Chapter 8"
+        },
+        {
+          "text": "Be not angry that thou canst not make others as thou wishest them to be, since thou canst not make thyself as thou wishest to be.",
+          "chapterHint": "Book I, Chapter 16"
+        },
+        {
+          "text": "Love feels no burden, thinks nothing of trouble, attempts what is above its strength, pleads no excuse of impossibility.",
+          "chapterHint": "Book III, Chapter 5"
+        },
+        {
+          "text": "Let all doctors hold their peace; let all creatures be silent in thy sight; speak thou alone unto me.",
+          "chapterHint": "Book III, Chapter 2"
+        }
+      ],
+      "relatedSaintId": null,
+      "relatedQuestionSlug": null
+    },
+    {
+      "slug": "story-of-a-soul",
+      "title": "The Story of a Soul",
+      "author": "St. Thérèse of Lisieux",
+      "region": "Normandy, France",
+      "century": "19th Century (1895–1897)",
+      "feastDay": "October 1",
+      "filters": [
+        "Saints & Doctors",
+        "Bedtime Stillness"
+      ],
+      "intro": "The tender autobiography of the young Carmelite Doctor of the Church who discovered the “Little Way” — holiness found not in grand feats, but in small acts done with great love.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "The Story of a Soul",
+      "iaIdentifier": "story_of_a_soul_ab_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/story_of_a_soul_ab_librivox",
+      "totalDurationSec": 24894,
+      "totalDurationLabel": "6:54:54",
+      "chapterCount": 13,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Dedication, Preface and Prologue",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_00_thereseoflisieux.mp3",
+          "durationSec": 1317,
+          "durationLabel": "21:57"
+        },
+        {
+          "index": 1,
+          "title": "Chapter I- Earliest Memories",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_01_thereseoflisieux.mp3",
+          "durationSec": 1449,
+          "durationLabel": "24:09"
+        },
+        {
+          "index": 2,
+          "title": "Chapter II - A Catholic Household",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_02_thereseoflisieux.mp3",
+          "durationSec": 1615,
+          "durationLabel": "26:55"
+        },
+        {
+          "index": 3,
+          "title": "Chapter III - Pauline Enters the Carmel",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_03_thereseoflisieux.mp3",
+          "durationSec": 1377,
+          "durationLabel": "22:57"
+        },
+        {
+          "index": 4,
+          "title": "Chapter IV - First Communion and Confirmation",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_04_thereseoflisieux.mp3",
+          "durationSec": 1852,
+          "durationLabel": "30:52"
+        },
+        {
+          "index": 5,
+          "title": "Chapter V - Vocation of Therese",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_05_thereseoflisieux.mp3",
+          "durationSec": 1845,
+          "durationLabel": "30:45"
+        },
+        {
+          "index": 6,
+          "title": "Chapter VI - A Pilgrimage to Rome",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_06_thereseoflisieux.mp3",
+          "durationSec": 2050,
+          "durationLabel": "34:10"
+        },
+        {
+          "index": 7,
+          "title": "Chapter VII - The Little Flower Enters the Carmel",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_07_thereseoflisieux.mp3",
+          "durationSec": 1396,
+          "durationLabel": "23:16"
+        },
+        {
+          "index": 8,
+          "title": "Chapter VIII - Profession of Soeur Therese",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_08_thereseoflisieux.mp3",
+          "durationSec": 1903,
+          "durationLabel": "31:43"
+        },
+        {
+          "index": 9,
+          "title": "Chapter IX - The Night of the Soul",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_09_thereseoflisieux.mp3",
+          "durationSec": 2425,
+          "durationLabel": "40:25"
+        },
+        {
+          "index": 10,
+          "title": "Chapter X - The New Commandment",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_10_thereseoflisieux.mp3",
+          "durationSec": 1949,
+          "durationLabel": "32:29"
+        },
+        {
+          "index": 11,
+          "title": "Chapter XI - A Canticle of Love",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_11_thereseoflisieux.mp3",
+          "durationSec": 2301,
+          "durationLabel": "38:21"
+        },
+        {
+          "index": 12,
+          "title": "Epilogue",
+          "mp3Url": "https://archive.org/download/story_of_a_soul_ab_librivox/storyofasoul_12_thereseoflisieux.mp3",
+          "durationSec": 3415,
+          "durationLabel": "56:55"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/story-of-a-soul.jpg",
+        "title": "Trompe-l'Oeil Still Life with a Flower Garland and a Curtain",
+        "artist": "Adriaen van der Spelt",
+        "date": "1658",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/66042",
+        "remoteUrl": "https://www.artic.edu/iiif/2/4a04138f-43d8-cd9f-5ac4-478cd8828210/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/16772",
+      "textSectionCount": 12,
+      "quotes": [
+        {
+          "text": "I will spend my Heaven in doing good upon earth. I will let fall a shower of roses.",
+          "chapterHint": "Last Conversations"
+        },
+        {
+          "text": "For me, prayer is an aspiration of the heart, it is a simple glance directed to heaven.",
+          "chapterHint": "Manuscript C"
+        },
+        {
+          "text": "In the heart of the Church, my Mother, I will be Love.",
+          "chapterHint": "Manuscript B"
+        },
+        {
+          "text": "Our Lord does not look so much at the greatness of our actions, nor even at their difficulty, as at the love with which we do them.",
+          "chapterHint": "Manuscript A"
+        },
+        {
+          "text": "I choose all! I do not wish to be a saint by halves.",
+          "chapterHint": "Manuscript A"
+        },
+        {
+          "text": "Everything is grace.",
+          "chapterHint": "Last Words"
+        },
+        {
+          "text": "You know well enough that Our Lord does not look so much at the greatness of our actions as at the love with which we do them.",
+          "chapterHint": "The Little Way"
+        }
+      ],
+      "relatedSaintId": "therese-of-lisieux",
+      "relatedQuestionSlug": "st-therese-of-lisieux-little-way"
+    },
+    {
+      "slug": "introduction-to-the-devout-life",
+      "title": "Introduction to the Devout Life",
+      "author": "St. Francis de Sales",
+      "region": "Savoy & Geneva (France / Switzerland)",
+      "century": "17th Century (1609)",
+      "feastDay": "January 24",
+      "filters": [
+        "5–10 Min Reflections",
+        "Saints & Doctors"
+      ],
+      "intro": "Addressed to ordinary laypeople in busy households, courts, and workplaces, St. Francis de Sales offers gentle, practical counsel on cultivating peace, patience, and authentic devotion in daily life.",
+      "narrator": "Phil Chenevert",
+      "isSoloNarrator": true,
+      "editionTitle": "Introduction to the Devout Life",
+      "iaIdentifier": "introductiontothedevoutlife_1709_librivox",
+      "librivoxUrl": "https://archive.org/details/introductiontothedevoutlife_1709_librivox",
+      "archiveUrl": "https://archive.org/details/introductiontothedevoutlife_1709_librivox",
+      "totalDurationSec": 36643,
+      "totalDurationLabel": "10:10:43",
+      "chapterCount": 120,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Preface by the Author",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_000_desales.mp3",
+          "durationSec": 771,
+          "durationLabel": "12:51"
+        },
+        {
+          "index": 1,
+          "title": "Part I COUNSELS FOR THE SOUL'S GUIDANCE Ch 1: What True Devotion is",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_001_desales.mp3",
+          "durationSec": 350,
+          "durationLabel": "5:50"
+        },
+        {
+          "index": 2,
+          "title": "Part 1 Ch 2. The Nature and Excellence of Devotion..",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_002_desales.mp3",
+          "durationSec": 313,
+          "durationLabel": "5:13"
+        },
+        {
+          "index": 3,
+          "title": "Part 1 Ch 3 Devotion is suitable to every Vocation and Profession",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_003_desales.mp3",
+          "durationSec": 279,
+          "durationLabel": "4:39"
+        },
+        {
+          "index": 4,
+          "title": "Part 1 Ch 4.The Need of a Guide for those who would enter upon and advance in the Devout Life.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_004_desales.mp3",
+          "durationSec": 353,
+          "durationLabel": "5:53"
+        },
+        {
+          "index": 5,
+          "title": "Part 1 Ch 5. The First Step must be Purifying the Soul.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_005_desales.mp3",
+          "durationSec": 278,
+          "durationLabel": "4:38"
+        },
+        {
+          "index": 6,
+          "title": "Part 1 Ch 6. The First Purification, namely, from Mortal Sin.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_006_desales.mp3",
+          "durationSec": 180,
+          "durationLabel": "3:00"
+        },
+        {
+          "index": 7,
+          "title": "Part 1 Ch 7. The Second Purification, from all Sinful Affections.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_007_desales.mp3",
+          "durationSec": 227,
+          "durationLabel": "3:47"
+        },
+        {
+          "index": 8,
+          "title": "Part 1 Ch 8. How to effect this Second Purification",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_008_desales.mp3",
+          "durationSec": 246,
+          "durationLabel": "4:06"
+        },
+        {
+          "index": 9,
+          "title": "Part 1 Ch 9. First Meditation Of the End for which we were Created",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_009_desales.mp3",
+          "durationSec": 233,
+          "durationLabel": "3:53"
+        },
+        {
+          "index": 10,
+          "title": "Part 1 Ch 10. Second Meditation-Of the End for which we were Created",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_010_desales.mp3",
+          "durationSec": 234,
+          "durationLabel": "3:54"
+        },
+        {
+          "index": 11,
+          "title": "Part 1 Ch 11. Third Meditation - On the Gifts of God.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_011_desales.mp3",
+          "durationSec": 222,
+          "durationLabel": "3:42"
+        },
+        {
+          "index": 12,
+          "title": "Part 1 Ch 12. Fourth Meditation.- On Sin",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_012_desales.mp3",
+          "durationSec": 280,
+          "durationLabel": "4:40"
+        },
+        {
+          "index": 13,
+          "title": "Part 1 Ch 13. Fifth Meditation - Of Death",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_013_desales.mp3",
+          "durationSec": 332,
+          "durationLabel": "5:32"
+        },
+        {
+          "index": 14,
+          "title": "Part 1 Ch 14 - Sixth Meditation - Of Judgment",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_014_desales.mp3",
+          "durationSec": 307,
+          "durationLabel": "5:07"
+        },
+        {
+          "index": 15,
+          "title": "Part 1 Ch. 15 - Seventh Meditation - Of Hell",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_015_desales.mp3",
+          "durationSec": 230,
+          "durationLabel": "3:50"
+        },
+        {
+          "index": 16,
+          "title": "Part 1 Ch. 16 - Eighth Meditation - On Paradise",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_016_desales.mp3",
+          "durationSec": 255,
+          "durationLabel": "4:15"
+        },
+        {
+          "index": 17,
+          "title": "Part 1 Ch. 17 - Ninth Meditation - On the Choice Between Heaven and Hell",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_017_desales.mp3",
+          "durationSec": 220,
+          "durationLabel": "3:40"
+        },
+        {
+          "index": 18,
+          "title": "Part 1 Ch 18 - Tenth Meditation - How the Soul chooses the Devout Life.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_018_desales.mp3",
+          "durationSec": 261,
+          "durationLabel": "4:21"
+        },
+        {
+          "index": 19,
+          "title": "Part 1 Ch 19 - How to make a General Confession.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_019_desales.mp3",
+          "durationSec": 167,
+          "durationLabel": "2:47"
+        },
+        {
+          "index": 20,
+          "title": "Part 1 Ch 20 - A hearty Protest made with the object of confirming the Soul’s resolution to serve God, as a conclusion to its acts of Penitence.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_020_desales.mp3",
+          "durationSec": 293,
+          "durationLabel": "4:53"
+        },
+        {
+          "index": 21,
+          "title": "Part 1 Ch 21 - Conclusion of this First Purification.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_021_desales.mp3",
+          "durationSec": 152,
+          "durationLabel": "2:32"
+        },
+        {
+          "index": 22,
+          "title": "Part 1 Ch 22 - The Necessity of Purging away all tendency to Venial Sins.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_022_desales.mp3",
+          "durationSec": 277,
+          "durationLabel": "4:37"
+        },
+        {
+          "index": 23,
+          "title": "Part 1 Ch 23 - It is needful to put away all Inclination for Useless and Dangerous Things.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_023_desales.mp3",
+          "durationSec": 169,
+          "durationLabel": "2:49"
+        },
+        {
+          "index": 24,
+          "title": "Part 1 Ch 24 - All Evil Inclinations must be purged away.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_024_desales.mp3",
+          "durationSec": 145,
+          "durationLabel": "2:25"
+        },
+        {
+          "index": 25,
+          "title": "Part 2 COUNCILS ON THE NECESSITY OF UPLIFTING THE SOUL TO GOD - Ch 1 - The Necessity of Prayer.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_025_desales.mp3",
+          "durationSec": 331,
+          "durationLabel": "5:31"
+        },
+        {
+          "index": 26,
+          "title": "Part 2 Ch 2 - A short Method of Meditation. And first, the Presence of God, the First Point of Preparation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_026_desales.mp3",
+          "durationSec": 288,
+          "durationLabel": "4:48"
+        },
+        {
+          "index": 27,
+          "title": "Part 2 Ch 3 - Invocation, the Second Point of Preparation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_027_desales.mp3",
+          "durationSec": 94,
+          "durationLabel": "1:34"
+        },
+        {
+          "index": 28,
+          "title": "Part 2 Ch 4 - the Third Point of Preparation, representing the Mystery to be meditated to Your Imagination.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_028_desales.mp3",
+          "durationSec": 143,
+          "durationLabel": "2:23"
+        },
+        {
+          "index": 29,
+          "title": "Part 2 Ch 5 - Considerations, the Second Part of Meditation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_029_desales.mp3",
+          "durationSec": 100,
+          "durationLabel": "1:40"
+        },
+        {
+          "index": 30,
+          "title": "Part 2 Ch 6 - The Third Part of Meditation, Affections and Resolutions.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_030_desales.mp3",
+          "durationSec": 123,
+          "durationLabel": "2:03"
+        },
+        {
+          "index": 31,
+          "title": "Part 2 Ch 7 - The Conclusion and Spiritual Bouquet",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_031_desales.mp3",
+          "durationSec": 124,
+          "durationLabel": "2:04"
+        },
+        {
+          "index": 32,
+          "title": "Part 2 Ch 8 - Some Useful Hints as to Meditation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_032_desales.mp3",
+          "durationSec": 310,
+          "durationLabel": "5:10"
+        },
+        {
+          "index": 33,
+          "title": "Part 2 Ch 9 - Concerning Dryness in Meditation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_033_desales.mp3",
+          "durationSec": 168,
+          "durationLabel": "2:48"
+        },
+        {
+          "index": 34,
+          "title": "Part 2 Ch 10 - Morning Prayer.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_034_desales.mp3",
+          "durationSec": 196,
+          "durationLabel": "3:16"
+        },
+        {
+          "index": 35,
+          "title": "Part 2 Ch 11 - Evening Prayer and Examination of Conscience",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_035_desales.mp3",
+          "durationSec": 124,
+          "durationLabel": "2:04"
+        },
+        {
+          "index": 36,
+          "title": "Part 2 Ch 12 - On Spiritual Retirement.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_036_desales.mp3",
+          "durationSec": 265,
+          "durationLabel": "4:25"
+        },
+        {
+          "index": 37,
+          "title": "Part 2 Ch 13 - Aspirations, Ejaculatory Prayer and Holy Thoughts.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_037_desales.mp3",
+          "durationSec": 596,
+          "durationLabel": "9:56"
+        },
+        {
+          "index": 38,
+          "title": "Part 2 Ch 14 - Of Holy Communion, and how to join in it.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_038_desales.mp3",
+          "durationSec": 270,
+          "durationLabel": "4:30"
+        },
+        {
+          "index": 39,
+          "title": "Part 2 Ch 15 - Of the other Public Offices of the Church.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_039_desales.mp3",
+          "durationSec": 134,
+          "durationLabel": "2:14"
+        },
+        {
+          "index": 40,
+          "title": "Part 2 Ch 16 - How the Saints are united to us.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_040_desales.mp3",
+          "durationSec": 182,
+          "durationLabel": "3:02"
+        },
+        {
+          "index": 41,
+          "title": "Part 2 Ch 17 - How to Hear and Read God’s Word.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_041_desales.mp3",
+          "durationSec": 146,
+          "durationLabel": "2:26"
+        },
+        {
+          "index": 42,
+          "title": "Part 2 Ch 18 - How to receive Inspirations.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_042_desales.mp3",
+          "durationSec": 326,
+          "durationLabel": "5:26"
+        },
+        {
+          "index": 43,
+          "title": "Part 2 Ch 19 - On Confession",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_043_desales.mp3",
+          "durationSec": 415,
+          "durationLabel": "6:55"
+        },
+        {
+          "index": 44,
+          "title": "Part 2 Ch 20 - Of Frequent Communion.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_044_desales.mp3",
+          "durationSec": 346,
+          "durationLabel": "5:46"
+        },
+        {
+          "index": 45,
+          "title": "Part 2 Ch 21 - How to Communicate.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_045_desales.mp3",
+          "durationSec": 269,
+          "durationLabel": "4:29"
+        },
+        {
+          "index": 46,
+          "title": "Part 3 THE PRACTICE OF VIRTUE - Ch 1 - How to select that which we should chiefly Practice.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_046_desales.mp3",
+          "durationSec": 609,
+          "durationLabel": "10:09"
+        },
+        {
+          "index": 47,
+          "title": "Part 3 Ch 2 - The same Subject continued.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_047_desales.mp3",
+          "durationSec": 505,
+          "durationLabel": "8:25"
+        },
+        {
+          "index": 48,
+          "title": "Part 3 Ch 3 - On Patience.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_048_desales.mp3",
+          "durationSec": 645,
+          "durationLabel": "10:45"
+        },
+        {
+          "index": 49,
+          "title": "Part 3 Ch 4 - On Greater Humility",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_049_desales.mp3",
+          "durationSec": 418,
+          "durationLabel": "6:58"
+        },
+        {
+          "index": 50,
+          "title": "Part 3 Ch 5 - On Interior Humility.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_050_desales.mp3",
+          "durationSec": 656,
+          "durationLabel": "10:56"
+        },
+        {
+          "index": 51,
+          "title": "Part 3 Ch 6 - Humility makes us rejoice in our own Abjection.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_051_desales.mp3",
+          "durationSec": 492,
+          "durationLabel": "8:12"
+        },
+        {
+          "index": 52,
+          "title": "Part 3 Ch 7 - How to combine due care for a Good Reputation with Humility",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_052_desales.mp3",
+          "durationSec": 523,
+          "durationLabel": "8:43"
+        },
+        {
+          "index": 53,
+          "title": "Part 3 Ch 8 - Gentleness towards others and Remedies against Anger.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_053_desales.mp3",
+          "durationSec": 564,
+          "durationLabel": "9:24"
+        },
+        {
+          "index": 54,
+          "title": "Part 3 Ch 9 - On Gentleness towards Ourselves",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_054_desales.mp3",
+          "durationSec": 322,
+          "durationLabel": "5:22"
+        },
+        {
+          "index": 55,
+          "title": "Part 3 Ch 10 - We must attend to the Business of Life carefully, but without Eagerness or Over-anxiety.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_055_desales.mp3",
+          "durationSec": 354,
+          "durationLabel": "5:54"
+        },
+        {
+          "index": 56,
+          "title": "Part 3 Ch 11 - On Obedience.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_056_desales.mp3",
+          "durationSec": 401,
+          "durationLabel": "6:41"
+        },
+        {
+          "index": 57,
+          "title": "Part 3 Ch 12 - On Purity.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_057_desales.mp3",
+          "durationSec": 239,
+          "durationLabel": "3:59"
+        },
+        {
+          "index": 58,
+          "title": "Part 3 Ch 13 - How to maintain Purity.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_058_desales.mp3",
+          "durationSec": 261,
+          "durationLabel": "4:21"
+        },
+        {
+          "index": 59,
+          "title": "Part 3 Ch 14 - On Poverty of Spirit amid Riches.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_059_desales.mp3",
+          "durationSec": 357,
+          "durationLabel": "5:57"
+        },
+        {
+          "index": 60,
+          "title": "Part 3 Ch 15 - How to exercise real Poverty, although actually Rich.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_060_desales.mp3",
+          "durationSec": 507,
+          "durationLabel": "8:27"
+        },
+        {
+          "index": 61,
+          "title": "Part 3 Ch 16 - How to possess a rich Spirit amid real Poverty.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_061_desales.mp3",
+          "durationSec": 253,
+          "durationLabel": "4:13"
+        },
+        {
+          "index": 62,
+          "title": "Part 3 Ch 17 - On Friendship: Evil and Frivolous Friendship.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_062_desales.mp3",
+          "durationSec": 273,
+          "durationLabel": "4:33"
+        },
+        {
+          "index": 63,
+          "title": "Part 3 Ch 18 - On Frivolous Attachments",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_063_desales.mp3",
+          "durationSec": 362,
+          "durationLabel": "6:02"
+        },
+        {
+          "index": 64,
+          "title": "Part 3 Ch 19 - Of Real Friendship.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_064_desales.mp3",
+          "durationSec": 360,
+          "durationLabel": "6:00"
+        },
+        {
+          "index": 65,
+          "title": "Part 3 Ch 20 - Of the Difference between True and False Friendship.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_065_desales.mp3",
+          "durationSec": 268,
+          "durationLabel": "4:28"
+        },
+        {
+          "index": 66,
+          "title": "Part 3 Ch 21 - Remedies against Evil Friendships.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_066_desales.mp3",
+          "durationSec": 427,
+          "durationLabel": "7:07"
+        },
+        {
+          "index": 67,
+          "title": "Part 3 Ch 22 - Further Advice concerning Intimacies.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_067_desales.mp3",
+          "durationSec": 298,
+          "durationLabel": "4:58"
+        },
+        {
+          "index": 68,
+          "title": "Part 3 Ch 23 - On The Practice of Bodily Mortification.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_068_desales.mp3",
+          "durationSec": 645,
+          "durationLabel": "10:45"
+        },
+        {
+          "index": 69,
+          "title": "Part 3 Ch 24 - Of Society and Solitude.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_069_desales.mp3",
+          "durationSec": 391,
+          "durationLabel": "6:31"
+        },
+        {
+          "index": 70,
+          "title": "Part 3 Ch 25 - On Modesty in Dress.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_070_desales.mp3",
+          "durationSec": 288,
+          "durationLabel": "4:48"
+        },
+        {
+          "index": 71,
+          "title": "Part 3 Ch 26 - Of Conversation; and, first, how to Speak of God",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_071_desales.mp3",
+          "durationSec": 195,
+          "durationLabel": "3:15"
+        },
+        {
+          "index": 72,
+          "title": "Part 3 Ch 27 - Of Unseemly Words, and the Respect due to Others.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_072_desales.mp3",
+          "durationSec": 304,
+          "durationLabel": "5:04"
+        },
+        {
+          "index": 73,
+          "title": "Part 3 Ch 28 - Of Hasty Judgments.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_073_desales.mp3",
+          "durationSec": 710,
+          "durationLabel": "11:50"
+        },
+        {
+          "index": 74,
+          "title": "Part 3 Ch 29 - On Slander.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_074_desales.mp3",
+          "durationSec": 747,
+          "durationLabel": "12:27"
+        },
+        {
+          "index": 75,
+          "title": "Part 3 Ch 30 - Further Counsels as to Conversation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_075_desales.mp3",
+          "durationSec": 297,
+          "durationLabel": "4:57"
+        },
+        {
+          "index": 76,
+          "title": "Part 3 Ch 31 - Of Amusements and Recreations: what are allowable.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_076_desales.mp3",
+          "durationSec": 213,
+          "durationLabel": "3:33"
+        },
+        {
+          "index": 77,
+          "title": "Part 3 Ch 32 - Of Forbidden Amusements.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_077_desales.mp3",
+          "durationSec": 153,
+          "durationLabel": "2:33"
+        },
+        {
+          "index": 78,
+          "title": "Part 3 Ch 33 - Of Balls, and other Lawful but Dangerous Amusements.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_078_desales.mp3",
+          "durationSec": 376,
+          "durationLabel": "6:16"
+        },
+        {
+          "index": 79,
+          "title": "Part 3 Ch 34 - When to use such Amusements rightly.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_079_desales.mp3",
+          "durationSec": 171,
+          "durationLabel": "2:51"
+        },
+        {
+          "index": 80,
+          "title": "Part 3 Ch 35 - We must be Faithful in Things Great and Small.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_080_desales.mp3",
+          "durationSec": 372,
+          "durationLabel": "6:12"
+        },
+        {
+          "index": 81,
+          "title": "Part 3 Ch 36 - Of a Well-Balanced, Reasonable Mind.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_081_desales.mp3",
+          "durationSec": 281,
+          "durationLabel": "4:41"
+        },
+        {
+          "index": 82,
+          "title": "Part 3 Ch 37 - Of Wishes.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_082_desales.mp3",
+          "durationSec": 311,
+          "durationLabel": "5:11"
+        },
+        {
+          "index": 83,
+          "title": "Part 3 Ch 38 - Counsels to Married People.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_083_desales.mp3",
+          "durationSec": 859,
+          "durationLabel": "14:19"
+        },
+        {
+          "index": 84,
+          "title": "Part 3 Ch 39 - The Sanctity of the Marriage Bed.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_084_desales.mp3",
+          "durationSec": 120,
+          "durationLabel": "2:00"
+        },
+        {
+          "index": 85,
+          "title": "Part 3 Ch 40 - Counsels to Widows.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_085_desales.mp3",
+          "durationSec": 589,
+          "durationLabel": "9:49"
+        },
+        {
+          "index": 86,
+          "title": "Part 3 Ch 41 - One Word to Maidens.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_086_desales.mp3",
+          "durationSec": 102,
+          "durationLabel": "1:42"
+        },
+        {
+          "index": 87,
+          "title": "Part 4 CONCERNING ORDINARY TEMPTATIONS - Ch 1 We must not trifle with the Words of Worldly Wisdom.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_087_desales.mp3",
+          "durationSec": 436,
+          "durationLabel": "7:16"
+        },
+        {
+          "index": 88,
+          "title": "Part 4 Ch 2 - The need of a Good Courage",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_088_desales.mp3",
+          "durationSec": 227,
+          "durationLabel": "3:47"
+        },
+        {
+          "index": 89,
+          "title": "Part 4 Ch 3 - Of Temptations, and the difference between experiencing them and consenting to them.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_089_desales.mp3",
+          "durationSec": 401,
+          "durationLabel": "6:41"
+        },
+        {
+          "index": 90,
+          "title": "Part 4 Ch 4 - Two striking Illustrations of the same",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_090_desales.mp3",
+          "durationSec": 214,
+          "durationLabel": "3:34"
+        },
+        {
+          "index": 91,
+          "title": "Part 4 Ch 5 - Encouragement for the Tempted Soul.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_091_desales.mp3",
+          "durationSec": 200,
+          "durationLabel": "3:20"
+        },
+        {
+          "index": 92,
+          "title": "Part 4 Ch 6 - When Temptation and Delectation are Sin.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_092_desales.mp3",
+          "durationSec": 316,
+          "durationLabel": "5:16"
+        },
+        {
+          "index": 93,
+          "title": "Part 4 Ch 7 - Remedies for Great Occasions.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_093_desales.mp3",
+          "durationSec": 285,
+          "durationLabel": "4:45"
+        },
+        {
+          "index": 94,
+          "title": "Part 4 Ch 8 - How to resist Minor Temptations.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_094_desales.mp3",
+          "durationSec": 159,
+          "durationLabel": "2:39"
+        },
+        {
+          "index": 95,
+          "title": "Part 4 Ch 9 - How remedy Minor Temptations.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_095_desales.mp3",
+          "durationSec": 174,
+          "durationLabel": "2:54"
+        },
+        {
+          "index": 96,
+          "title": "Part 4 Ch 10 - How to strengthen the Heart against Temptation.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_096_desales.mp3",
+          "durationSec": 179,
+          "durationLabel": "2:59"
+        },
+        {
+          "index": 97,
+          "title": "Part 4 Ch 11 - Anxiety of Mind.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_097_desales.mp3",
+          "durationSec": 343,
+          "durationLabel": "5:43"
+        },
+        {
+          "index": 98,
+          "title": "Part 4 Ch 12 - Of Sadness and Sorrow.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_098_desales.mp3",
+          "durationSec": 316,
+          "durationLabel": "5:16"
+        },
+        {
+          "index": 99,
+          "title": "Part 4 Ch 13 - Of Spiritual and Sensible Consolations, and how to receive them.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_099_desales.mp3",
+          "durationSec": 888,
+          "durationLabel": "14:48"
+        },
+        {
+          "index": 100,
+          "title": "Part 4 Ch 14 - Of Dryness and Spiritual Barrenness",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_100_desales.mp3",
+          "durationSec": 626,
+          "durationLabel": "10:26"
+        },
+        {
+          "index": 101,
+          "title": "Part 4 Ch 15 - An Illustration.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_101_desales.mp3",
+          "durationSec": 437,
+          "durationLabel": "7:17"
+        },
+        {
+          "index": 102,
+          "title": "Part 5 PRACTICES FOR RENEWING AND CONFIRMING THE SOUL IN DEVOTION. Ch 1 - It is well yearly to renew Good Resolutions by means of the following Exercises.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_102_desales.mp3",
+          "durationSec": 190,
+          "durationLabel": "3:10"
+        },
+        {
+          "index": 103,
+          "title": "Part 5 Ch 2 - Meditation on the Benefit conferred on us by God in calling us to His Service.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_103_desales.mp3",
+          "durationSec": 298,
+          "durationLabel": "4:58"
+        },
+        {
+          "index": 104,
+          "title": "Part 5 Ch 3 - Examination of the Soul as to its Progress in the Devout Life",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_104_desales.mp3",
+          "durationSec": 273,
+          "durationLabel": "4:33"
+        },
+        {
+          "index": 105,
+          "title": "Part 5 Ch 4 - Examination of the Soul’s Condition as regards God.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_105_desales.mp3",
+          "durationSec": 408,
+          "durationLabel": "6:48"
+        },
+        {
+          "index": 106,
+          "title": "Part 5 Ch 5 - Examination of your Condition as regards yourself.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_106_desales.mp3",
+          "durationSec": 206,
+          "durationLabel": "3:26"
+        },
+        {
+          "index": 107,
+          "title": "Part 5 Ch 6 - Examination of the Soul’s Condition as regards our Neighbour.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_107_desales.mp3",
+          "durationSec": 119,
+          "durationLabel": "1:59"
+        },
+        {
+          "index": 108,
+          "title": "Part 5 Ch 7 - Examination as to the Affectations of the Soul.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_108_desales.mp3",
+          "durationSec": 213,
+          "durationLabel": "3:33"
+        },
+        {
+          "index": 109,
+          "title": "Part 5 Ch 8 - The Affections to be excited after such Examination.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_109_desales.mp3",
+          "durationSec": 126,
+          "durationLabel": "2:06"
+        },
+        {
+          "index": 110,
+          "title": "Part 5 Ch 9 - Reflections suitable to the renewal of Good Resolutions.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_110_desales.mp3",
+          "durationSec": 87,
+          "durationLabel": "1:27"
+        },
+        {
+          "index": 111,
+          "title": "Part 5 Ch 10 - First Consideration—of the Worth of Souls.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_111_desales.mp3",
+          "durationSec": 201,
+          "durationLabel": "3:21"
+        },
+        {
+          "index": 112,
+          "title": "Part 5 Ch 11 - Second Consideration—on the Excellence of Virtue.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_112_desales.mp3",
+          "durationSec": 137,
+          "durationLabel": "2:17"
+        },
+        {
+          "index": 113,
+          "title": "Part 5 Ch 12 - The Example of the Saints.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_113_desales.mp3",
+          "durationSec": 126,
+          "durationLabel": "2:06"
+        },
+        {
+          "index": 114,
+          "title": "Part 5 Ch 13 - The Love which Jesus Christ bears to us.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_114_desales.mp3",
+          "durationSec": 226,
+          "durationLabel": "3:46"
+        },
+        {
+          "index": 115,
+          "title": "Part 5 Ch 14 - The Eternal Love of God for us.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_115_desales.mp3",
+          "durationSec": 120,
+          "durationLabel": "2:00"
+        },
+        {
+          "index": 116,
+          "title": "Part 5 Ch 15 - General Affections which should result from these Considerations, and Conclusion of the Exercise.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_116_desales.mp3",
+          "durationSec": 165,
+          "durationLabel": "2:45"
+        },
+        {
+          "index": 117,
+          "title": "Part 5 Ch 16 - The Impressions which should remain after this Exercise.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_117_desales.mp3",
+          "durationSec": 126,
+          "durationLabel": "2:06"
+        },
+        {
+          "index": 118,
+          "title": "Part 5 Ch 17 - An Answer to Two Objections which may be made to this Book.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_118_desales.mp3",
+          "durationSec": 217,
+          "durationLabel": "3:37"
+        },
+        {
+          "index": 119,
+          "title": "Part 5 Ch 18 - Three Important and Final Counsels.",
+          "mp3Url": "https://archive.org/download/introductiontothedevoutlife_1709_librivox/introductiontothedevoutlife_119_desales.mp3",
+          "durationSec": 262,
+          "durationLabel": "4:22"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/introduction-to-the-devout-life.jpg",
+        "title": "The Terrace",
+        "artist": "Dutch",
+        "date": "c. 1660",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/62460",
+        "remoteUrl": "https://www.artic.edu/iiif/2/086f1a92-1a07-1805-3321-d238009fcda0/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/40202",
+      "textSectionCount": 15,
+      "quotes": [
+        {
+          "text": "Wherever we may be, we can and should aspire to the perfect life.",
+          "chapterHint": "Part I, Chapter 3"
+        },
+        {
+          "text": "Be patient with everyone, but above all with yourself.",
+          "chapterHint": "Part III, Chapter 9"
+        },
+        {
+          "text": "A half-hour’s meditation each day is essential, except when you are busy. Then a full hour is needed.",
+          "chapterHint": "Part II (Tradition)"
+        },
+        {
+          "text": "Do not lose your inward peace for anything whatsoever, even if your whole world seems upset.",
+          "chapterHint": "Part III, Chapter 2"
+        },
+        {
+          "text": "True devotion adorns the soul and makes service and duty agreeable.",
+          "chapterHint": "Part I, Chapter 1"
+        },
+        {
+          "text": "Have patience with all things, but chiefly have patience with yourself.",
+          "chapterHint": "Part III, Chapter 9"
+        },
+        {
+          "text": "Every calling requires a different expression of devotion, suited to its duties and state of life.",
+          "chapterHint": "Part I, Chapter 3"
+        }
+      ],
+      "relatedSaintId": "francis-de-sales",
+      "relatedQuestionSlug": "st-francis-de-sales-anxiety-and-worry"
+    },
+    {
+      "slug": "the-interior-castle",
+      "title": "The Interior Castle",
+      "author": "St. Teresa of Ávila",
+      "region": "Castile, Spain",
+      "century": "16th Century (1577)",
+      "feastDay": "October 15",
+      "filters": [
+        "Saints & Doctors",
+        "Bedtime Stillness"
+      ],
+      "intro": "Composed in just a few months for her Carmelite sisters, St. Teresa compares the human soul to a radiant crystal castle with seven mansions — guiding the listener inward toward intimate prayer.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "The Interior Castle",
+      "iaIdentifier": "interior_castle_iq_0906_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/interior_castle_iq_0906_librivox",
+      "totalDurationSec": 25839,
+      "totalDurationLabel": "7:10:39",
+      "chapterCount": 29,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Preface, part1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_01_teresa.mp3",
+          "durationSec": 773,
+          "durationLabel": "12:53"
+        },
+        {
+          "index": 1,
+          "title": "The Preface, part 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_02_teresa.mp3",
+          "durationSec": 1013,
+          "durationLabel": "16:53"
+        },
+        {
+          "index": 2,
+          "title": "The First Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_03_teresa.mp3",
+          "durationSec": 653,
+          "durationLabel": "10:53"
+        },
+        {
+          "index": 3,
+          "title": "The First Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_04_teresa.mp3",
+          "durationSec": 1313,
+          "durationLabel": "21:53"
+        },
+        {
+          "index": 4,
+          "title": "The Second Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_05_teresa.mp3",
+          "durationSec": 955,
+          "durationLabel": "15:55"
+        },
+        {
+          "index": 5,
+          "title": "The Third Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_06_teresa.mp3",
+          "durationSec": 756,
+          "durationLabel": "12:36"
+        },
+        {
+          "index": 6,
+          "title": "The Third Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_07_teresa.mp3",
+          "durationSec": 997,
+          "durationLabel": "16:37"
+        },
+        {
+          "index": 7,
+          "title": "The Fourth Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_08_teresa.mp3",
+          "durationSec": 902,
+          "durationLabel": "15:02"
+        },
+        {
+          "index": 8,
+          "title": "The Fourth Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_09_teresa.mp3",
+          "durationSec": 653,
+          "durationLabel": "10:53"
+        },
+        {
+          "index": 9,
+          "title": "The Fourth Mansion, Chapter 3",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_10_teresa.mp3",
+          "durationSec": 1117,
+          "durationLabel": "18:37"
+        },
+        {
+          "index": 10,
+          "title": "The Fifth Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_11_teresa.mp3",
+          "durationSec": 850,
+          "durationLabel": "14:10"
+        },
+        {
+          "index": 11,
+          "title": "The Fifth Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_12_teresa.mp3",
+          "durationSec": 970,
+          "durationLabel": "16:10"
+        },
+        {
+          "index": 12,
+          "title": "The Fifth Mansion, Chapter 3",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_13_teresa.mp3",
+          "durationSec": 824,
+          "durationLabel": "13:44"
+        },
+        {
+          "index": 13,
+          "title": "The Fifth Mansion, Chapter 4",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_14_teresa.mp3",
+          "durationSec": 715,
+          "durationLabel": "11:55"
+        },
+        {
+          "index": 14,
+          "title": "The Sixth Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_15_teresa.mp3",
+          "durationSec": 976,
+          "durationLabel": "16:16"
+        },
+        {
+          "index": 15,
+          "title": "The Sixth Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_16_teresa.mp3",
+          "durationSec": 635,
+          "durationLabel": "10:35"
+        },
+        {
+          "index": 16,
+          "title": "The Sixth Mansion, Chapter 3",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_17_teresa.mp3",
+          "durationSec": 1125,
+          "durationLabel": "18:45"
+        },
+        {
+          "index": 17,
+          "title": "The Sixth Mansion, Chapter 4",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_18_teresa.mp3",
+          "durationSec": 1051,
+          "durationLabel": "17:31"
+        },
+        {
+          "index": 18,
+          "title": "The Sixth Mansion, Chapter 5",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_19_teresa.mp3",
+          "durationSec": 725,
+          "durationLabel": "12:05"
+        },
+        {
+          "index": 19,
+          "title": "The Sixth Mansion, Chapter 6",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_20_teresa.mp3",
+          "durationSec": 917,
+          "durationLabel": "15:17"
+        },
+        {
+          "index": 20,
+          "title": "The Sixth Mansion, Chapter 7",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_21_teresa.mp3",
+          "durationSec": 1128,
+          "durationLabel": "18:48"
+        },
+        {
+          "index": 21,
+          "title": "The Sixth Mansion, Chapter 8",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_22_teresa.mp3",
+          "durationSec": 814,
+          "durationLabel": "13:34"
+        },
+        {
+          "index": 22,
+          "title": "The Sixth Mansion, Chapter 9",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_23_teresa.mp3",
+          "durationSec": 1087,
+          "durationLabel": "18:07"
+        },
+        {
+          "index": 23,
+          "title": "The Sixth Mansion, Chapter 10",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_24_teresa.mp3",
+          "durationSec": 457,
+          "durationLabel": "7:37"
+        },
+        {
+          "index": 24,
+          "title": "The Sixth Mansion, Chapter 11",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_25_teresa.mp3",
+          "durationSec": 782,
+          "durationLabel": "13:02"
+        },
+        {
+          "index": 25,
+          "title": "The Seventh Mansion, Chapter 1",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_26_teresa.mp3",
+          "durationSec": 719,
+          "durationLabel": "11:59"
+        },
+        {
+          "index": 26,
+          "title": "The Seventh Mansion, Chapter 2",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_27_teresa.mp3",
+          "durationSec": 827,
+          "durationLabel": "13:47"
+        },
+        {
+          "index": 27,
+          "title": "The Seventh Mansion, Chapter 3",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_28_teresa.mp3",
+          "durationSec": 865,
+          "durationLabel": "14:25"
+        },
+        {
+          "index": 28,
+          "title": "The Seventh Mansion, Chapter 4",
+          "mp3Url": "https://archive.org/download/interior_castle_iq_0906_librivox/interiorcastle_29_teresa.mp3",
+          "durationSec": 1240,
+          "durationLabel": "20:40"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/the-interior-castle.jpg",
+        "title": "Retable and Frontal of the Life of Christ and the Virgin",
+        "artist": "Spanish",
+        "date": "1396",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/88793",
+        "remoteUrl": "https://www.artic.edu/iiif/2/97908967-4d35-cde9-6d90-7e90d3fa1dd6/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/25663",
+      "textSectionCount": 12,
+      "quotes": [
+        {
+          "text": "The soul is like a castle made entirely out of a diamond or of very clear crystal, in which there are many rooms.",
+          "chapterHint": "First Mansions, Chapter 1"
+        },
+        {
+          "text": "Mental prayer is nothing else than an intimate sharing between friends; it means taking time frequently to be alone with Him who we know loves us.",
+          "chapterHint": "The Life / Prayer"
+        },
+        {
+          "text": "There is no need to grow wings to find Him, but only to go into solitude and look within yourself.",
+          "chapterHint": "Fourth Mansions"
+        },
+        {
+          "text": "The important thing is not to think much, but to love much; and so do that which best stirs you to love.",
+          "chapterHint": "Fourth Mansions, Chapter 1"
+        },
+        {
+          "text": "Humility must always be doing its work, like the bee making its honey in the hive.",
+          "chapterHint": "First Mansions, Chapter 2"
+        },
+        {
+          "text": "What God looks at is not the greatness of the work, but the love with which it is done.",
+          "chapterHint": "Seventh Mansions"
+        },
+        {
+          "text": "In the center of the castle dwells the King of Glory.",
+          "chapterHint": "First Mansions, Chapter 1"
+        }
+      ],
+      "relatedSaintId": "teresa-of-avila",
+      "relatedQuestionSlug": "st-teresa-of-avila-mental-prayer"
+    },
+    {
+      "slug": "orthodoxy",
+      "title": "Orthodoxy",
+      "author": "G. K. Chesterton",
+      "region": "London, England",
+      "century": "20th Century (1908)",
+      "feastDay": null,
+      "filters": [
+        "Chesterton & Stories"
+      ],
+      "intro": "Sparkling with paradox, humor, and wonder, Chesterton recounts how setting out to invent his own philosophy led him straight back to historic Christianity as the most adventurous romance on earth.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "Orthodoxy",
+      "iaIdentifier": "orthodoxy_jac_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/orthodoxy_jac_librivox",
+      "totalDurationSec": 21762,
+      "totalDurationLabel": "6:02:42",
+      "chapterCount": 17,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "Preface & Introduction In Defence of Everything Else",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_01_chesterton.mp3",
+          "durationSec": 763,
+          "durationLabel": "12:43"
+        },
+        {
+          "index": 1,
+          "title": "The Maniac, Part I",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_02a_chesterton.mp3",
+          "durationSec": 1264,
+          "durationLabel": "21:04"
+        },
+        {
+          "index": 2,
+          "title": "The Maniac, Part II",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_02b_chesterton.mp3",
+          "durationSec": 1120,
+          "durationLabel": "18:40"
+        },
+        {
+          "index": 3,
+          "title": "The Suicide of Thought, Part 1",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_03a_chesterton.mp3",
+          "durationSec": 1070,
+          "durationLabel": "17:50"
+        },
+        {
+          "index": 4,
+          "title": "The Suicide of Thought, Part II",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_03b_chesterton.mp3",
+          "durationSec": 1239,
+          "durationLabel": "20:39"
+        },
+        {
+          "index": 5,
+          "title": "The Ethics of Elfland, Part I",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_04a_chesterton.mp3",
+          "durationSec": 1646,
+          "durationLabel": "27:26"
+        },
+        {
+          "index": 6,
+          "title": "The Ethics of Elfland, Part II",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_04b_chesterton.mp3",
+          "durationSec": 1320,
+          "durationLabel": "22:00"
+        },
+        {
+          "index": 7,
+          "title": "The Flag of the World, Part I",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_05a_chesterton.mp3",
+          "durationSec": 1113,
+          "durationLabel": "18:33"
+        },
+        {
+          "index": 8,
+          "title": "The Flag of the World, Part 2",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_05b_chesterton.mp3",
+          "durationSec": 1134,
+          "durationLabel": "18:54"
+        },
+        {
+          "index": 9,
+          "title": "The Paradoxes of Christianity, Part I",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_06a_chesterton.mp3",
+          "durationSec": 1300,
+          "durationLabel": "21:40"
+        },
+        {
+          "index": 10,
+          "title": "The Paradoxes of Christianity, Part 2",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_06b_chesterton.mp3",
+          "durationSec": 1650,
+          "durationLabel": "27:30"
+        },
+        {
+          "index": 11,
+          "title": "The Eternal Revolution, Part 1",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_07a_chesterton.mp3",
+          "durationSec": 1691,
+          "durationLabel": "28:11"
+        },
+        {
+          "index": 12,
+          "title": "The Eternal Revolution, Part 2",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_07b_chesterton.mp3",
+          "durationSec": 1398,
+          "durationLabel": "23:18"
+        },
+        {
+          "index": 13,
+          "title": "The Romance of Orthodoxy, Part 1",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_08a_chesterton.mp3",
+          "durationSec": 1016,
+          "durationLabel": "16:56"
+        },
+        {
+          "index": 14,
+          "title": "The Romance of Orthodoxy, Part 2",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_08b_chesterton.mp3",
+          "durationSec": 1255,
+          "durationLabel": "20:55"
+        },
+        {
+          "index": 15,
+          "title": "Authority and the Adventurer, Part 1",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_09a_chesterton.mp3",
+          "durationSec": 1588,
+          "durationLabel": "26:28"
+        },
+        {
+          "index": 16,
+          "title": "Authority and the Adventurer, Part 2",
+          "mp3Url": "https://archive.org/download/orthodoxy_jac_librivox/orthodoxy_09b_chesterton.mp3",
+          "durationSec": 1195,
+          "durationLabel": "19:55"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/orthodoxy.jpg",
+        "title": "Waterloo Bridge, Gray Weather",
+        "artist": "Claude Monet",
+        "date": "1900",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/103139",
+        "remoteUrl": "https://www.artic.edu/iiif/2/6f61a6fc-dcd8-e801-0ad8-5f7e561d91b6/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/130",
+      "textSectionCount": 12,
+      "quotes": [
+        {
+          "text": "Angels can fly because they can take themselves lightly.",
+          "chapterHint": "Chapter IX, Authority and the Adventurer"
+        },
+        {
+          "text": "The Christian ideal has not been tried and found wanting. It has been found difficult; and left untried.",
+          "chapterHint": "Chapter III, The Suicide of Thought"
+        },
+        {
+          "text": "Tradition means giving votes to the most obscure of all classes, our ancestors. It is the democracy of the dead.",
+          "chapterHint": "Chapter IV, The Ethics of Elfland"
+        },
+        {
+          "text": "The world will never starve for want of wonders; but only for want of wonder.",
+          "chapterHint": "Chapter IV, The Ethics of Elfland"
+        },
+        {
+          "text": "Joy is the gigantic secret of the Christian.",
+          "chapterHint": "Chapter IX, Authority and the Adventurer"
+        },
+        {
+          "text": "A dead thing can go with the stream, but only a living thing can go against it.",
+          "chapterHint": "Chapter VII, The Eternal Revolution"
+        },
+        {
+          "text": "It is possible that God says every morning, “Do it again” to the sun; and every evening, “Do it again” to the moon.",
+          "chapterHint": "Chapter IV, The Ethics of Elfland"
+        }
+      ],
+      "relatedSaintId": null,
+      "relatedQuestionSlug": null
+    },
+    {
+      "slug": "the-innocence-of-father-brown",
+      "title": "The Innocence of Father Brown",
+      "author": "G. K. Chesterton",
+      "region": "England",
+      "century": "20th Century (1911)",
+      "feastDay": null,
+      "filters": [
+        "Chesterton & Stories"
+      ],
+      "intro": "Twelve timeless detective mysteries featuring the humble Catholic priest whose quiet understanding of human weakness — learned in the confessional — outwits the cleverest criminals in Europe.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "The Innocence of Father Brown",
+      "iaIdentifier": "innocence_father_brown_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/innocence_father_brown_librivox",
+      "totalDurationSec": 37409,
+      "totalDurationLabel": "10:23:29",
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "The Blue Cross",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_01_chesterton.mp3",
+          "durationSec": 3396,
+          "durationLabel": "56:36"
+        },
+        {
+          "index": 1,
+          "title": "The Secret Garden",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_02_chesterton.mp3",
+          "durationSec": 3670,
+          "durationLabel": "1:01:10"
+        },
+        {
+          "index": 2,
+          "title": "The Queer Feet",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_03_chesterton.mp3",
+          "durationSec": 3518,
+          "durationLabel": "58:38"
+        },
+        {
+          "index": 3,
+          "title": "The Flying Stars",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_04_chesterton.mp3",
+          "durationSec": 2522,
+          "durationLabel": "42:02"
+        },
+        {
+          "index": 4,
+          "title": "The Invisible Man",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_05_chesterton.mp3",
+          "durationSec": 2978,
+          "durationLabel": "49:38"
+        },
+        {
+          "index": 5,
+          "title": "The Honour of Israel Gow",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_06_chesterton.mp3",
+          "durationSec": 2566,
+          "durationLabel": "42:46"
+        },
+        {
+          "index": 6,
+          "title": "The Wrong Shape",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_07_chesterton.mp3",
+          "durationSec": 3281,
+          "durationLabel": "54:41"
+        },
+        {
+          "index": 7,
+          "title": "The Sins of Prince Saradine",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_08_chesterton.mp3",
+          "durationSec": 3694,
+          "durationLabel": "1:01:34"
+        },
+        {
+          "index": 8,
+          "title": "The Hammer of God",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_09_chesterton.mp3",
+          "durationSec": 3075,
+          "durationLabel": "51:15"
+        },
+        {
+          "index": 9,
+          "title": "The Eye of Apollo",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_10_chesterton.mp3",
+          "durationSec": 3052,
+          "durationLabel": "50:52"
+        },
+        {
+          "index": 10,
+          "title": "The Sign of the Broken Sword",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_11_chesterton.mp3",
+          "durationSec": 3133,
+          "durationLabel": "52:13"
+        },
+        {
+          "index": 11,
+          "title": "The Three Tools of Death",
+          "mp3Url": "https://archive.org/download/innocence_father_brown_librivox/innocence_of_father_brown_12_chesterton.mp3",
+          "durationSec": 2524,
+          "durationLabel": "42:04"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/the-innocence-of-father-brown.jpg",
+        "title": "Paris Street; Rainy Day",
+        "artist": "Gustave Caillebotte",
+        "date": "1877",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/20684",
+        "remoteUrl": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/204",
+      "textSectionCount": 12,
+      "quotes": [
+        {
+          "text": "You always attack reason; it’s bad theology.",
+          "chapterHint": "The Blue Cross"
+        },
+        {
+          "text": "Where does a wise man hide a leaf? In the forest.",
+          "chapterHint": "The Sign of the Broken Sword"
+        },
+        {
+          "text": "The criminal is the creative artist; the detective only the critic.",
+          "chapterHint": "The Blue Cross"
+        },
+        {
+          "text": "Just as there is no such thing as a big or little sin against God, there is no limit to His mercy.",
+          "chapterHint": "The Secret Garden"
+        },
+        {
+          "text": "I don’t think there is any sin that a man cannot commit if he thinks himself incapable of it.",
+          "chapterHint": "The Hammer of God"
+        },
+        {
+          "text": "Reason is always reasonable, even in the last limbo, in the lost borderland of things.",
+          "chapterHint": "The Blue Cross"
+        },
+        {
+          "text": "Has it never struck you that a man who does next to nothing but hear men’s real sins is not likely to be wholly unaware of human evil?",
+          "chapterHint": "The Blue Cross"
+        }
+      ],
+      "relatedSaintId": null,
+      "relatedQuestionSlug": null
+    },
+    {
+      "slug": "practice-of-the-presence-of-god",
+      "title": "The Practice of the Presence of God",
+      "author": "Brother Lawrence",
+      "region": "Paris, France",
+      "century": "17th Century (1692)",
+      "feastDay": null,
+      "filters": [
+        "5–10 Min Reflections",
+        "Bedtime Stillness"
+      ],
+      "intro": "Conversations and letters from a humble Carmelite kitchen brother who turned peeling potatoes and washing dishes into unbroken prayer — one of the shortest, gentlest classics in Christian literature.",
+      "narrator": "LibriVox Solo Reader",
+      "isSoloNarrator": true,
+      "editionTitle": "The Practice of the Presence of God",
+      "iaIdentifier": "presence_of_god_librivox",
+      "librivoxUrl": "Librivox recording of a public-domain text",
+      "archiveUrl": "https://archive.org/details/presence_of_god_librivox",
+      "totalDurationSec": 4408,
+      "totalDurationLabel": "1:13:28",
+      "chapterCount": 19,
+      "chapters": [
+        {
+          "index": 0,
+          "title": "First Conversation",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_01_lawrence.mp3",
+          "durationSec": 243,
+          "durationLabel": "4:03"
+        },
+        {
+          "index": 1,
+          "title": "Second Conversation",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_02_lawrence.mp3",
+          "durationSec": 455,
+          "durationLabel": "7:35"
+        },
+        {
+          "index": 2,
+          "title": "Third Conversation",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_03_lawrence.mp3",
+          "durationSec": 229,
+          "durationLabel": "3:49"
+        },
+        {
+          "index": 3,
+          "title": "Fourth Conversation",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_04_lawrence.mp3",
+          "durationSec": 527,
+          "durationLabel": "8:47"
+        },
+        {
+          "index": 4,
+          "title": "First Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_05_lawrence.mp3",
+          "durationSec": 213,
+          "durationLabel": "3:33"
+        },
+        {
+          "index": 5,
+          "title": "Second Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_06_lawrence.mp3",
+          "durationSec": 503,
+          "durationLabel": "8:23"
+        },
+        {
+          "index": 6,
+          "title": "Third Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_07_lawrence.mp3",
+          "durationSec": 153,
+          "durationLabel": "2:33"
+        },
+        {
+          "index": 7,
+          "title": "Fourth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_08_lawrence.mp3",
+          "durationSec": 295,
+          "durationLabel": "4:55"
+        },
+        {
+          "index": 8,
+          "title": "Fifth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_09_lawrence.mp3",
+          "durationSec": 171,
+          "durationLabel": "2:51"
+        },
+        {
+          "index": 9,
+          "title": "Sixth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_10_lawrence.mp3",
+          "durationSec": 179,
+          "durationLabel": "2:59"
+        },
+        {
+          "index": 10,
+          "title": "Seventh Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_11_lawrence.mp3",
+          "durationSec": 160,
+          "durationLabel": "2:40"
+        },
+        {
+          "index": 11,
+          "title": "Eighth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_12_lawrence.mp3",
+          "durationSec": 146,
+          "durationLabel": "2:26"
+        },
+        {
+          "index": 12,
+          "title": "Ninth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_13_lawrence.mp3",
+          "durationSec": 186,
+          "durationLabel": "3:06"
+        },
+        {
+          "index": 13,
+          "title": "Tenth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_14_lawrence.mp3",
+          "durationSec": 125,
+          "durationLabel": "2:05"
+        },
+        {
+          "index": 14,
+          "title": "Eleventh Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_15_lawrence.mp3",
+          "durationSec": 234,
+          "durationLabel": "3:54"
+        },
+        {
+          "index": 15,
+          "title": "Twelfth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_16_lawrence.mp3",
+          "durationSec": 143,
+          "durationLabel": "2:23"
+        },
+        {
+          "index": 16,
+          "title": "Thirteenth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_17_lawrence.mp3",
+          "durationSec": 141,
+          "durationLabel": "2:21"
+        },
+        {
+          "index": 17,
+          "title": "Fourteenth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_18_lawrence.mp3",
+          "durationSec": 135,
+          "durationLabel": "2:15"
+        },
+        {
+          "index": 18,
+          "title": "Fifteenth Letter",
+          "mp3Url": "https://archive.org/download/presence_of_god_librivox/practiceofpresence_19_lawrence.mp3",
+          "durationSec": 170,
+          "durationLabel": "2:50"
+        }
+      ],
+      "artwork": {
+        "url": "/images/library/practice-of-the-presence-of-god.jpg",
+        "title": "Kitchen Still Life",
+        "artist": "Paolo Antonio Barbieri",
+        "date": "c. 1640",
+        "museum": "Art Institute of Chicago",
+        "license": "CC0 / Public Domain",
+        "sourceUrl": "https://www.artic.edu/artworks/19333",
+        "remoteUrl": "https://www.artic.edu/iiif/2/29163982-8310-36bb-3530-2b5000ce7290/full/843,/0/default.jpg"
+      },
+      "gutenbergUrl": "https://www.gutenberg.org/ebooks/5657",
+      "textSectionCount": 12,
+      "quotes": [
+        {
+          "text": "The time of business does not with me differ from the time of prayer.",
+          "chapterHint": "Fourth Conversation"
+        },
+        {
+          "text": "There is not in the world a kind of life more sweet and delightful than that of a continual conversation with God.",
+          "chapterHint": "Second Letter"
+        },
+        {
+          "text": "We ought not to be weary of doing little things for the love of God, who regards not the greatness of the work, but the love with which it is performed.",
+          "chapterHint": "Eleventh Letter"
+        },
+        {
+          "text": "Let us think often that our only business in this life is to please God.",
+          "chapterHint": "Fifth Letter"
+        },
+        {
+          "text": "I flip my little omelette in the pan for the love of God.",
+          "chapterHint": "Conversations"
+        },
+        {
+          "text": "God does not ask much of us: merely a thought of Him from time to time, a little act of adoration.",
+          "chapterHint": "First Letter"
+        },
+        {
+          "text": "All that is necessary is to recognize God intimately present with us and to address ourselves to Him every moment.",
+          "chapterHint": "Seventh Letter"
+        }
+      ],
+      "relatedSaintId": null,
+      "relatedQuestionSlug": null
+    }
+  ]
+}

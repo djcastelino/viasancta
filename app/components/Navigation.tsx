@@ -11,6 +11,7 @@ const links = [
   ["/", "Home"],
   ["/discover", "Discover"],
   ["/#tours", "Pilgrimages"],
+  ["/library", "Library"],
   ["/#challenge", "Scripture"],
   ...(showPrayerSection ? [["/#spiritual-warfare", "Prayer"]] : []),
   ["/ask-the-doctors", "Doctors"],
@@ -42,6 +43,7 @@ export default function Navigation() {
               href={href}
               aria-current={
                 (href === "/" && pathname === "/") ||
+                (href === "/library" && pathname.startsWith("/library")) ||
                 (href === "/ask-the-doctors" && pathname.startsWith("/ask-the-doctors")) ||
                 (href === "/#tours" &&
                   [

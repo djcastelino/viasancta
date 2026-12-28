@@ -31,6 +31,18 @@
 - [Sacred Relics](https://www.divinepilgrim.com/sacred-relics): Historical context and veneration of iconic Christian relics
 - [Sacred Discovery](https://www.divinepilgrim.com/discover): Interactive map and sacred-place photo discovery challenge
 
+## Sacred Audio Library (Free Public-Domain Classics)
+
+- [Sacred Audio Library](https://www.divinepilgrim.com/library): Distraction-free Catholic and Christian classic listening and reading room with solo-narrator LibriVox/Internet Archive MP3s, CC0 sacred art, sleep timer, optional Web Audio ambience, tap-to-define dictionary, and 1080×1350 quote postcards
+- [The Confessions — St. Augustine of Hippo](https://www.divinepilgrim.com/library/the-confessions)
+- [The Imitation of Christ — Thomas à Kempis](https://www.divinepilgrim.com/library/the-imitation-of-christ)
+- [The Story of a Soul — St. Thérèse of Lisieux](https://www.divinepilgrim.com/library/story-of-a-soul)
+- [Introduction to the Devout Life — St. Francis de Sales](https://www.divinepilgrim.com/library/introduction-to-the-devout-life)
+- [The Interior Castle — St. Teresa of Ávila](https://www.divinepilgrim.com/library/the-interior-castle)
+- [Orthodoxy — G. K. Chesterton](https://www.divinepilgrim.com/library/orthodoxy)
+- [The Innocence of Father Brown — G. K. Chesterton](https://www.divinepilgrim.com/library/the-innocence-of-father-brown)
+- [The Practice of the Presence of God — Brother Lawrence](https://www.divinepilgrim.com/library/practice-of-the-presence-of-god)
+
 ## Doctors of the Church & Catholic Q&A
 
 - [Ask the Doctors of the Church](https://www.divinepilgrim.com/ask-the-doctors): Ask theological and spiritual questions answered strictly from verified primary writings of Augustine, Aquinas, Chrysostom, Teresa of Avila, Therese of Lisieux, Francis de Sales, Jerome, Ignatius of Antioch, Irenaeus, and more

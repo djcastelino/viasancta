@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, FileText, Sparkles } from 'lucide-react';
 import { getDoctorQuestionBySlug } from '@/app/lib/catalog';
+import { getLibraryBookByQuestionSlug } from '@/app/lib/sacredLibrary';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
 import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
 
@@ -39,6 +40,7 @@ export default async function QuestionDetailPage({
   if (!data) notFound();
 
   const { item, related } = data;
+  const libraryBook = getLibraryBookByQuestionSlug(item.slug);
 
   const canonicalUrl = `https://www.divinepilgrim.com/questions/${encodeURIComponent(item.slug)}`;
 
@@ -167,6 +169,30 @@ export default async function QuestionDetailPage({
           speakEndpoint="/api/doctors/speak"
           badgeLabel="Ask the Doctors · Claire & Andrew Podcast"
         />
+
+        {libraryBook && (
+          <section className="mt-6 rounded-2xl border border-[#e3d4b4] dark:border-[#594934] bg-[#fbf6ea] dark:bg-[#332a24] p-5 sm:p-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#866331] dark:text-[#d3b984]">
+              Full Classic Audiobook · Sacred Audio Library
+            </p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-serif text-xl font-normal text-[#342d35] dark:text-[#eee6da]">
+                  Listen to <em>{libraryBook.title}</em> by {libraryBook.author}
+                </h2>
+                <p className="mt-1 text-xs text-[#5e565d] dark:text-[#d5cbd3]">
+                  {libraryBook.chapterCount} chapters · Read-along text, dictionary &amp; shareable quotes
+                </p>
+              </div>
+              <Link
+                href={`/library/${encodeURIComponent(libraryBook.slug)}`}
+                className="inline-flex min-h-[42px] items-center rounded-xl bg-[#422d40] dark:bg-[#573c54] px-4 py-2 text-xs font-semibold text-[#f7f4ec] hover:bg-[#302430] dark:hover:bg-[#6a4a66]"
+              >
+                Open Listening Room →
+              </Link>
+            </div>
+          </section>
+        )}
 
         {item.answer && (
           <section className="mt-6 rounded-2xl border border-[#dcd5c9] dark:border-[#49404a] bg-[#fffdf8] dark:bg-[#2c2630] p-6 shadow-sm">

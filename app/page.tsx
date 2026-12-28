@@ -502,6 +502,21 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-[#dcd5c9] dark:border-[#49404a] bg-[#fbf9f2] dark:bg-[#231f25] px-6 py-5">
+            <div>
+              <p className="pilgrim-eyebrow">NEW · FREE PUBLIC-DOMAIN AUDIOBOOKS</p>
+              <p className="mt-1 font-serif text-xl text-[#342d35] dark:text-[#eee6da]">
+                Sacred Audio Library — 8 complete Catholic &amp; Christian classics
+              </p>
+            </div>
+            <Link
+              href="/library"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#422d40] dark:bg-[#573c54] px-5 text-xs font-semibold tracking-wide text-[#f7f4ec] transition hover:bg-[#302430] dark:hover:bg-[#6a4a66]"
+            >
+              <span>Open Listening Room</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
       <footer className="pilgrim-footer">
@@ -538,6 +553,7 @@ export default function Home() {
             to reflect, and to draw closer to God.
           </p>
           <div>
+            <Link href="/library">Sacred Audio Library</Link>
             <Link href="/saints">365 Saints Archive</Link>
             <Link href="/churches">Sacred Churches</Link>
             <Link href="/questions">Catholic Q&amp;A</Link>

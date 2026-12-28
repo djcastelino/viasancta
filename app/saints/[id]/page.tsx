@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Compass, Globe, MapPin, Quote, Sparkles } from 'lucide-react';
 import { getSaintDetail } from '@/app/lib/catalog';
+import { getLibraryBookBySaintId } from '@/app/lib/sacredLibrary';
 import PodcastDiscussionPlayer from '@/app/components/PodcastDiscussionPlayer';
 import SavePilgrimageButton from '@/app/components/SavePilgrimageButton';
 import ShareSaintCardButton from '@/app/components/ShareSaintCardButton';
@@ -47,6 +48,7 @@ export default async function SaintDetailPage({
   if (!data) notFound();
 
   const { saint, related } = data;
+  const libraryBook = getLibraryBookBySaintId(saint.id);
   const facts = saint.stops
     .map((s) => s.didYouKnowHighlight)
     .filter((x): x is string => Boolean(x && x.trim()))
@@ -224,6 +226,30 @@ export default async function SaintDetailPage({
           quote={firstQuote}
           summary={saint.completionSummary || saint.trailSubtitle}
         />
+
+        {libraryBook && (
+          <section className="mt-6 rounded-2xl border border-[#e3d4b4] dark:border-[#594934] bg-[#fbf6ea] dark:bg-[#332a24] p-5 sm:p-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#866331] dark:text-[#d3b984]">
+              Sacred Audio Library · Free Public-Domain Audiobook
+            </p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-serif text-xl font-normal text-[#342d35] dark:text-[#eee6da]">
+                  Listen to <em>{libraryBook.title}</em>
+                </h2>
+                <p className="mt-1 text-xs text-[#5e565d] dark:text-[#d5cbd3]">
+                  {libraryBook.chapterCount} audio chapters · {libraryBook.totalDurationLabel} · Read-along text &amp; sleep timer
+                </p>
+              </div>
+              <Link
+                href={`/library/${encodeURIComponent(libraryBook.slug)}`}
+                className="inline-flex min-h-[42px] items-center rounded-xl bg-[#422d40] dark:bg-[#573c54] px-4 py-2 text-xs font-semibold text-[#f7f4ec] hover:bg-[#302430] dark:hover:bg-[#6a4a66]"
+              >
+                Open Listening Room →
+              </Link>
+            </div>
+          </section>
+        )}
 
         {saint.stops.length > 0 && (
           <section className="mt-8 space-y-5">
