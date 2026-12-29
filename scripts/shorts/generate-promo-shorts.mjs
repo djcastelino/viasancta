@@ -118,17 +118,37 @@ async function getDurationSec(filePath) {
 // ---------------------------------------------------------------------------
 // Zero-cost TTS synthesis (Edge Neural primary, macOS `say` fallback)
 // ---------------------------------------------------------------------------
-async function synthesizeEdgeTts(text, outMp3, { voice = 'en-US-AndrewNeural', rate = '-4%' } = {}) {
+function normalizeForEdgeTts(text) {
+  return String(text)
+    .replace(/\$(\d+)/g, '$1 dollars')
+    .replace(/—/g, ', ')
+    .replace(/–/g, ', ')
+    .replace(/&/g, ' and ')
+    .replace(/</g, '')
+    .replace(/>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function synthesizeEdgeTtsOnce(text, outMp3, { voice = 'en-US-AndrewNeural', rate = '-4%' } = {}) {
+  const safeText = normalizeForEdgeTts(text);
   const tts = new MsEdgeTTS();
   await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
-  const { audioStream } = tts.toStream(text, { rate });
+  const { audioStream } = tts.toStream(safeText, { rate });
   const chunks = [];
   await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('Edge TTS stream timed out')), 30000);
+    let settled = false;
+    const done = (fn, arg) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fn(arg);
+    };
+    const timer = setTimeout(() => done(reject, new Error('Edge TTS stream timed out')), 30000);
     audioStream.on('data', (chunk) => chunks.push(chunk));
-    audioStream.on('error', (err) => { clearTimeout(timer); reject(err); });
-    audioStream.on('close', () => { clearTimeout(timer); resolve(); });
-    audioStream.on('end', () => { clearTimeout(timer); resolve(); });
+    audioStream.on('error', (err) => done(reject, err));
+    audioStream.on('end', () => done(resolve));
+    audioStream.on('close', () => done(resolve));
   });
   try {
     tts.close();
@@ -141,6 +161,23 @@ async function synthesizeEdgeTts(text, outMp3, { voice = 'en-US-AndrewNeural', r
   }
   fs.writeFileSync(outMp3, buf);
   return { engine: 'msedge-tts', voice, rate };
+}
+
+async function synthesizeEdgeTts(text, outMp3, opts = {}) {
+  const maxAttempts = 4;
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await synthesizeEdgeTtsOnce(text, outMp3, opts);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        console.warn(`  [tts] Edge TTS attempt ${attempt}/${maxAttempts} failed (${err.message}); retrying...`);
+        await wait(1500);
+      }
+    }
+  }
+  throw lastErr;
 }
 
 async function synthesizeMacSay(text, outMp3, { voice = 'Samantha', rate = 158 } = {}) {
