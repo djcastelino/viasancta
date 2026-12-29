@@ -40,3 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+
+# Promo shorts output & isolated script dependencies
+/dist-promo-shorts
+/scripts/shorts/node_modules

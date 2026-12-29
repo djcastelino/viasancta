@@ -1,0 +1,15 @@
+{
+  "name": "divinepilgrim-promo-shorts",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Playwright + Edge TTS pipeline for Divine Pilgrim 9:16 YouTube Shorts and Pinterest Video Pins.",
+  "scripts": {
+    "generate": "node generate-promo-shorts.mjs",
+    "upload:dry-run": "node upload-promo-youtube.mjs --dry-run",
+    "upload": "node upload-promo-youtube.mjs"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.0.4",
+    "playwright-core": "^1.52.0"
+  }
+}
